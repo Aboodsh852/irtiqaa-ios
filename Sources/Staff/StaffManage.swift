@@ -172,7 +172,7 @@ struct ProgramEditScreen: View {
     private var creating: Bool { programID == "new" }
     var body: some View {
         FormScreen(title: creating ? "برنامج جديد" : "تعديل البرنامج", subtitle: creating ? nil : name, save: creating ? "إنشاء البرنامج" : "حفظ البرنامج",
-                   valid: name.trimmingCharacters(in: .whitespaces).count >= 2 && (!paid || Double(price) != nil), onSave: save) {
+                   valid: (creating || loaded) && name.trimmingCharacters(in: .whitespaces).count >= 2 && (!paid || Double(price) != nil), onSave: save) {
             FormGroup(title: "البطاقة") {
                 FormField(text: $name, label: "اسم البرنامج")
                 FormField(text: $details, label: "وصف قصير", lines: 2)

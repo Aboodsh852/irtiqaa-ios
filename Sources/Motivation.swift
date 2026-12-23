@@ -919,8 +919,8 @@ struct CelebrationLayer: View {
                         }
                     }
                     Text(kindLabel(event["kind"].text)).font(Palette.font(13, bold: true)).foregroundStyle(Palette.greenDeep)
-                    Text(event["title"].text).font(Palette.font(22, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
-                    if !event["body"].text.isEmpty { Text(event["body"].text).font(Palette.font(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center) }
+                    Text(noEmoji(event["title"].text)).font(Palette.font(22, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
+                    if !event["body"].text.isEmpty { Text(noEmoji(event["body"].text)).font(Palette.font(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center) }
                     if event["points"].int > 0 { Pill(text: "+\(event["points"].int) نقطة") }
                     StaffButton(title: "الحمد لله", icon: "heart") { center.dismiss(event.id, session) }.accessibilityIdentifier("celebration.ok")
                     if center.queue.count > 1 {
@@ -963,4 +963,10 @@ struct CelebrationLayer: View {
         default: return "إنجاز جديد"
         }
     }
+}
+
+/// The server's titles still carry emoji; the app draws its own insignia instead.
+func noEmoji(_ text: String) -> String {
+    let kept = text.unicodeScalars.filter { !($0.properties.isEmojiPresentation || $0.value == 0xFE0F || ($0.properties.isEmoji && $0.value > 0x2000)) }
+    return String(String.UnicodeScalarView(kept)).split(separator: " ").joined(separator: " ")
 }

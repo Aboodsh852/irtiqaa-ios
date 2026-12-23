@@ -106,15 +106,74 @@ struct MyCertificatesScreen: View {
 
 // MARK: - Tasbih
 
+/// Taps count on this phone first and are kept there, then leave in small batches, one request at a time:
+/// a new tap never cancels a request on its way (the server may have counted it already),
+/// and leaving the screen or losing the network loses nothing.
+@MainActor final class TasbihCounter: ObservableObject {
+    static let shared = TasbihCounter()
+    @Published private var saved: [String: Int] = [:]
+    @Published private var waiting: [String: Int] = [:]
+    @Published private(set) var offline = false
+    private var owner: String?
+    private var job: Task<Void, Never>?
+    private let defaults: UserDefaults
+    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
+    private func key(_ owner: String) -> String { "erteqaa.tasbih." + owner }
+    func count(_ phrase: String) -> Int { (saved[phrase] ?? 0) + (waiting[phrase] ?? 0) }
+    var unsaved: Int { waiting.values.reduce(0, +) }
+
+    func load(_ session: Session, _ items: [(String, Int)]) {
+        if session.userID != owner {
+            job?.cancel(); job = nil; saved = [:]; offline = false
+            owner = session.userID
+            waiting = session.demo ? [:] : (defaults.dictionary(forKey: key(session.userID)) as? [String: Int]) ?? [:]
+        }
+        for (phrase, n) in items { saved[phrase] = n }
+        flush(session)
+    }
+    func tap(_ phrase: String, _ session: Session) {
+        waiting[phrase, default: 0] += 1
+        keep(session); flush(session)
+    }
+    func reset(_ phrase: String, _ session: Session) async throws {
+        _ = try await session.call("/api/mobile/student", body: ["action": .string("tasbih"), "phrase": .string(phrase), "reset": .bool(true)])
+        waiting[phrase] = nil; saved[phrase] = 0
+        keep(session)
+    }
+    private func keep(_ session: Session) {
+        guard let owner, !session.demo else { return }
+        defaults.set(waiting.filter { $0.value > 0 }, forKey: key(owner))
+    }
+    private func flush(_ session: Session) {
+        guard job == nil, unsaved > 0, let who = owner else { return }
+        job = Task {
+            defer { if owner == who { job = nil } }
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_200_000_000)
+                guard !Task.isCancelled, session.userID == who, let (phrase, n) = waiting.first(where: { $0.value > 0 }) else { return }
+                let batch = min(n, 100)
+                let body: [String: JSON] = ["action": .string("tasbih"), "phrase": .string(phrase), "delta": .number(Double(batch))]
+                guard let reply = try? await session.call("/api/mobile/student", body: body) else { offline = true; return }
+                guard owner == who else { return }
+                offline = false
+                // The server takes only a human pace; what it did not take stays for the next round.
+                let added = reply["added"].exists ? min(batch, max(0, reply["added"].int)) : batch
+                saved[phrase] = reply["count"].exists ? reply["count"].int : (saved[phrase] ?? 0) + added
+                waiting[phrase] = max(0, (waiting[phrase] ?? 0) - added)
+                keep(session)
+                if added == 0 { return }
+            }
+        }
+    }
+}
+
 /// One big circle to tap, the phrase above it, a ring that closes every 33.
-/// Taps count on the phone at once and go to the server in small batches
-/// (it accepts a human pace only), so the count never waits for the network.
 struct TasbihScreen: View {
     @EnvironmentObject private var session: Session
     @StateObject private var load = JourneyLoad()
     @State private var selected = 0
-    @State private var counts: [String: Int] = [:]
-    @State private var pending = 0
+    @ObservedObject private var counter = TasbihCounter.shared
+    @State private var resetFailed = false
     @State private var resetAsk = false
     @State private var pressed = false
     var body: some View {
@@ -122,30 +181,29 @@ struct TasbihScreen: View {
             JourneyState(load: load, retry: { Task { await load.load(session) } }) { data in
                 let phrases = data["tasbih"].rows.map { $0["phrase"].text }
                 if let phrase = phrases[safe: selected] {
-                    let count = counts[phrase] ?? 0
+                    let count = counter.count(phrase), pending = counter.unsaved
                     VStack(spacing: 10) {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 6) {
                                 ForEach(Array(phrases.enumerated()), id: \.offset) { index, item in
-                                    StaffChip(title: item.count > 28 ? String(item.prefix(28)) + "…" : item, selected: selected == index) { if pending == 0 { selected = index } }
+                                    StaffChip(title: item.count > 28 ? String(item.prefix(28)) + "…" : item, selected: selected == index) { selected = index }
                                 }
                             }.padding(.horizontal, 18)
                         }
                         Text(phrase).font(Palette.font(24, bold: true)).foregroundStyle(Palette.brand).multilineTextAlignment(.center)
                             .padding(.horizontal, 28).padding(.vertical, 8).contentTransition(.opacity)
-                        Button { tap(phrase, count: count) } label: { bead(count) }
+                        Button { tap(phrase) } label: { bead(count) }
                             .buttonStyle(.plain)
                             .accessibilityLabel("سبّح: \(phrase)، العدد \(count)")
                             .accessibilityIdentifier("tasbih.tap")
                             .sensoryFeedback(.impact(weight: (count % 33 == 0 && count > 0) ? .heavy : .light), trigger: count)
                         Text("المس الدائرة لكل تسبيحة").font(Palette.font(13)).foregroundStyle(Palette.muted)
-                        Text(pending > 0 ? "يُحفظ…" : "محفوظ في حسابك").font(Palette.font(12, bold: true)).foregroundStyle(pending > 0 ? Palette.muted : Palette.greenDeep)
+                        Text(resetFailed ? "تعذّر التصفير. تحقق من الاتصال." : pending == 0 ? "محفوظ في حسابك" : counter.offline ? "محفوظ على هاتفك، ويُرسل حين يعود الاتصال" : "يُحفظ…").font(Palette.font(12, bold: true)).foregroundStyle(pending > 0 ? Palette.muted : Palette.greenDeep)
                         Button { resetAsk = true } label: { Label("ابدأ العدّ من الصفر", systemImage: "arrow.counterclockwise") }
                             .font(Palette.font(14, bold: true)).foregroundStyle(Palette.brand).disabled(pending > 0 || count == 0).padding(.top, 6)
                         Text("الأوسمة تُحسب من مجموع تسبيحك.").font(Palette.font(11)).foregroundStyle(Palette.muted).padding(.bottom, 24)
                     }
                     .padding(.top, 8)
-                    .task(id: "\(phrase):\(pending)") { await flush(phrase) }
                     .alert("تصفير العدّاد؟", isPresented: $resetAsk) {
                         Button("صفّر", role: .destructive) { reset(phrase) }
                         Button("إلغاء", role: .cancel) {}
@@ -157,7 +215,7 @@ struct TasbihScreen: View {
         .navigationTitle("المسبحة").navigationBarTitleDisplayMode(.inline)
         .task {
             await load.load(session)
-            for row in load.value["tasbih"].rows where counts[row["phrase"].text] == nil { counts[row["phrase"].text] = row["count"].int }
+            if load.value.exists { counter.load(session, load.value["tasbih"].rows.map { ($0["phrase"].text, $0["count"].int) }) }
         }
     }
     private func bead(_ count: Int) -> some View {
@@ -181,28 +239,14 @@ struct TasbihScreen: View {
         .scaleEffect(pressed ? 0.95 : 1)
         .shadow(color: Palette.brand.opacity(0.12), radius: 18, y: 8)
     }
-    private func tap(_ phrase: String, count: Int) {
-        counts[phrase] = count + 1
-        pending += 1
+    private func tap(_ phrase: String) {
+        resetFailed = false
+        counter.tap(phrase, session)
         withAnimation(.easeOut(duration: 0.06)) { pressed = true }
         withAnimation(.spring(response: 0.3, dampingFraction: 0.5).delay(0.06)) { pressed = false }
     }
-    /// Sends what was tapped once the hand rests for a moment.
-    private func flush(_ phrase: String) async {
-        guard pending > 0 else { return }
-        try? await Task.sleep(nanoseconds: 1_200_000_000)
-        guard !Task.isCancelled else { return }
-        let batch = min(pending, 100)
-        if (try? await session.call("/api/mobile/student", body: ["action": .string("tasbih"), "phrase": .string(phrase), "delta": .number(Double(batch))])) != nil {
-            pending -= batch
-        }
-    }
     private func reset(_ phrase: String) {
-        Task {
-            if (try? await session.call("/api/mobile/student", body: ["action": .string("tasbih"), "phrase": .string(phrase), "reset": .bool(true)])) != nil {
-                counts[phrase] = 0
-            }
-        }
+        Task { do { try await counter.reset(phrase, session); resetFailed = false } catch { resetFailed = true } }
     }
 }
 

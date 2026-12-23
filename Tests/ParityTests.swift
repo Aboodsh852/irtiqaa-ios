@@ -132,4 +132,8 @@ final class ParityTests: XCTestCase {
             XCTAssertEqual(code, "invalid_file_rows"); XCTAssertEqual(rows.first?["row"].int, 3)
         }
     }
+    func testEmojiAreDroppedFromServerTitles() {
+        XCTAssertEqual(noEmoji("🎉 وسام أول درس ❤️"), "وسام أول درس")
+        XCTAssertEqual(noEmoji("المستوى 3 · 50%"), "المستوى 3 · 50%")
+    }
 }

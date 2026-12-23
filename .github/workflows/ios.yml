@@ -11,13 +11,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Compile everything for the simulator
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)/Contents/Developer"; xcodebuild -version
           brew install xcodegen > /dev/null; mkdir -p out
           xcodegen generate --quiet
           status=0
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)/Contents/Developer"; xcodebuild -version
           brew install xcodegen > /dev/null; mkdir -p out
           python3 ci/with_push.py && xcodegen generate --quiet --spec project-push.yml
           status=0
@@ -52,7 +52,7 @@ jobs:
         with: { name: part-device, path: out, retention-days: 7 }
   test:
     needs: build
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 70
     strategy:
       fail-fast: false
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: products }
       - run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)/Contents/Developer"; xcodebuild -version
           tar -xzf products.tgz && bash ci/test.sh ${{ matrix.shard }} ${{ matrix.size }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
