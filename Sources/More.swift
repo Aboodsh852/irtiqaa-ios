@@ -49,6 +49,13 @@ struct MoreScreen: View {
             NavigationLink { TasbihScreen() } label: {
                 MoreRow(icon: "hand.tap", title: "المسبحة", subtitle: "عدّاد تسبيح يُحفظ في حسابك وتُحسب به الأوسمة", tint: Palette.greenDeep)
             }.buttonStyle(PressStyle()).accessibilityIdentifier("more.tasbih")
+            SectionHeading(title: "مع الناس")
+            NavigationLink { StudentMessagesScreen() } label: {
+                MoreRow(icon: "message", title: "الرسائل", subtitle: "راسل مشرفك وزملاء دفعتك")
+            }.buttonStyle(PressStyle()).accessibilityIdentifier("more.messages")
+            NavigationLink { StudyRoomScreen() } label: {
+                MoreRow(icon: "person.3", title: "ديوان المذاكرة", subtitle: "جلسة مذاكرة بوقت واحد مع زملائك")
+            }.buttonStyle(PressStyle()).accessibilityIdentifier("more.study")
             SectionHeading(title: "المظهر")
             ThemeSwitcherCard()
             SectionHeading(title: "على هذا الجهاز")
@@ -63,8 +70,11 @@ struct MoreScreen: View {
             }.buttonStyle(PressStyle()).accessibilityIdentifier("more.accounts")
             SectionHeading(title: "حسابي")
             NavigationLink { AccountScreen() } label: {
-                MoreRow(icon: "person.text.rectangle", title: "ملفي الأكاديمي", subtitle: "الرقم الأكاديمي، برامجي، الخصوصية وتسجيل الخروج")
+                MoreRow(icon: "person.text.rectangle", title: "ملفي الأكاديمي", subtitle: "بياناتي وتعديلها، برامجي، الخصوصية وتسجيل الخروج")
             }.buttonStyle(PressStyle()).accessibilityIdentifier("more.profile")
+            NavigationLink { JoinProgramScreen() } label: {
+                MoreRow(icon: "graduationcap", title: "انضمام لبرنامج أو مسار", subtitle: "ما هو مفتوح للتسجيل الآن، بحسابك نفسه")
+            }.buttonStyle(PressStyle()).accessibilityIdentifier("more.join")
         }
         .toolbar(.hidden, for: .navigationBar)
         .task { await center.refresh(session) }

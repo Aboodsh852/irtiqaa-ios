@@ -38,6 +38,10 @@ struct AccountScreen: View {
                     if index < details.count - 1 { Divider().overlay(Palette.sand) }
                 }
             }.padding(.horizontal, 18).padding(.vertical, 4).background(Palette.paper, in: RoundedRectangle(cornerRadius: 24))
+            NavigationLink { EditMyDataScreen() } label: {
+                Label("تعديل بياناتي وكلمة المرور", systemImage: "pencil").font(Palette.font(15, bold: true)).foregroundStyle(Palette.brand)
+                    .frame(maxWidth: .infinity, minHeight: 48).overlay(RoundedRectangle(cornerRadius: 16).stroke(Palette.brand.opacity(0.35)))
+            }.buttonStyle(PressStyle()).accessibilityIdentifier("account.edit")
             Text("برامجي").font(Palette.font(15, bold: true)).foregroundStyle(Palette.muted).padding(.top, 4)
             if session.account["programs"].rows.isEmpty {
                 Text("لا يوجد انتساب حالي مرتبط بهذا الحساب.").font(Palette.font(15)).foregroundStyle(Palette.muted)
@@ -98,6 +102,7 @@ struct ProgramCard: View {
                 ForEach([("القناة العامة", "public_channel"), ("القناة الإدارية", "administrative_channel"), ("القناة التفاعلية", "interactive_channel"), ("قناة المسار", "track_channel")], id: \.1) { label, key in
                     if let url = channelURL(program[key].text) { Link(destination: url) { Label(label, systemImage: "paperplane").font(Palette.font(14, bold: true)).foregroundStyle(Palette.brand).frame(maxWidth: .infinity, alignment: .leading).padding(13).background(Palette.indigoSoft, in: RoundedRectangle(cornerRadius: 17)) } }
                 }
+                ProgramCardActions(program: program)
             }
         }.onAppear { expanded = program["is_active"].flag }
     }

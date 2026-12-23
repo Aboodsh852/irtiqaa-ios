@@ -7,6 +7,23 @@ extension Fixtures {
             if path.contains("view=extras") { return extras() }
             return motivation()
         }
+        if path.contains("student?view=programs") {
+            return json(#"{"required":{"conflict":false,"program_name":"رحلة العلم","batch_name":"دفعة الأثر","tracks":[{"enrollment_id":"e9","id":"t8","name":"المسار التأسيسي"},{"enrollment_id":"e9","id":"t9","name":"المسار المتقدم"}]},"programs":[{"id":"p7","name":"برنامج المتون","description":"حفظ متون مختصرة مع شرحها، بمتابعة أسبوعية.","is_paid":0},{"id":"p8","name":"برنامج الحفاظ","description":"مراجعة القرآن في مجموعات صغيرة.","is_paid":0,"my_status":"PENDING"},{"id":"p9","name":"برنامج برسوم","is_paid":1,"price":20}],"batches":[{"id":"b7","program_id":"p7","name":"الدفعة الأولى"}],"tracks":[{"id":"t7","program_id":"p7","batch_id":"b7","name":"مسار الحفظ"},{"id":"t3","program_id":"p1","batch_id":"b1","name":"مسار اللغة"}],"mine":[{"program_id":"p1","batch_id":"b1","program_name":"رحلة العلم","batch_name":"دفعة الارتقاء","reg_open":1}],"my_tracks":[{"program_id":"p1","track_id":"t1"}]}"#)
+        }
+        if path.contains("view=study") {
+            let now = Int(Date().timeIntervalSince1970)
+            let active = ProcessInfo.processInfo.arguments.contains("--ui-sitting")
+                ? #"{"id":"ss1","ends_at":\#(now + 1500),"duration_min":45}"# : "null"
+            return json(#"{"active":\#(active),"members":[{"user_id":"ui-student","full_name":"طالب ارتقاء"},{"user_id":"u1","full_name":"أحمد سالم"}],"invitations":[{"id":"si1","duration_min":45,"from_name":"خالد يوسف"}],"peers":[{"id":"u1","full_name":"أحمد سالم","academic_number":"100210"},{"id":"u2","full_name":"عمر ياسين","academic_number":"100211"},{"id":"u3","full_name":"يوسف علي","academic_number":"100212"}],"server_now":\#(now)}"#)
+        }
+        if path.hasPrefix("/api/conversations") {
+            return json(#"{"conversations":[{"id":"sc1","other_names":"سعيد المشرف","last_message":"أحسنت، تسجيلك واضح."},{"id":"sc2","other_names":"أحمد سالم","last_message":"هل نذاكر بعد الدرس؟"}]}"#)
+        }
+        if path.hasPrefix("/api/messages") {
+            let now = Int(Date().timeIntervalSince1970)
+            return json(#"{"messages":[{"id":"sm1","sender_id":"ui-student","body":"السلام عليكم، أرسلت تسجيل الدرس الثاني.","created_at":\#(now - 7200)},{"id":"sm2","sender_id":"sv1","sender_name":"سعيد المشرف","body":"وعليكم السلام، أحسنت، تسجيلك واضح.","created_at":\#(now - 3600)}]}"#)
+        }
+        if path.hasPrefix("/api/users/search") { return json(#"{"users":[{"id":"sv1","full_name":"سعيد المشرف","role":"SUPERVISOR"}]}"#) }
         if path.contains("view=garden") { return garden(visiting: path.contains("&id=")) }
         if path.contains("view=journey") {
             return json(#"{"certificates":[{"id":"ec1","cert_name":"شهادة إتمام المسار التأسيسي","program_name":"رحلة العلم","grade":"ممتاز","score":94,"issued_at":1789000000}],"tasbih":[{"phrase":"سبحان الله","count":40},{"phrase":"الحمد لله","count":12},{"phrase":"الله أكبر","count":0},{"phrase":"أستغفر الله","count":7}],"intention":{"sealed":false,"unlocked":false,"text":"","unlocking_quizzes":["الاختبار النهائي"]},"mistakes":2}"#)
@@ -18,6 +35,7 @@ extension Fixtures {
     }
     /// Writes in UI tests answer like the server without doing anything.
     static func write(_ path: String, _ body: [String: JSON]) -> JSON {
+        if path.hasPrefix("/api/conversations") { return json(#"{"conversation":{"id":"sc1"}}"#) }
         switch body["action"]?.text ?? "" {
         case "quick_answer": return json(#"{"ok":true,"correct":true,"message":"إجابة صحيحة! أنت من أوائل الفائزين، +50 نقطة"}"#)
         case "daily_claim": return json(#"{"ok":true,"points":20}"#)

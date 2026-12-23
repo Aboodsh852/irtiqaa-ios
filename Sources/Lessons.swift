@@ -5,6 +5,7 @@ struct LessonsScreen: View {
     @EnvironmentObject private var library: LessonLibrary
     @EnvironmentObject private var navigation: AppNavigation
     @ObservedObject private var plan = MotivationCenter.shared
+    @ObservedObject private var required = RequiredTrack.shared
     @State private var filter = LessonFilter.all
     @State private var showDone = false
     @State private var order = LessonOrder.time
@@ -29,6 +30,7 @@ struct LessonsScreen: View {
                 Label(library.pendingCount > 0 ? "حُفظ تقدمك على الجهاز، ويُرسل فور عودة الاتصال." : "تعرض نسخة محفوظة من قائمة الدروس إلى حين الاتصال.", systemImage: "wifi.slash")
                     .font(Palette.font(13)).foregroundStyle(Palette.muted)
             }
+            if home && required.value.exists { RequiredTrackCard(required: required.value) }
             if home, let next = LessonLogic.resume(library.lessons, lastOpened: ResumeStore.lastOpened(session.userID), now: now) {
                 NavigationLink { LessonScreen(id: next.id) } label: { NextLessonHero(lesson: next) }.buttonStyle(.plain).accessibilityIdentifier("lessons.continue")
             }
@@ -88,7 +90,7 @@ struct LessonsScreen: View {
                 }
             }
         }.toolbar(.hidden, for: .navigationBar)
-            .task { await library.load(session) }.refreshable { await library.load(session) }
+            .task { await library.load(session) }.task(id: session.account) { await required.check(session) }.refreshable { await library.load(session) }
             .navigationDestination(item: $navigation.openLessonID) { id in LessonScreen(id: id) }
     }
 }

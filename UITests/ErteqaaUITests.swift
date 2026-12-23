@@ -185,7 +185,7 @@ final class ErteqaaUITests: XCTestCase {
         func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id] }
         func open(_ id: String) {
             let target = element(id)
-            for _ in 0..<5 { if target.isHittable { break }; app.swipeUp() }
+            bring(app, target)
             target.tap()
         }
         func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
@@ -237,6 +237,60 @@ final class ErteqaaUITests: XCTestCase {
         XCTAssertTrue(element("garden.screen").waitForExistence(timeout: 8))
         sleep(8)
         capture("4A-garden")
+    }
+    /// Joining, own data, messages and the study room.
+    @MainActor func testStudentPeopleAndPrograms() throws {
+        let app = XCUIApplication(); app.launchArguments = ["--ui-fixtures"]; app.launch()
+        func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id] }
+        func open(_ id: String) { bring(app, element(id)); element(id).tap() }
+        func shows(_ text: String) -> Bool {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ OR placeholderValue CONTAINS %@", text, text)).firstMatch.waitForExistence(timeout: 10)
+        }
+        func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
+        XCTAssertTrue(app.tabBars.buttons["المزيد"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["المزيد"].tap()
+        XCTAssertTrue(element("more.motivation").waitForExistence(timeout: 8))
+        open("more.messages")
+        XCTAssertTrue(shows("سعيد المشرف")); capture("51-messages")
+        element("messages.sc1").tap()
+        XCTAssertTrue(shows("تسجيلك واضح"))
+        element("chat.input").tap(); element("chat.input").typeText("جزاك الله خيرا")
+        element("chat.send").tap()
+        XCTAssertTrue(shows("جزاك الله خيرا")); capture("52-chat")
+        back(); back()
+        open("more.study")
+        XCTAssertTrue(shows("خالد يوسف"), "an invitation is waiting"); capture("53-study-room")
+        open("study.peer.u1"); bring(app, element("study.send")); XCTAssertTrue(element("study.send").isEnabled, "a chosen friend can be invited")
+        capture("53b-study-room-chosen")
+        back()
+        open("more.join")
+        XCTAssertTrue(shows("اختر مسارك")); capture("54-join")
+        XCTAssertFalse(app.staticTexts["برنامج برسوم"].exists, "programs with a fee stay on the website")
+        open("join.p7")
+        XCTAssertTrue(shows("مكانك في البرنامج")); capture("55-join-form")
+        app.swipeDown(velocity: .fast)
+        if element("join.send").waitForExistence(timeout: 2) { app.swipeDown(velocity: .fast) }
+        back()
+        open("more.profile"); open("account.edit")
+        XCTAssertTrue(shows("تاريخ الميلاد")); capture("56-my-data")
+        back()
+        bring(app, element("program.leave")); capture("57-my-program")
+        element("program.leave").tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5), "leaving a track asks first")
+        app.alerts.buttons["إلغاء"].tap()
+    }
+    @MainActor func testStudySitting() throws {
+        let app = XCUIApplication(); app.launchArguments = ["--ui-fixtures", "--ui-sitting"]; app.launch()
+        XCTAssertTrue(app.tabBars.buttons["المزيد"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["المزيد"].tap()
+        let row = app.descendants(matching: .any)["more.study"]
+        bring(app, row); row.tap()
+        XCTAssertTrue(app.staticTexts["جلسة جارية"].waitForExistence(timeout: 10)); capture("58-study-sitting")
+    }
+    /// Scrolls down, then up, until the element is clear of the bars.
+    @MainActor private func bring(_ app: XCUIApplication, _ target: XCUIElement) {
+        func clear() -> Bool { target.exists && target.isHittable && target.frame.maxY < app.frame.maxY - 90 && target.frame.minY > 60 }
+        for up in [true, false] { for _ in 0..<12 { if clear() { return }; nudge(app, up: up) } }
     }
     /// Goes into tools from a deep scroll position and back: the tools page once froze right after the
     /// grade calculator, so each return must be quick.

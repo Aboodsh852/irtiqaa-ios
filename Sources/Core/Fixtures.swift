@@ -4,7 +4,7 @@ import Foundation
 /// Never creates or changes real platform accounts.
 enum Fixtures {
     static func json(_ text: String) -> JSON { (try? JSON.decode(Data(text.utf8))) ?? .null }
-    static let account = json(#"{"user":{"id":"ui-student","full_name":"طالب ارتقاء","email":"preview@example.invalid","academic_number":"10001","gender":"M","country":"الأردن"},"programs":[{"program_name":"رحلة العلم","track_name":"المسار التأسيسي","batch_name":"دفعة الارتقاء"}]}"#)
+    static let account = json(#"{"user":{"id":"ui-student","full_name":"طالب ارتقاء","email":"preview@example.invalid","academic_number":"10001","gender":"M","country":"الأردن"},"programs":[{"enrollment_id":"e1","program_id":"p1","enrollment_status":"APPROVED","is_active":1,"program_name":"رحلة العلم","track_name":"المسار التأسيسي","batch_name":"دفعة الارتقاء"}]}"#)
     static let lessons = json(#"{"lessons":[{"id":"ui-lesson","title":"العلم والعمل: بداية الأثر","program_name":"رحلة العلم","matn_name":"آداب طلب العلم","description":"درس في إخلاص النية وحسن العمل، وخطوة جديدة في رحلتك العلمية.","has_media":1,"has_reading":1,"has_audio_question":1,"quiz_id":"inline-ui","video_done":1,"open_at":100,"completed_at":null},{"id":"ui-lesson-2","title":"آداب طالب العلم","program_name":"رحلة العلم","matn_name":"آداب طلب العلم","open_at":200,"description":"ما يزيّن طريقك ويبارك في علمك.","completed_at":1726000000},{"id":"ui-lesson-3","title":"ثمرة العلم والعمل","program_name":"رحلة العلم","open_at":300,"has_audio_question":1},{"id":"ui-future","title":"درس يفتح لاحقًا","program_name":"رحلة العلم","open_at":4102444800}],"next_cursor":null}"#)
     static func response(_ path: String) -> JSON {
         if let extra = more(path) { return extra }

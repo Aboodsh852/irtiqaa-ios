@@ -313,7 +313,18 @@ struct MistakesScreen: View {
         } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Text(q["question_text"].text).font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
-                if open {
+                let options = q["type"].text == "MCQ" ? q["options"].rows.map(\.text) : q["type"].text == "TRUE_FALSE" ? ["صح", "خطأ"] : []
+                ForEach(Array(options.enumerated()), id: \.offset) { _, option in
+                    let right = open && option == correct(q)
+                    HStack(spacing: 8) {
+                        Text(option).font(Palette.font(15, bold: right)).multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                        if right { Image(systemName: "checkmark.circle.fill") }
+                    }
+                    .foregroundStyle(right ? Palette.greenDeep : Palette.ink).padding(.horizontal, 12).padding(.vertical, 9)
+                    .background(right ? Palette.greenSoft : Palette.canvas, in: RoundedRectangle(cornerRadius: 12))
+                }
+                if open && options.isEmpty {
                     Label(correct(q), systemImage: "checkmark.circle.fill").font(Palette.font(15)).foregroundStyle(Palette.greenDeep)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(10).background(Palette.greenSoft, in: RoundedRectangle(cornerRadius: 14))
                     if !q["explanation"].text.isEmpty { Text(q["explanation"].text).font(Palette.font(13)).foregroundStyle(Palette.ink).multilineTextAlignment(.leading) }
