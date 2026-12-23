@@ -530,9 +530,8 @@ struct ChannelReportsScreen: View {
                     Text(chatListTime(report.message.createdAt)).font(Palette.font(12)).foregroundStyle(Palette.muted)
                     Divider()
                     Text("\(report.count) بلاغ").font(Palette.font(13, bold: true)).foregroundStyle(Palette.danger)
-                    ForEach(Array(report.reasons.enumerated()), id: \.offset) { _, r in
-                        Text("• " + r.label + (r.note.map { ": " + $0 } ?? "") + " — " + r.reporter)
-                            .font(Palette.font(13)).foregroundStyle(Palette.ink)
+                    ForEach(reasonLines(report), id: \.self) { line in
+                        Text(line).font(Palette.font(13)).foregroundStyle(Palette.ink)
                     }
                     HStack(spacing: 10) {
                         Button(role: .destructive) { resolve(report, "remove") } label: {
@@ -552,6 +551,12 @@ struct ChannelReportsScreen: View {
         .navigationTitle("البلاغات").navigationBarTitleDisplayMode(.inline)
         .refreshable { await load() }
         .task { await load() }
+    }
+    private func reasonLines(_ report: ChannelReport) -> [String] {
+        report.reasons.map { reason -> String in
+            let note: String = reason.note.map { ": \($0)" } ?? ""
+            return "• \(reason.label)\(note) — \(reason.reporter)"
+        }
     }
     private func resolve(_ report: ChannelReport, _ outcome: String) {
         busy = report.id
