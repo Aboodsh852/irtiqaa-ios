@@ -9,6 +9,8 @@ import UIKit
 enum Palette {
     static let brand = dynamic(0x4A3E97, 0x7A6CE0), indigo = brand, indigoSoft = dynamic(0xEEECF7, 0x2C2558)
     static let green = Color(hex: 0x5FAA43), greenDeep = dynamic(0x3B7D2A, 0x86CC6A), greenSoft = dynamic(0xEAF4E5, 0x1D3220)
+    /// Under white words in both looks, and small labels on the purple cards.
+    static let greenFill = Color(hex: 0x3B7D2A), onPurple = Color(hex: 0xBFE6AE)
     static let ink = dynamic(0x1E1B3A, 0xEEECF8), muted = dynamic(0x66647A, 0x9F9BB9)
     static let canvas = dynamic(0xF7F6F1, 0x110E1F), paper = dynamic(0xFFFFFF, 0x1B1730), sand = dynamic(0xE6E4DD, 0x332D52)
     static let danger = dynamic(0xB03F3F, 0xF08A8A), dangerSoft = dynamic(0xFCECEC, 0x3B1F27)
@@ -319,3 +321,15 @@ func greetingName(_ fullName: String) -> String? {
     if ["عبد", "أبو", "ابو", "أم", "ام"].contains(first), parts.count > 1 { return "\(first) \(parts[1])" }
     return first
 }
+
+/// Where the title bar is hidden, lists pass under the clock: a strip of the page colour keeps it readable.
+private struct ClockStrip: ViewModifier {
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .top) {
+            GeometryReader { frame in
+                Palette.canvas.frame(height: frame.safeAreaInsets.top).offset(y: -frame.safeAreaInsets.top)
+            }.allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+}
+extension View { func clockStrip() -> some View { modifier(ClockStrip()) } }

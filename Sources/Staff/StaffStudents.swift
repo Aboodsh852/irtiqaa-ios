@@ -140,7 +140,7 @@ private struct BulkDecisionSheet: View {
             } else {
                 Text("الطلبات من أكثر من برنامج: يُقبلون دون مشرف، ثم تعيّنه لكل منهم.").font(Palette.font(12)).foregroundStyle(Palette.muted)
             }
-            StaffButton(title: "قبول الكل", icon: "checkmark", tone: Palette.greenDeep, busy: staff.busy) {
+            StaffButton(title: "قبول الكل", icon: "checkmark", tone: Palette.greenFill, busy: staff.busy) {
                 decide("APPROVED", "قُبل \(studentCount(selected.count)) وأُبلغوا", supervisor: programs.count == 1 ? supervisor : nil)
             }
             Button("رفض الكل") { confirmReject = true }.font(Palette.font(15, bold: true)).foregroundStyle(Palette.danger).frame(maxWidth: .infinity, minHeight: 44)
@@ -262,7 +262,7 @@ private struct EnrollmentDecisionSheet: View {
             PaymentFacts(student: student)
             PickerField(label: "المشرف", choices: [Choice(id: nil, name: "بدون مشرف الآن")] + supervisors.map { Choice(id: $0.id, name: $0["full_name"].text) },
                         value: supervisor) { supervisor = $0 }
-            StaffButton(title: "قبول الطالب", icon: "person.badge.plus", tone: Palette.greenDeep, busy: staff.busy) {
+            StaffButton(title: "قبول الطالب", icon: "person.badge.plus", tone: Palette.greenFill, busy: staff.busy) {
                 staff.run("قُبل \(name) وأُبلغ بذلك", then: { staff.invalidate("view=students", "view=overview"); staff.changed(); dismiss() }) {
                     try await staff.send("/api/enrollments", "POST", ["enrollment_ids": .array([.string(student["enrollment_id"].text)]),
                                                                      "action": .string("APPROVED"), "supervisor_id": supervisor.json])

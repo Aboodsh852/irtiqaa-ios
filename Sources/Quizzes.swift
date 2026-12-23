@@ -33,7 +33,7 @@ struct QuizzesScreen: View {
                 NavigationLink { QuizScreen(id: quiz.id) } label: { QuizRow(quiz: quiz, status: quizStatus(quiz)) }
                     .buttonStyle(.plain).disabled(!LessonLogic.available(quiz) && !quiz["retry_approved"].flag && !quiz["is_recovery_quiz"].flag)
             }
-        }.toolbar(.hidden, for: .navigationBar).task { await load() }.refreshable { await load() }
+        }.clockStrip().toolbar(.hidden, for: .navigationBar).task { await load() }.refreshable { await load() }
             .navigationDestination(item: $navigation.openQuizID) { id in QuizScreen(id: id) }
     }
     private func load() async { await resource.load(session, path: "/api/mobile/student?view=quizzes") }

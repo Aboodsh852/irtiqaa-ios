@@ -111,7 +111,7 @@ struct ChannelsScreen: View {
             if hub.canCreateGroup {
                 NavigationLink(value: ChannelRoute.createGroup) {
                     Label("مجموعة جديدة", systemImage: "person.3.sequence").font(Palette.font(15, bold: true)).foregroundStyle(.white)
-                        .padding(.horizontal, 20).padding(.vertical, 14).background(Palette.greenDeep, in: Capsule())
+                        .padding(.horizontal, 20).padding(.vertical, 14).background(Palette.greenFill, in: Capsule())
                         .shadow(color: Palette.greenDeep.opacity(0.3), radius: 12, y: 6)
                 }.accessibilityIdentifier("channels.createGroup")
             }
@@ -124,7 +124,7 @@ struct ChannelsScreen: View {
             }
             }.padding(20)
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .clockStrip().toolbar(.hidden, for: .navigationBar)
         .task { await hub.refresh(session) }
     }
     private var hero: some View {
@@ -134,7 +134,7 @@ struct ChannelsScreen: View {
                     Spacer()
                     if showsBack {
                         Button { dismiss() } label: {
-                            Image(systemName: "chevron.forward").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                            Image(systemName: "chevron.backward").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
                                 .frame(width: 44, height: 44).background(.white.opacity(0.16), in: Circle())
                         }.accessibilityLabel("رجوع")
                     }
@@ -230,7 +230,7 @@ struct ChannelsHomeCard: View {
                     Text(hub.unread > 0 ? "\(hub.unread) رسائل جديدة بانتظارك" : "كل قنواتك هادئة الآن").font(Palette.font(14)).foregroundStyle(.white.opacity(0.85))
                 }
                 Spacer()
-                Image(systemName: "chevron.backward").foregroundStyle(.white.opacity(0.9))
+                Image(systemName: "chevron.forward").foregroundStyle(.white.opacity(0.9))
             }.contentShape(Rectangle()).onTapGesture { open(.list) }
             ForEach(hub.channels.filter { $0.unread > 0 }.prefix(3)) { channel in
                 Button { open(.chat(channel.id)) } label: {

@@ -56,6 +56,8 @@ jobs:
     timeout-minutes: 70
     strategy:
       fail-fast: false
+      # A job left waiting too long for a Mac is dropped, so only three wait at once.
+      max-parallel: 3
       matrix:
         shard: [student, more, staff, manage]
         size: [small, large]

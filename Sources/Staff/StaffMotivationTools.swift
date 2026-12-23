@@ -22,7 +22,7 @@ struct ChallengesScreen: View {
             let triggers = data["triggers"].rows
             let open = list.filter { $0["due_at"].double <= 0 || $0["due_at"].double > now() }
             let shown = filter == 0 ? open : filter == 1 ? list.filter { item in !open.contains { $0.id == item.id } } : list
-            ToolHero(headline: "\(open.count) \(open.count == 1 ? "تحدٍّ مفتوح" : "تحديات ومهام مفتوحة")",
+            ToolHero(headline: arabicCount(open.count, one: "تحدٍّ واحد مفتوح", two: "تحديان مفتوحان", few: "تحديات ومهام مفتوحة", many: "تحديًا ومهمة مفتوحة"),
                      detail: "التحدي يُحتسب من يوم إنشائه وفي برنامجه فقط، ويكتمل تلقائيًا مع نقاطه.", icon: "trophy",
                      stats: [("\(list.reduce(0) { $0 + $1["done"].int })", "إنجازات"), ("\(list.reduce(0) { $0 + $1["waiting"].int })", "بانتظار اعتمادك"),
                              ("\(list.filter { $0["trigger_code"].text.isEmpty }.count)", "مهام تُسلَّم")])
@@ -396,7 +396,7 @@ struct RewardsAdminScreen: View {
             if status == "PENDING" {
                 HStack(spacing: 8) {
                     OutlineButton(title: "رفض", tone: Palette.danger) { decide(claim, "REJECTED", "رُفض الطلب وأُعيدت النقاط") }.frame(maxWidth: 130)
-                    StaffButton(title: "اعتماد التسليم", icon: "checkmark", tone: Palette.greenDeep, busy: staff.busy) { decide(claim, "APPROVED", "اعتُمد الطلب") }
+                    StaffButton(title: "اعتماد التسليم", icon: "checkmark", tone: Palette.greenFill, busy: staff.busy) { decide(claim, "APPROVED", "اعتُمد الطلب") }
                 }
                 ContactButtons(whatsapp: claim["student_wa"].text, telegram: claim["student_tg"].text, message: "السلام عليكم \(name)، بخصوص مكافأة «\(claim["reward_title"].text)»")
             }
@@ -715,7 +715,7 @@ struct CertificateSetupScreen: View {
             FormGroup(title: "القالب") { FormField(text: $name, label: "اسم القالب") }
             FormGroup(title: "التصميم") {
                 UploadField(label: "صورة الشهادة", key: image, kind: "cert", types: [.image], icon: "photo") { image = $0 }
-                OutlineButton(title: design.exists ? "ملف التصميم: \(fields.count) حقلًا · استبدال" : "ملف التصميم (.certproj)", icon: "square.and.pencil") { picking = true }
+                OutlineButton(title: design.exists ? "ملف التصميم: \(fieldCount) · استبدال" : "ملف التصميم (.certproj)", icon: "square.and.pencil") { picking = true }
                 Text("ملف التصميم يخرج من أداة تصميم الشهادات، وفيه أماكن الحقول وخطوطها.").font(Palette.font(12)).foregroundStyle(Palette.muted)
             }
             if !fields.isEmpty {
@@ -733,10 +733,11 @@ struct CertificateSetupScreen: View {
             guard case .success(let url) = result else { return }
             guard let data = readPicked(url), let project = try? JSON.decode(data), project["vars"].exists else { staff.notify("ملف التصميم غير صالح (.certproj)"); return }
             design = project; guess()
-            staff.notify("قُرئ ملف التصميم: \(fields.count) حقلًا")
+            staff.notify("قُرئ ملف التصميم: \(fieldCount)")
         }
         .task { await load() }
     }
+    private var fieldCount: String { arabicCount(fields.count, one: "حقل واحد", two: "حقلان", few: "حقول", many: "حقلًا") }
     private var choices: [Choice] {
         [Choice(id: nil, name: "— لا شيء —"), Choice(id: fixed, name: "نص ثابت")] + certificateData.map { Choice(id: $0.0, name: $0.1) }
     }

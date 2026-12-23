@@ -634,7 +634,7 @@ struct StudyRoomScreen: View {
             let left = max(0, Int(active["ends_at"].double - moment.date.timeIntervalSince1970 - skew))
             let total = max(1, active["duration_min"].int * 60)
             VStack(spacing: 10) {
-                Text(left > 0 ? "جلسة جارية" : "انتهى الوقت").font(Palette.font(14, bold: true)).foregroundStyle(Palette.green)
+                Text(left > 0 ? "جلسة جارية" : "انتهى الوقت").font(Palette.font(14, bold: true)).foregroundStyle(Palette.onPurple)
                 Text(String(format: "%d:%02d", left / 60, left % 60)).font(Palette.font(56, bold: true)).monospacedDigit().foregroundStyle(.white)
                     .lineLimit(1).minimumScaleFactor(0.6).environment(\.layoutDirection, .leftToRight)
                 ProgressView(value: Double(min(total, max(0, total - left))), total: Double(total)).tint(Palette.green)

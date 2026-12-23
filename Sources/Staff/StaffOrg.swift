@@ -2,17 +2,7 @@ import SwiftUI
 
 // MARK: - Programs
 
-private let websiteTools: [StaffRole: [(String, String)]] = [
-    .manager: [("tasks", "المهام"), ("challenges", "التحديات"), ("weekly-plans", "الخطة الأسبوعية"), ("certificates", "الشهادات"),
-               ("grade-calculator", "حاسبة الدرجات"), ("rewards", "المكافآت"), ("coupons", "القسائم"), ("reports", "التقارير"),
-               ("incomplete-enrollments", "تسجيلات غير مكتملة")],
-    .supervisor: [("tasks", "المهام"), ("challenges", "التحديات"), ("leaderboard", "لوحة الصدارة"), ("weekly-plan", "الخطة الأسبوعية")],
-    .admin: [("tasks", "المهام"), ("challenges", "التحديات"), ("certificates", "الشهادات"), ("rewards", "المكافآت"), ("coupons", "القسائم"),
-             ("payments", "المدفوعات"), ("badges", "الأوسمة"), ("reports", "التقارير"), ("incomplete-enrollments", "تسجيلات غير مكتملة"),
-             ("backup", "النسخ الاحتياطي")],
-]
-
-/// «البرامج»: programs with their batches, tracks and matns, the team, and the website's other tools.
+/// «البرامج»: programs with their batches, tracks and matns, and the team.
 struct StaffProgramsScreen: View {
     @EnvironmentObject private var staff: StaffContext
     var body: some View {
@@ -30,7 +20,7 @@ struct StaffProgramsScreen: View {
                                 Text("المشرفون، نطاقاتهم، وأداء كل منهم").font(Palette.font(13)).foregroundStyle(Palette.muted)
                             }
                             Spacer()
-                            Image(systemName: "chevron.backward").foregroundStyle(Palette.muted)
+                            Image(systemName: "chevron.forward").foregroundStyle(Palette.muted)
                         }
                     }.accessibilityIdentifier("programs.team")
                 }
@@ -50,26 +40,6 @@ struct StaffProgramsScreen: View {
                             Pill(text: program.roleLabel, color: Palette.brand)
                         }
                     }
-                }
-                if let tools = websiteTools[overview.role] {
-                    SectionTitle(title: "أدوات أخرى على الموقع")
-                    Text("تُفتح في المتصفح وأنت مسجّل الدخول.").font(Palette.font(13)).foregroundStyle(Palette.muted)
-                    VStack(spacing: 0) {
-                        ForEach(Array(tools.enumerated()), id: \.offset) { index, tool in
-                            Button { staff.openWebsite("\(overview.role.dashboard)/\(tool.0)") } label: {
-                                HStack(spacing: 12) {
-                                    Text(String(tool.1.replacingOccurrences(of: "ال", with: "", options: .anchored).prefix(1)))
-                                        .font(Palette.font(15, bold: true)).foregroundStyle(.white).frame(width: 38, height: 38)
-                                        .background(ChannelPalette.gradient(Color(hex: ChannelPalette.values[index % ChannelPalette.values.count])),
-                                                    in: RoundedRectangle(cornerRadius: 12))
-                                    Text(tool.1).font(Palette.font(16)).foregroundStyle(Palette.ink)
-                                    Spacer()
-                                    Image(systemName: "arrow.up.forward.square").foregroundStyle(Palette.muted)
-                                }.padding(.horizontal, 16).padding(.vertical, 11).contentShape(Rectangle())
-                            }.buttonStyle(.plain)
-                            if index < tools.count - 1 { Divider().padding(.horizontal, 16) }
-                        }
-                    }.background(Palette.paper, in: RoundedRectangle(cornerRadius: 22))
                 }
             }
             .padding(.horizontal, 16).padding(.bottom, 110)
@@ -890,7 +860,7 @@ struct StaffProfileScreen: View {
                     Text(subtitle).font(Palette.font(12)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
-                Image(systemName: "chevron.backward").foregroundStyle(Palette.muted)
+                Image(systemName: "chevron.forward").foregroundStyle(Palette.muted)
             }.padding(.horizontal, 16).padding(.vertical, 14).contentShape(Rectangle())
         }.buttonStyle(.plain)
     }

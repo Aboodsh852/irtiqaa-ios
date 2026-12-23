@@ -164,7 +164,7 @@ private struct VoiceCard: View {
                 if reviewed {
                     OutlineButton(title: "إعادة للانتظار", icon: "arrow.uturn.backward", action: onReviewed)
                 } else {
-                    StaffButton(title: "تمّت المراجعة", icon: "checkmark", tone: Palette.greenDeep, action: onReviewed)
+                    StaffButton(title: "تمّت المراجعة", icon: "checkmark", tone: Palette.greenFill, action: onReviewed)
                         .accessibilityIdentifier("voice.reviewed")
                 }
             }
@@ -225,7 +225,7 @@ private struct AudioNoteSheet: View {
                 HStack(spacing: 8) {
                     OutlineButton(title: "إرسال") { send(review: false) }.disabled(text.trimmingCharacters(in: .whitespaces).isEmpty || staff.busy)
                     if onSentAndReviewed != nil {
-                        StaffButton(title: "إرسال وتمّت المراجعة", tone: Palette.greenDeep, busy: staff.busy,
+                        StaffButton(title: "إرسال وتمّت المراجعة", tone: Palette.greenFill, busy: staff.busy,
                                     enabled: !text.trimmingCharacters(in: .whitespaces).isEmpty) { send(review: true) }
                     }
                 }
@@ -403,7 +403,7 @@ private struct QuestionsQueue: View {
                         }
                     } else {
                         if let lesson {
-                            Button { self.lesson = nil } label: { Label("كل الدروس · \(lesson["title"].text)", systemImage: "chevron.forward") }
+                            Button { self.lesson = nil } label: { Label("كل الدروس · \(lesson["title"].text)", systemImage: "chevron.backward") }
                                 .font(Palette.font(14, bold: true)).foregroundStyle(Palette.brand)
                         }
                         let items = value["questions"].rows
@@ -721,7 +721,7 @@ private struct DecisionButtons: View {
     var body: some View {
         HStack(spacing: 8) {
             OutlineButton(title: "رفض", tone: Palette.danger, action: reject).frame(maxWidth: 130)
-            StaffButton(title: "اعتماد", icon: "checkmark", tone: Palette.greenDeep, action: approve)
+            StaffButton(title: "اعتماد", icon: "checkmark", tone: Palette.greenFill, action: approve)
         }.padding(.top, 4)
     }
 }

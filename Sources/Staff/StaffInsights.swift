@@ -45,8 +45,8 @@ struct WeeklyPlanScreen: View {
                     }.accessibilityLabel("الأسبوع السابق")
                     VStack(spacing: 2) {
                         let end = ammanCalendar.date(byAdding: .day, value: 6, to: weekStart) ?? weekStart
-                        Text("أسبوع \(shortArabicDate(weekStart)) — \(shortArabicDate(end))").font(Palette.font(16, bold: true)).foregroundStyle(.white)
-                        Text(weekStart == thisWeek ? "هذا الأسبوع" : weekStart > thisWeek ? "أسبوع قادم" : "أسبوع مضى").font(Palette.font(12, bold: true)).foregroundStyle(Palette.green)
+                        Text("من \(shortArabicDate(weekStart)) إلى \(shortArabicDate(end))").font(Palette.font(16, bold: true)).foregroundStyle(.white)
+                        Text(weekStart == thisWeek ? "هذا الأسبوع" : weekStart > thisWeek ? "أسبوع قادم" : "أسبوع مضى").font(Palette.font(12, bold: true)).foregroundStyle(Palette.onPurple)
                     }.frame(maxWidth: .infinity)
                     Button { weekStart = ammanCalendar.date(byAdding: .day, value: 7, to: weekStart) ?? weekStart } label: {
                         Image(systemName: "chevron.left").foregroundStyle(.white).frame(width: 44, height: 44)
@@ -72,7 +72,7 @@ struct WeeklyPlanScreen: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     let start = planDate(p["week_start"].text) ?? Date()
                                     let end = planDate(days["_end_date"].text) ?? (ammanCalendar.date(byAdding: .day, value: 6, to: start) ?? start)
-                                    Text("\(shortArabicDate(start)) — \(shortArabicDate(end))").font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink)
+                                    Text("من \(shortArabicDate(start)) إلى \(shortArabicDate(end))").font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink)
                                     Text("\(written) من 7 أيام مكتوبة").font(Palette.font(12)).foregroundStyle(Palette.muted)
                                 }
                                 Spacer()
@@ -401,7 +401,7 @@ struct BackupScreen: View {
                     if let file {
                         ShareLink(item: file) {
                             Label("حفظ النسخة أو مشاركتها", systemImage: "square.and.arrow.up").font(Palette.font(16, bold: true)).foregroundStyle(.white)
-                                .frame(maxWidth: .infinity, minHeight: 50).background(Palette.greenDeep, in: RoundedRectangle(cornerRadius: 16))
+                                .frame(maxWidth: .infinity, minHeight: 50).background(Palette.greenFill, in: RoundedRectangle(cornerRadius: 16))
                         }
                     } else {
                         StaffButton(title: "تجهيز النسخة", icon: "arrow.down.circle", busy: busy) { download() }

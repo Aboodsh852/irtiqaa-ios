@@ -120,6 +120,7 @@ private struct DeleteAccountSheet: View {
                     }.disabled(password.isEmpty || busy).accessibilityIdentifier("account.delete.confirm")
                 }
             }
+            .scrollContentBackground(.hidden).background(Palette.canvas)
             .navigationTitle("حذف الحساب").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("إلغاء") { dismiss() }.disabled(busy) } }
         }

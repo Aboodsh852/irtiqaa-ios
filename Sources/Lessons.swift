@@ -89,7 +89,7 @@ struct LessonsScreen: View {
                         .buttonStyle(.plain).disabled(!LessonLogic.available(row, now: now)).accessibilityIdentifier("lesson.\(row.id)")
                 }
             }
-        }.toolbar(.hidden, for: .navigationBar)
+        }.clockStrip().toolbar(.hidden, for: .navigationBar)
             .task { await library.load(session) }.task(id: session.account) { await required.check(session) }.refreshable { await library.load(session) }
             .navigationDestination(item: $navigation.openLessonID) { id in LessonScreen(id: id) }
     }
@@ -140,7 +140,7 @@ struct NextLessonHero: View {
     private var started: Bool { steps.contains { $0.2 } }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(started ? "تابع من حيث توقفت" : "درسك التالي").font(Palette.font(14, bold: true)).foregroundStyle(Palette.green)
+            Text(started ? "تابع من حيث توقفت" : "درسك التالي").font(Palette.font(14, bold: true)).foregroundStyle(Palette.onPurple)
             Text(lesson["title"].text).font(Palette.font(22, bold: true)).foregroundStyle(.white).multilineTextAlignment(.leading).lineLimit(3)
             Text(lesson["matn_name"].text.nonempty ?? lesson["program_name"].text).font(Palette.font(14)).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
             if !steps.isEmpty {

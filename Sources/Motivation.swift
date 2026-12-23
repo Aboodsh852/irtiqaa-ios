@@ -157,6 +157,8 @@ struct MotivationScreen: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Palette.canvas)
         .navigationTitle("محفزاتي").navigationBarTitleDisplayMode(.inline)
+        // The purple card passing under the bar must not turn it black.
+        .toolbarBackground(Palette.canvas, for: .navigationBar).toolbarBackground(.visible, for: .navigationBar)
         .task { await center.refresh(session) }
         .sheet(item: $openBadge) { badge in BadgeSheet(badge: badge).presentationDetents([.medium]) }
         .sheet(item: $submitting) { task in SubmitTaskSheet(task: task).presentationDetents([.medium, .large]) }
@@ -266,7 +268,7 @@ struct LevelHero: View {
             HStack(alignment: .center, spacing: 16) {
                 LevelRing(progress: progress, level: max(1, p["level"].int), size: 96)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(greetingName(name) ?? "رحلتك").font(Palette.font(14, bold: true)).foregroundStyle(Palette.green)
+                    Text(greetingName(name) ?? "رحلتك").font(Palette.font(14, bold: true)).foregroundStyle(Palette.onPurple)
                     Text("\(p["total"].int)").font(Palette.font(38, bold: true)).foregroundStyle(.white).monospacedDigit()
                         .contentTransition(.numericText())
                     Text("نقطة في رحلتك").font(Palette.font(13)).foregroundStyle(.white.opacity(0.78))
@@ -533,7 +535,7 @@ struct QuickChallengeCard: View {
                         Image(systemName: "bolt").font(.system(size: 20, weight: .bold)).foregroundStyle(Palette.green)
                             .frame(width: 42, height: 42).background(.white.opacity(0.14), in: Circle())
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("تحدٍّ سريع").font(Palette.font(12, bold: true)).foregroundStyle(Palette.green)
+                            Text("تحدٍّ سريع").font(Palette.font(12, bold: true)).foregroundStyle(Palette.onPurple)
                             Text(item["title"].text).font(Palette.font(16, bold: true)).foregroundStyle(.white)
                         }
                         Spacer()
@@ -792,7 +794,7 @@ struct DailyQuestsCard: View {
                 }.accessibilityElement(children: .combine)
             }
             if daily["all_done"].flag && !daily["claimed"].flag {
-                StaffButton(title: "استلم مكافأة اليوم", icon: "gift", tone: Palette.greenDeep, busy: busy) {
+                StaffButton(title: "استلم مكافأة اليوم", icon: "gift", tone: Palette.greenFill, busy: busy) {
                     busy = true
                     Task {
                         defer { busy = false }

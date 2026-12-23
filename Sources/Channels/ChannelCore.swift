@@ -10,6 +10,8 @@ import FirebaseMessaging
 enum ChannelPalette {
     static let values: [UInt32] = [0x4A3E97, 0x3B7D2A, 0x6656D3, 0x4E9A36, 0x2E2660, 0x2F6A22]
     private static let senderTones: [UInt32] = [0x4A3E97, 0x3B7D2A, 0x6656D3, 0x2F6A22, 0x2E2660, 0x4E8F37]
+    /// The same senders in the dark look: the brand's two colours, lighter.
+    private static let nightTones: [UInt32] = [0xA99FF0, 0x86CC6A, 0x9C8FF5, 0x9AD683, 0xBDB5F5, 0x79C25C]
     /// Anything outside the identity palette (an old or web-set colour) shows as the indigo.
     static func value(_ hex: String?) -> UInt32 {
         let parsed = UInt32((hex ?? "").replacingOccurrences(of: "#", with: ""), radix: 16) ?? 0
@@ -20,7 +22,8 @@ enum ChannelPalette {
     /// A steady colour per sender (a stable sum, since Swift's hashValue changes per launch).
     static func sender(_ id: String) -> Color {
         let sum = id.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0x7fffffff }
-        return Color(hex: senderTones[sum % senderTones.count])
+        let tone = sum % senderTones.count
+        return Palette.dynamic(senderTones[tone], nightTones[tone])
     }
     static func gradient(_ tone: Color) -> LinearGradient {
         LinearGradient(colors: [tone.opacity(0.82), tone], startPoint: .topLeading, endPoint: .bottomTrailing)

@@ -78,7 +78,7 @@ struct DetailHeader<Actions: View>: View {
     var body: some View {
         HStack(spacing: 10) {
             Button { dismiss() } label: {
-                Image(systemName: "chevron.forward").font(.system(size: 17, weight: .bold)).foregroundStyle(Palette.ink)
+                Image(systemName: "chevron.backward").font(.system(size: 17, weight: .bold)).foregroundStyle(Palette.ink)
                     .frame(width: 44, height: 44).background(Palette.paper, in: Circle())
             }.buttonStyle(.plain).accessibilityLabel("رجوع").accessibilityIdentifier("staff.back")
             VStack(alignment: .leading, spacing: 1) {
@@ -142,7 +142,7 @@ struct SectionTitle: View {
 struct StaffAvatar: View {
     let name: String
     var size: CGFloat = 44
-    private static let tones = [Palette.brand, Palette.greenDeep, Color(hex: 0x6656D3), Color(hex: 0x2F6A22)]
+    private static let tones = [Palette.brand, Palette.greenFill, Color(hex: 0x6656D3), Color(hex: 0x2F6A22)]
     var body: some View {
         let words = name.split(separator: " ").prefix(2)
         let initials = words.compactMap { $0.first.map(String.init) }.joined(separator: " ")
@@ -487,7 +487,7 @@ struct UploadField: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: icon).font(.system(size: 18)).foregroundStyle(key == nil ? Palette.muted : .white)
-                .frame(width: 44, height: 44).background(key == nil ? Palette.canvas : Palette.greenDeep, in: RoundedRectangle(cornerRadius: 14))
+                .frame(width: 44, height: 44).background(key == nil ? Palette.canvas : Palette.greenFill, in: RoundedRectangle(cornerRadius: 14))
             VStack(alignment: .leading, spacing: 3) {
                 Text(label).font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink)
                 if let progress {

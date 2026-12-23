@@ -76,7 +76,7 @@ struct MoreScreen: View {
                 MoreRow(icon: "graduationcap", title: "انضمام لبرنامج أو مسار", subtitle: "ما هو مفتوح للتسجيل الآن، بحسابك نفسه")
             }.buttonStyle(PressStyle()).accessibilityIdentifier("more.join")
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .clockStrip().toolbar(.hidden, for: .navigationBar)
         .task { await center.refresh(session) }
         .refreshable { await center.refresh(session) }
         .sheet(isPresented: $switching) { AccountSwitcherSheet().presentationDetents([.medium, .large]) }
@@ -91,7 +91,7 @@ struct MotivationTeaser: View {
         HStack(spacing: 14) {
             LevelRing(progress: center.levelProgress, level: max(1, m["points"]["level"].int), size: 80)
             VStack(alignment: .leading, spacing: 3) {
-                Text("محفزاتي").font(Palette.font(13, bold: true)).foregroundStyle(Palette.green)
+                Text("محفزاتي").font(Palette.font(13, bold: true)).foregroundStyle(Palette.onPurple)
                 Text(name).font(Palette.font(17, bold: true)).foregroundStyle(.white).lineLimit(1)
                 Text(center.ready ? "\(m["points"]["total"].int) نقطة · الدرجة \(m["points"]["tier"]["label"].text) · سلسلة \(m["streak"]["current"].int)"
                      : "النقاط والأوسمة والتحديات")
@@ -154,7 +154,7 @@ struct RewardStoreScreen: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 10) {
                         HeroCard {
-                            Text("رصيدك").font(Palette.font(13, bold: true)).foregroundStyle(Palette.green)
+                            Text("رصيدك").font(Palette.font(13, bold: true)).foregroundStyle(Palette.onPurple)
                             Text("\(points) نقطة").font(Palette.font(30, bold: true)).foregroundStyle(.white)
                             Text("تُخصم النقاط عند الطلب، وتُعاد إليك كاملة إن لم يُعتمد.").font(Palette.font(13)).foregroundStyle(.white.opacity(0.8))
                         }.entrance(0)
@@ -296,8 +296,8 @@ struct WeekPlanBlock: View {
         let thisWeek = today >= start && today <= end
         VStack(alignment: .leading, spacing: 8) {
             HeroCard {
-                Text(thisWeek ? "هذا الأسبوع" : start > today ? "الأسبوع القادم" : "الأسبوع الماضي").font(Palette.font(13, bold: true)).foregroundStyle(Palette.green)
-                Text("\(shortArabicDate(start)) — \(shortArabicDate(end))").font(Palette.font(22, bold: true)).foregroundStyle(.white)
+                Text(thisWeek ? "هذا الأسبوع" : start > today ? "الأسبوع القادم" : "الأسبوع الماضي").font(Palette.font(13, bold: true)).foregroundStyle(Palette.onPurple)
+                Text("من \(shortArabicDate(start)) إلى \(shortArabicDate(end))").font(Palette.font(22, bold: true)).foregroundStyle(.white)
                 Text("\(plan["program_name"].text) · \(plan["supervisor_name"].text)").font(Palette.font(13)).foregroundStyle(.white.opacity(0.8))
             }
             ForEach(Array(planDays.enumerated()), id: \.offset) { index, day in

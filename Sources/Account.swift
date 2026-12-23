@@ -168,7 +168,7 @@ struct NotificationsScreen: View {
                 }.buttonStyle(.plain).accessibilityIdentifier("notification.\(notification.id)")
             }
             }
-        }.toolbar(.hidden, for: .navigationBar).task { await load() }.refreshable { await load() }
+        }.clockStrip().toolbar(.hidden, for: .navigationBar).task { await load() }.refreshable { await load() }
             .onChange(of: navigation.openNotificationID) { _, id in openRequested(id) }
             .sheet(item: $selected) { notification in
                 NavigationStack {

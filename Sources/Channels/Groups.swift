@@ -97,7 +97,7 @@ struct GroupCreateScreen: View {
                 }
                 Section {
                     if let notice { Text(notice).foregroundStyle(Palette.danger) }
-                    StaffButton(title: busy ? "جارٍ الإنشاء…" : "إنشاء المجموعة", icon: "person.3.sequence", tone: Palette.greenDeep, busy: busy,
+                    StaffButton(title: busy ? "جارٍ الإنشاء…" : "إنشاء المجموعة", icon: "person.3.sequence", tone: Palette.greenFill, busy: busy,
                                 enabled: !name.trimmingCharacters(in: .whitespaces).isEmpty && !pool.isEmpty && (pickAll || !picked.isEmpty) && (!managerMode || supervisor != nil)) {
                         create(programID: current.id)
                     }.listRowBackground(Color.clear).accessibilityIdentifier("group.create")
@@ -110,6 +110,7 @@ struct GroupCreateScreen: View {
                 HStack { Spacer(); ProgressView(); Spacer() }
             }
         }
+        .scrollContentBackground(.hidden).background(Palette.canvas)
         .font(Palette.font(15)).scrollContentBackground(.hidden).background(Palette.canvas)
         .navigationTitle("مجموعة جديدة").navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
@@ -181,7 +182,7 @@ struct GroupMembersScreen: View {
                 }
                 Section {
                     if let notice { Text(notice).foregroundStyle(Palette.danger) }
-                    StaffButton(title: busy ? "جارٍ الحفظ…" : "حفظ الأعضاء", tone: Palette.greenDeep, busy: busy, enabled: all || !picked.isEmpty) { save() }
+                    StaffButton(title: busy ? "جارٍ الحفظ…" : "حفظ الأعضاء", tone: Palette.greenFill, busy: busy, enabled: all || !picked.isEmpty) { save() }
                         .listRowBackground(Color.clear)
                 }
             } else {

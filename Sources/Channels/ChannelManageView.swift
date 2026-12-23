@@ -250,6 +250,7 @@ private struct EditChannelSheet: View {
                 Section("الوصف") { TextField("عمّ تتحدث القناة؟", text: $details, axis: .vertical).lineLimit(2...6) }
                 Section("اللون") { ColorChoices(selected: $color) }
             }
+            .scrollContentBackground(.hidden).background(Palette.canvas)
             .font(Palette.font(16))
             .navigationTitle("تعديل القناة").navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -461,6 +462,7 @@ struct AdminEditorScreen: View {
                 Section { Button("إزالة من فريق القناة", role: .destructive) { confirmRemove = true } }
             }
         }
+        .scrollContentBackground(.hidden).background(Palette.canvas)
         .font(Palette.font(16))
         .navigationTitle(current == nil ? "تعيين في الفريق" : "صلاحيات العضو").navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -760,6 +762,7 @@ struct ChannelCreateScreen: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden).background(Palette.canvas)
         .font(Palette.font(16))
         .navigationTitle("قناة جديدة").navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -251,14 +251,14 @@ struct LessonScreen: View {
             } else {
                 if let next = LessonLogic.next(library.lessons, after: currentID) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("التالي في مسارك").font(Palette.font(14, bold: true)).foregroundStyle(Palette.green)
+                        Text("التالي في مسارك").font(Palette.font(14, bold: true)).foregroundStyle(Palette.onPurple)
                         Text(next["title"].text).font(Palette.font(19, bold: true)).foregroundStyle(.white)
                         Text(next["matn_name"].text.nonempty ?? next["program_name"].text).font(Palette.font(12)).foregroundStyle(.white.opacity(0.67))
                         Button { resource.value = .null; active = nil; replacementID = next.id } label: {
                             Label("ابدأ الدرس التالي", systemImage: "arrow.left").font(Palette.font(16, bold: true)).frame(maxWidth: .infinity, minHeight: 50)
                                 .foregroundStyle(Palette.night).background(Palette.green, in: RoundedRectangle(cornerRadius: 16))
                         }.buttonStyle(.plain).padding(.top, 6).accessibilityIdentifier("lesson.next")
-                    }.padding(18).background(Palette.brand, in: RoundedRectangle(cornerRadius: 26))
+                    }.padding(18).background(Palette.hero, in: RoundedRectangle(cornerRadius: 26))
                 } else {
                     HStack(spacing: 11) {
                         Image(systemName: "checkmark.circle").foregroundStyle(Palette.greenDeep)

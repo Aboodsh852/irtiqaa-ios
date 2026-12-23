@@ -1076,6 +1076,7 @@ struct ReportMessageSheet: View {
                     TextField("ما الذي حدث؟", text: $note, axis: .vertical).lineLimit(2...5)
                 }
             }
+            .scrollContentBackground(.hidden).background(Palette.canvas)
             .navigationTitle("الإبلاغ عن رسالة " + name).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("إلغاء") { dismiss() } }
@@ -1177,6 +1178,7 @@ struct PollComposerSheet: View {
                     Toggle("تصويت سري", isOn: $anonymous)
                 }
             }
+            .scrollContentBackground(.hidden).background(Palette.canvas)
             .font(Palette.font(16))
             .navigationTitle("تصويت جديد").navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1218,6 +1220,7 @@ struct RestrictSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden).background(Palette.canvas)
             .font(Palette.font(16))
             .navigationTitle("تقييد " + name).navigationBarTitleDisplayMode(.inline)
             .toolbar {

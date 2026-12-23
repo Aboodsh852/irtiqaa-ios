@@ -27,7 +27,7 @@ struct StaffHomeScreen: View {
                                 Text("حسابك يعمل بكلمة مرور مؤقتة. غيّرها من حسابي.").font(Palette.font(13)).foregroundStyle(Palette.muted)
                             }
                             Spacer()
-                            Image(systemName: "chevron.backward").foregroundStyle(Palette.muted)
+                            Image(systemName: "chevron.forward").foregroundStyle(Palette.muted)
                         }
                     }
                 }
@@ -111,7 +111,7 @@ private struct WaitingBoard: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 28))
-        .accessibilityIdentifier("staff.waiting")
+        .accessibilityElement(children: .contain).accessibilityIdentifier("staff.waiting")
     }
     private func tile(_ count: Int, _ label: String, _ icon: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -152,22 +152,22 @@ private struct QuickActions: View {
         var list: [Item] = []
         if manages {
             list.append(Item(id: "درس جديد", icon: "video.badge.plus", tone: Palette.brand) { staff.open(StaffRoute.lessonEdit(nil)) })
-            list.append(Item(id: "اختبار جديد", icon: "doc.badge.plus", tone: Palette.greenDeep) { staff.open(StaffRoute.quizEdit(nil)) })
+            list.append(Item(id: "اختبار جديد", icon: "doc.badge.plus", tone: Palette.greenFill) { staff.open(StaffRoute.quizEdit(nil)) })
         } else {
             list.append(Item(id: "الحضور", icon: "checklist", tone: Palette.brand) { staff.show(.students, segment: 1) })
-            list.append(Item(id: "الخطة", icon: "calendar", tone: Palette.greenDeep) { staff.openTool("weekly") })
+            list.append(Item(id: "الخطة", icon: "calendar", tone: Palette.greenFill) { staff.openTool("weekly") })
         }
         list.append(Item(id: "إشعار", icon: "megaphone.fill", tone: Palette.brand) { staff.open(StaffRoute.compose(nil)) })
-        list.append(Item(id: "التحديات", icon: "trophy.fill", tone: Palette.greenDeep) { staff.openTool("challenges") })
+        list.append(Item(id: "التحديات", icon: "trophy.fill", tone: Palette.greenFill) { staff.openTool("challenges") })
         list.append(Item(id: "الصدارة", icon: "chart.bar.fill", tone: Palette.brand) { staff.openTool("progress") })
         if manages {
-            list.append(Item(id: "الفريق", icon: "person.3.fill", tone: Palette.greenDeep) { staff.open(StaffRoute.team) })
+            list.append(Item(id: "الفريق", icon: "person.3.fill", tone: Palette.greenFill) { staff.open(StaffRoute.team) })
             list.append(Item(id: "التقارير", icon: "chart.pie.fill", tone: Palette.brand) { staff.openTool("reports") })
         } else {
-            list.append(Item(id: "مجموعاتي", icon: "bubble.left.and.bubble.right.fill", tone: Palette.greenDeep) { staff.open(ChannelRoute.list) })
+            list.append(Item(id: "مجموعاتي", icon: "bubble.left.and.bubble.right.fill", tone: Palette.greenFill) { staff.open(ChannelRoute.list) })
             list.append(Item(id: "رسالة", icon: "square.and.pencil", tone: Palette.brand) { staff.open(StaffRoute.messages) })
         }
-        list.append(Item(id: "كل الأدوات", icon: "square.grid.2x2.fill", tone: Palette.greenDeep) { staff.show(.tools) })
+        list.append(Item(id: "كل الأدوات", icon: "square.grid.2x2.fill", tone: Palette.greenFill) { staff.show(.tools) })
         return list
     }
 }

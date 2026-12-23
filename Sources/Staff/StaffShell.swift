@@ -91,6 +91,8 @@ struct StaffApp: View {
     private func stack(_ tab: StaffTab) -> some View {
         NavigationStack(path: staff.path(tab)) {
             root(tab)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .background(Palette.canvas.ignoresSafeArea())
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: StaffRoute.self) { route in StaffDestination(route: route) }
                 .channelDestinations()

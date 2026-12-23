@@ -114,7 +114,7 @@ struct GardenScreen: View {
             Button {
                 if visiting != hostID { visiting = hostID; selected = nil } else { dismiss() }
             } label: {
-                Image(systemName: "chevron.forward").font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "chevron.backward").font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 44, height: 44).background(.black.opacity(0.25), in: Circle())
             }.accessibilityLabel("رجوع")
             VStack(alignment: .leading, spacing: 1) {
@@ -182,7 +182,7 @@ struct GardenScreen: View {
                 } else {
                     HStack(spacing: 8) {
                         if harvestable(plant) {
-                            StaffButton(title: "اقطف", icon: "basket", tone: Palette.greenDeep, busy: busy) {
+                            StaffButton(title: "اقطف", icon: "basket", tone: Palette.greenFill, busy: busy) {
                                 act("garden_harvest", ["plant_id": .string(plant.id)]) { r in "🍎 قطفت الثمار: +\(r["reward"].int) نقطة" }
                             }
                         }
@@ -359,7 +359,7 @@ struct GiftComposer: View {
                     .onChange(of: message) { _, value in if value.count > 200 { message = String(value.prefix(200)) } }
             }
             Section {
-                StaffButton(title: "أهدِها", icon: "gift", tone: Palette.greenDeep, busy: busy, enabled: to != nil) {
+                StaffButton(title: "أهدِها", icon: "gift", tone: Palette.greenFill, busy: busy, enabled: to != nil) {
                     if let to { send(to, message.trimmingCharacters(in: .whitespacesAndNewlines)) }
                 }.listRowBackground(Color.clear)
             }
@@ -392,7 +392,7 @@ struct DuaComposer: View {
                 TextField("دعاء من القلب", text: $text, axis: .vertical).lineLimit(2...5)
             }
             Section {
-                StaffButton(title: "أرسل الدعاء", icon: "hands.and.sparkles", tone: Palette.greenDeep, busy: busy) {
+                StaffButton(title: "أرسل الدعاء", icon: "hands.and.sparkles", tone: Palette.greenFill, busy: busy) {
                     send(template, text.trimmingCharacters(in: .whitespacesAndNewlines))
                 }.listRowBackground(Color.clear)
             }

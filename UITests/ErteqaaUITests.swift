@@ -235,7 +235,7 @@ final class ErteqaaUITests: XCTestCase {
         app.swipeDown(); app.swipeDown()
         open("more.garden")
         XCTAssertTrue(element("garden.screen").waitForExistence(timeout: 8))
-        sleep(8)
+        sleep(25)   // the simulator draws the 3D scene slowly
         capture("4A-garden")
     }
     /// Joining, own data, messages and the study room.
