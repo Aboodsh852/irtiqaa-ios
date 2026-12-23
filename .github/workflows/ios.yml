@@ -1,0 +1,91 @@
+# Compile every target once, then test the parts side by side. Free on a public repository; no secrets are used.
+name: ios
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile everything for the simulator
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          brew install xcodegen > /dev/null; mkdir -p out
+          xcodegen generate --quiet
+          status=0
+          xcodebuild build-for-testing -project Erteqaa.xcodeproj -scheme Erteqaa -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DD ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -quiet > out/build.txt 2>&1 || status=$?
+          grep -E "error: " out/build.txt | sort -u | sed "s#$PWD/##g" | tee out/compile-errors.txt | head -100
+          [ $status = 0 ] && mv build/DD/Build/Products build/Products && tar -czf products.tgz build/Products
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() }}
+        with: { name: products, path: products.tgz, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: part-build, path: out, retention-days: 7 }
+  device:
+    # The app as an iPhone would run it (Release, unsigned), with the push library added from its public package.
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          brew install xcodegen > /dev/null; mkdir -p out
+          python3 ci/with_push.py && xcodegen generate --quiet --spec project-push.yml
+          status=0
+          xcodebuild build -project Erteqaa.xcodeproj -scheme Erteqaa -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/Device CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -quiet > out/device.txt 2>&1 || status=$?
+          grep -E "error: " out/device.txt | sort -u | sed "s#$PWD/##g" | tee out/device-errors.txt | head -60
+          echo "exit $status" > out/device-result.txt; exit $status
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: part-device, path: out, retention-days: 7 }
+  test:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [student, more, staff, manage]
+        size: [small, large]
+        include:
+          - { shard: unit, size: large }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: products }
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          tar -xzf products.tgz && bash ci/test.sh ${{ matrix.shard }} ${{ matrix.size }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'part-${{ matrix.shard }}-${{ matrix.size }}', path: out, retention-days: 7 }
+  results:
+    needs: [build, device, test]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'part-*', path: parts }
+      - name: Join the parts and publish them on the results branch
+        env: { TOKEN: '${{ github.token }}' }
+        run: |
+          pip install --quiet pillow; python3 ci/collect.py
+          cp parts/part-build/compile-errors.txt parts/part-device/device-errors.txt parts/part-device/device-result.txt results/ 2>/dev/null || true
+          state="build=${{ needs.build.result }} device=${{ needs.device.result }} test=${{ needs.test.result }}"
+          cd results; echo "$state" >> summary.txt
+          git init -q -b results; git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add -A; git commit -qm "${{ github.sha }} $state"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" results

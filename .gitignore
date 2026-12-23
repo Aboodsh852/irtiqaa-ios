@@ -1,0 +1,12 @@
+*.xcodeproj/
+DerivedData/
+build/
+out/
+raw/
+*.xcresult/
+*.ipa
+*.p12
+*.p8
+*.mobileprovision
+GoogleService-Info.plist
+.results/
