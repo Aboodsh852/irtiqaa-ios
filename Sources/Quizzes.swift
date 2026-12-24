@@ -31,7 +31,7 @@ struct QuizzesScreen: View {
             }
             ForEach(shown) { quiz in
                 NavigationLink { QuizScreen(id: quiz.id) } label: { QuizRow(quiz: quiz, status: quizStatus(quiz)) }
-                    .buttonStyle(.plain).disabled(!LessonLogic.available(quiz) && !quiz["retry_approved"].flag && !quiz["is_recovery_quiz"].flag)
+                    .buttonStyle(PressStyle()).disabled(!LessonLogic.available(quiz) && !quiz["retry_approved"].flag && !quiz["is_recovery_quiz"].flag)
             }
         }.clockStrip().toolbar(.hidden, for: .navigationBar).task { await load() }.refreshable { await load() }
             .navigationDestination(item: $navigation.openQuizID) { id in QuizScreen(id: id) }
@@ -67,7 +67,7 @@ struct QuizRow: View {
             Image(systemName: badge.2).font(.system(size: 18, weight: .semibold)).foregroundStyle(badge.1)
                 .frame(width: 48, height: 48).background(badge.0, in: RoundedRectangle(cornerRadius: 16))
             VStack(alignment: .leading, spacing: 3) {
-                Text([quiz["duration_minutes"].int > 0 ? "\(quiz["duration_minutes"].int) دقيقة" : "", quiz["program_name"].text].filter { !$0.isEmpty }.joined(separator: " · "))
+                Text([quiz["duration_minutes"].int > 0 ? arabicCount(quiz["duration_minutes"].int, one: "دقيقة واحدة", two: "دقيقتان", few: "دقائق", many: "دقيقة") : "", quiz["program_name"].text].filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(Palette.font(12, bold: true)).foregroundStyle(Palette.greenDeep).lineLimit(1)
                 Text(quiz["title"].text).font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink).lineLimit(2).multilineTextAlignment(.leading)
                 Text(status).font(Palette.font(13)).foregroundStyle(retry ? Palette.greenDeep : Palette.muted)
@@ -104,79 +104,135 @@ struct QuizScreen: View {
             close: quiz["close_at"].double, ignoresClose: quiz["retry_approved"].flag || quiz["is_recovery_quiz"].flag,
             now: now.timeIntervalSince1970)
     }
-    private var answered: Int { questions.filter { !(draft.answers[$0.id] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.count }
+    private func isAnswered(_ q: JSON) -> Bool { !(draft.answers[q.id] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    private var answered: Int { questions.filter { isAnswered($0) }.count }
+    private var passedReview: Bool { review.exists && review["passed"].flag }
+    /// The questions are on screen and being answered.
+    private var live: Bool { quiz.exists && !result.exists && !passedReview && started && !questions.isEmpty }
     var body: some View {
-        Page {
-            ResourceStatus(resource: resource) { Task { await load() } }
-            if quiz.exists {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(inline.exists ? "تمرين الدرس" : "على بركة الله").font(Palette.font(14, bold: true)).foregroundStyle(Palette.greenDeep)
-                    Text(quiz["title"].text).font(Palette.font(23, bold: true)).foregroundStyle(Palette.ink)
-                    if !quiz["description"].text.isEmpty { Text(quiz["description"].text).font(Palette.font(14)).foregroundStyle(Palette.muted) }
+        ScrollViewReader { proxy in
+            Page {
+                ResourceStatus(resource: resource) { Task { await load() } }
+                if quiz.exists {
+                    heading.id("top")
+                    stage
                 }
-                if result.exists { resultCard(result) }
-                else if review.exists && review["passed"].flag {
-                    resultCard(review)
-                    ForEach(questions) { q in Paper { Text(q["text"].text).font(Palette.font(18, bold: true)); Text("إجابتك: \(answerText(q, review["answers"][q.id].text))"); Text("الصواب: \(answerText(q, review["correct_answers"][q.id].text))").foregroundStyle(Palette.greenDeep) } }
-                } else if started && !questions.isEmpty {
-                    HStack { Pill(text: "\(answered) / \(questions.count) إجابة"); Spacer(); if !inline.exists { Label(String(format: "%02d:%02d", remaining / 60, remaining % 60), systemImage: "timer").monospacedDigit().foregroundStyle(remaining < 60 ? Palette.danger : Palette.brand) } }
-                    Text("تُحفظ الإجابات على جهازك تلقائيًا حتى تسليمها.").font(Palette.font(12)).foregroundStyle(Palette.muted)
-                    ForEach(Array(questions.enumerated()), id: \.element.id) { index, question in questionCard(question, index: index) }
-                    PrimaryButton(title: "تسليم الإجابات", icon: "paperplane.fill", busy: resource.busy) { confirm = true }
-                    if remaining == 0 { Text("انتهى الوقت. نرسل إجاباتك المحفوظة؛ إذا تعذّر الاتصال أعد المحاولة بزر التسليم.").foregroundStyle(Palette.danger) }
-                } else if !resource.value["can_take"].flag && (quiz["score"].exists || resource.value["expired"].flag || resource.value["performance_expired"].flag) {
-                    if quiz["score"].exists { resultCard(quiz) }
-                    else { EmptyState(title: "انتهت فترة الأداء", subtitle: "يمكنك طلب فرصة استثنائية من إدارة البرنامج.", icon: "calendar") }
-                    if !inline.exists {
-                        Paper {
-                            Text(quiz["retry_pending"].flag ? "طلب الإعادة قيد المراجعة" : "طلب فرصة أخرى").font(Palette.font(20, bold: true))
-                            if !quiz["retry_pending"].flag {
-                                TextField("سبب طلب الإعادة", text: $retryReason, axis: .vertical).fieldStyle()
-                                PrimaryButton(title: "إرسال طلب الإعادة", icon: "arrow.clockwise", busy: resource.busy) {
-                                    Task { if await resource.perform(session, body: ["action": .string("quiz_retry_request"), "quiz_id": .string(id), "reason": .string(retryReason)]) != nil { await load() } }
-                                }.disabled(retryReason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                            }
-                        }
-                    }
-                } else {
-                    Paper {
-                        Label("المدة: \(quiz["duration_minutes"].int) دقيقة", systemImage: "timer")
-                        Label("الأسئلة: \(resource.value["question_count"].int) سؤال", systemImage: "list.number")
-                        Label("درجة الاجتياز: \(percent(quiz["pass_score"].int))", systemImage: "checkmark.seal")
-                        if quiz["close_at"].double > 0 {
-                            let left = quiz["close_at"].double - now.timeIntervalSince1970
-                            Label(closeLine(quiz["close_at"].double, left: left), systemImage: "calendar.badge.clock").foregroundStyle(left > 0 && left < 86_400 ? Palette.danger : Palette.ink)
-                        }
-                        if quiz["attempts"].int > 0 || quiz["score"].exists {
-                            Label("المحاولة \(quiz["attempts"].int + 1)\(quiz["score"].exists ? " · درجتك السابقة \(percent(quiz["score"].int))" : "")", systemImage: "arrow.counterclockwise")
-                        }
-                        Text("قبل أن تبدأ").font(Palette.font(15, bold: true)).foregroundStyle(Palette.greenDeep).padding(.top, 4)
-                        Text("يبدأ الوقت عند الضغط على بدء الاختبار، ويستمر حتى لو أغلقت التطبيق. تُحفظ إجاباتك على الجهاز أولًا بأول، فاختر وقتًا هادئًا واتصالًا ثابتًا.").foregroundStyle(Palette.muted)
-                        if resource.value["can_take"].flag {
-                            PrimaryButton(title: "بدء الاختبار", icon: "play.fill", busy: resource.busy) {
-                                Task {
-                                    _ = await resource.perform(session, body: ["action": .string("quiz_start"), "quiz_id": .string(id), "question_set_id": resource.value["question_set_id"]], success: "بدأ الاختبار")
-                                    // Reconcile even when the network response was lost after committing.
-                                    await load()
-                                }
-                            }
-                        } else { Text("الاختبار غير متاح للمحاولة الآن.").foregroundStyle(Palette.muted) }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if live {
+                    QuizStrip(questions: questions.map { QuizStrip.Mark(id: $0.id, answered: isAnswered($0), saved: draft.bookmarks.contains($0.id)) },
+                              remaining: inline.exists ? nil : remaining) { id in
+                        withAnimation(.snappy) { proxy.scrollTo("q." + id, anchor: .top) }
                     }
                 }
             }
-        }.navigationTitle("الاختبار").navigationBarTitleDisplayMode(.inline)
-            .task { await load() }
-            .onChange(of: draft) { _, _ in if !draftKey.isEmpty { draft.save(draftKey) } }
-            .onReceive(timer) { time in
-                now = time
-                if remaining == 0, !questions.isEmpty, !result.exists, !resource.busy, !attemptedExpirySubmit {
-                    attemptedExpirySubmit = true; Task { await submit() }
-                }
-            }
+            .onChange(of: result.exists) { _, shown in if shown { withAnimation { proxy.scrollTo("top", anchor: .top) } } }
             .confirmationDialog("تسليم الاختبار؟", isPresented: $confirm, titleVisibility: .visible) {
+                if let first = questions.first(where: { !isAnswered($0) }) {
+                    Button("إلى أول سؤال بلا إجابة") { withAnimation(.snappy) { proxy.scrollTo("q." + first.id, anchor: .top) } }
+                }
                 Button("تسليم الآن") { Task { await submit() } }
                 Button("مراجعة الإجابات", role: .cancel) {}
-            } message: { Text("أجبت عن \(answered) من \(questions.count) سؤال. لا يمكن تعديل الإجابات بعد التسليم.") }
+            } message: { Text("أجبت عن \(answered) من \(questions.count). لا يمكن تعديل الإجابات بعد التسليم.") }
+        }
+        .navigationTitle(inline.exists ? "التمرين" : "الاختبار").navigationBarTitleDisplayMode(.inline)
+        .task { await load() }
+        .onChange(of: draft) { _, _ in if !draftKey.isEmpty { draft.save(draftKey) } }
+        .onReceive(timer) { time in
+            now = time
+            if live, !inline.exists, remaining == 60 {
+                Feel.warn()
+                UIAccessibility.post(notification: .announcement, argument: "بقيت دقيقة واحدة")
+            }
+            if remaining == 0, !questions.isEmpty, !result.exists, !resource.busy, !attemptedExpirySubmit {
+                attemptedExpirySubmit = true; Task { await submit() }
+            }
+        }
+    }
+    private var heading: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(inline.exists ? "تمرين الدرس" : "على بركة الله").font(Palette.font(14, bold: true)).foregroundStyle(Palette.greenDeep)
+            Text(quiz["title"].text).font(Palette.font(23, bold: true)).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
+            if !quiz["description"].text.isEmpty { Text(quiz["description"].text).font(Palette.font(14)).foregroundStyle(Palette.muted) }
+        }
+    }
+    @ViewBuilder private var stage: some View {
+        if result.exists { resultCard(result) }
+        else if passedReview {
+            resultCard(review)
+            ForEach(questions) { q in reviewCard(q) }
+        } else if live { answering }
+        else if !resource.value["can_take"].flag && (quiz["score"].exists || resource.value["expired"].flag || resource.value["performance_expired"].flag) { closed }
+        else { intro }
+    }
+    @ViewBuilder private var answering: some View {
+        ForEach(Array(questions.enumerated()), id: \.element.id) { index, question in questionCard(question, index: index).id("q." + question.id) }
+        Label("تُحفظ إجاباتك على جهازك أولًا بأول حتى تسليمها.", systemImage: "lock.iphone").font(Palette.font(12)).foregroundStyle(Palette.muted)
+        if remaining == 0 { NoticeLine(text: "انتهى الوقت. نرسل إجاباتك المحفوظة؛ إذا تعذّر الاتصال أعد المحاولة بزر التسليم.", good: false) }
+        PrimaryButton(title: "تسليم الإجابات", icon: "paperplane.fill", busy: resource.busy) { confirm = true }.accessibilityIdentifier("quiz.submit")
+    }
+    private func reviewCard(_ q: JSON) -> some View {
+        let mine = review["answers"][q.id].text, right = review["correct_answers"][q.id].text
+        return Paper {
+            Text(q["text"].text).font(Palette.font(17, bold: true)).foregroundStyle(Palette.ink)
+            Label("إجابتك: \(answerText(q, mine))", systemImage: mine == right ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .font(Palette.font(15)).foregroundStyle(mine == right ? Palette.greenDeep : Palette.danger)
+            if mine != right { Label("الصواب: \(answerText(q, right))", systemImage: "checkmark.circle.fill").font(Palette.font(15)).foregroundStyle(Palette.greenDeep) }
+        }
+    }
+    @ViewBuilder private var closed: some View {
+        if quiz["score"].exists { resultCard(quiz) }
+        else { EmptyState(title: "انتهت فترة الأداء", subtitle: "يمكنك طلب فرصة استثنائية من إدارة البرنامج.", icon: "calendar") }
+        if !inline.exists {
+            Paper {
+                Text(quiz["retry_pending"].flag ? "طلب الإعادة قيد المراجعة" : "طلب فرصة أخرى").font(Palette.font(20, bold: true))
+                if !quiz["retry_pending"].flag {
+                    TextField("سبب طلب الإعادة", text: $retryReason, axis: .vertical).fieldStyle()
+                    PrimaryButton(title: "إرسال طلب الإعادة", icon: "arrow.clockwise", busy: resource.busy) {
+                        Task { if await resource.perform(session, body: ["action": .string("quiz_retry_request"), "quiz_id": .string(id), "reason": .string(retryReason)]) != nil { Feel.success(); await load() } }
+                    }.disabled(retryReason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+        }
+    }
+    private var minutes: Int { quiz["duration_minutes"].int }
+    @ViewBuilder private var intro: some View {
+        let count = resource.value["question_count"].int
+        HStack(spacing: 10) {
+            QuizFigure(icon: "timer", value: "\(minutes)", label: (3...10).contains(minutes) ? "دقائق" : "دقيقة")
+            if count > 0 { QuizFigure(icon: "list.number", value: "\(count)", label: (3...10).contains(count) ? "أسئلة" : "سؤالًا") }
+            QuizFigure(icon: "checkmark.seal", value: percent(quiz["pass_score"].int), label: "درجة الاجتياز")
+        }
+        Paper {
+            if quiz["close_at"].double > 0 {
+                let left = quiz["close_at"].double - now.timeIntervalSince1970
+                Label(closeLine(quiz["close_at"].double, left: left), systemImage: "calendar.badge.clock").font(Palette.font(15)).foregroundStyle(left > 0 && left < 86_400 ? Palette.danger : Palette.ink)
+            }
+            if quiz["attempts"].int > 0 || quiz["score"].exists {
+                Label("المحاولة \(quiz["attempts"].int + 1)\(quiz["score"].exists ? " · درجتك السابقة \(percent(quiz["score"].int))" : "")", systemImage: "arrow.counterclockwise").font(Palette.font(15))
+            }
+            Text("قبل أن تبدأ").font(Palette.font(15, bold: true)).foregroundStyle(Palette.greenDeep)
+            tip("timer", "يبدأ الوقت عند الضغط على بدء الاختبار، ويستمر حتى لو أغلقت التطبيق.")
+            tip("lock.iphone", "تُحفظ إجاباتك على الجهاز أولًا بأول.")
+            tip("wifi", "اختر وقتًا هادئًا واتصالًا ثابتًا.")
+        }
+        if resource.value["can_take"].flag {
+            PrimaryButton(title: "بدء الاختبار", icon: "play.fill", busy: resource.busy) {
+                Task {
+                    if await resource.perform(session, body: ["action": .string("quiz_start"), "quiz_id": .string(id), "question_set_id": resource.value["question_set_id"]], success: "") != nil { Feel.tap() }
+                    // Reconcile even when the network response was lost after committing.
+                    await load()
+                }
+            }.accessibilityIdentifier("quiz.start")
+        } else if resource.value.exists {
+            Text("الاختبار غير متاح للمحاولة الآن.").font(Palette.font(14)).foregroundStyle(Palette.muted).frame(maxWidth: .infinity)
+        }
+    }
+    private func tip(_ icon: String, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.brand).frame(width: 20).accessibilityHidden(true)
+            Text(text).font(Palette.font(14)).foregroundStyle(Palette.muted)
+        }
     }
     private func closeLine(_ close: Double, left: Double) -> String {
         guard left > 0 else { return "أُغلق موعد الاختبار" }
@@ -186,38 +242,45 @@ struct QuizScreen: View {
         return date + " · بعد \(hours) س \(minutes) د"
     }
     private func questionCard(_ q: JSON, index: Int) -> some View {
-        Paper {
-            HStack(alignment: .top) {
-                Pill(text: "\(index + 1)", color: Palette.brand)
-                Text(q["text"].text).font(Palette.font(18, bold: true))
+        let saved = draft.bookmarks.contains(q.id)
+        return Paper {
+            HStack {
+                Text("السؤال \(index + 1) من \(questions.count)").font(Palette.font(13, bold: true)).foregroundStyle(Palette.greenDeep)
                 Spacer(minLength: 0)
                 Button {
-                    if draft.bookmarks.contains(q.id) { draft.bookmarks.remove(q.id) } else { draft.bookmarks.insert(q.id) }
-                } label: { Image(systemName: draft.bookmarks.contains(q.id) ? "bookmark.fill" : "bookmark").foregroundStyle(Palette.brand).frame(width: 44, height: 44) }.accessibilityLabel("وضع علامة للمراجعة")
-            }
+                    Feel.select()
+                    if saved { draft.bookmarks.remove(q.id) } else { draft.bookmarks.insert(q.id) }
+                } label: {
+                    Image(systemName: saved ? "bookmark.fill" : "bookmark").foregroundStyle(Palette.brand).frame(width: 44, height: 44).contentShape(Rectangle())
+                        .contentTransition(.symbolEffect(.replace))
+                }.buttonStyle(.plain).accessibilityLabel(saved ? "إزالة علامة المراجعة" : "وضع علامة للمراجعة")
+            }.padding(.vertical, -8)
+            Text(q["text"].text).font(Palette.font(18, bold: true)).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
             if q["type"].text == "SHORT" {
                 TextField("اكتب إجابتك…", text: Binding(get: { draft.answers[q.id] ?? "" }, set: { draft.answers[q.id] = String($0.prefix(5000)) }), axis: .vertical).lineLimit(3...8).fieldStyle().disabled(resource.busy || remaining == 0)
             } else {
                 let options = q["options"].rows.isEmpty ? [JSON.string("صحيح"), JSON.string("خطأ")] : q["options"].rows
-                ForEach(Array(options.enumerated()), id: \.offset) { index, option in
-                    Button { draft.answers[q.id] = String(index) } label: {
-                        HStack { Image(systemName: draft.answers[q.id] == String(index) ? "checkmark.circle.fill" : "circle"); Text(option.text).multilineTextAlignment(.leading); Spacer() }.padding(14).frame(maxWidth: .infinity, alignment: .leading).background(draft.answers[q.id] == String(index) ? Palette.indigoSoft : Palette.canvas, in: RoundedRectangle(cornerRadius: 14))
-                    }.buttonStyle(.plain).disabled(resource.busy || remaining == 0)
+                ForEach(Array(options.enumerated()), id: \.offset) { place, option in
+                    AnswerOption(letter: AnswerOption.letters[place % AnswerOption.letters.count], text: option.text, selected: draft.answers[q.id] == String(place)) {
+                        withAnimation(.snappy(duration: 0.2)) { draft.answers[q.id] = String(place) }
+                    }.disabled(resource.busy || remaining == 0).accessibilityIdentifier("quiz.option.\(index).\(place)")
                 }
             }
         }
     }
     private func resultCard(_ value: JSON) -> some View {
-        Paper {
-            Image(systemName: value["passed"].flag ? "checkmark.seal.fill" : "arrow.clockwise.circle.fill").font(.system(size: 48)).foregroundStyle(value["passed"].flag ? Palette.greenDeep : Palette.brand)
-            Text(value["passed"].flag ? "أحسنت، اجتزت الاختبار" : "تحتاج إلى مراجعة").font(Palette.font(23, bold: true))
-            Text("\(value["score"].text)%").font(Palette.font(48, bold: true))
-            Text("تم حفظ النتيجة في المنصة").foregroundStyle(Palette.muted)
-            if inline.exists && !value["passed"].flag {
-                Button("مراجعة وإعادة المحاولة") { result = .null; draft.submissionID = "qa_" + UUID().uuidString; draft.save(draftKey) }.buttonStyle(.bordered)
+        let passed = value["passed"].flag
+        return VStack(spacing: 14) {
+            ScoreRing(score: value["score"].double, passed: passed)
+            Text(passed ? "أحسنت، اجتزت الاختبار" : "تحتاج إلى مراجعة").font(Palette.font(23, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
+            Text("حُفظت نتيجتك في المنصة").font(Palette.font(14)).foregroundStyle(Palette.muted)
+            if inline.exists && !passed {
+                Button("مراجعة وإعادة المحاولة") { result = .null; draft.submissionID = "qa_" + UUID().uuidString; draft.save(draftKey) }
+                    .font(Palette.font(15, bold: true)).buttonStyle(.bordered).tint(Palette.brand)
             }
-            if inline.exists && value["passed"].flag { PrimaryButton(title: "متابعة الدرس", icon: "checkmark") { dismiss() } }
+            if inline.exists && passed { PrimaryButton(title: "متابعة الدرس", icon: "checkmark") { dismiss() } }
         }
+        .frame(maxWidth: .infinity).padding(24).background(Palette.paper, in: RoundedRectangle(cornerRadius: 26))
     }
     private func answerText(_ q: JSON, _ value: String) -> String {
         if q["type"].text == "SHORT" { return value }
@@ -244,8 +307,117 @@ struct QuizScreen: View {
             "question_ids": .array(questions.map { .string($0.id) }), "answers": .object(answers), "submission_id": .string(draft.submissionID)]
         if let lessonID { body["lesson_id"] = .string(lessonID) }
         if let response = await resource.perform(session, body: body, success: "تم تسليم الاختبار") {
-            result = response["attempt"]; QuizDraft.clear(draftKey)
+            withAnimation { result = response["attempt"] }
+            QuizDraft.clear(draftKey)
+            if result["passed"].flag { Feel.success() } else { Feel.warn() }
             if response["lesson_progress"].exists { onLessonProgress?(response["lesson_progress"]) }
         }
+    }
+}
+
+// MARK: - Pieces
+
+/// Always in view while answering: the time left, how much is answered, and a
+/// number for every question that leads to it.
+struct QuizStrip: View {
+    struct Mark: Identifiable { let id: String, answered: Bool, saved: Bool }
+    let questions: [Mark]
+    /// Nil for a lesson exercise, which has no clock.
+    let remaining: Int?
+    var jump: (String) -> Void
+    private var answered: Int { questions.filter(\.answered).count }
+    var body: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Text("أجبت عن \(answered) من \(questions.count)").font(Palette.font(14, bold: true)).foregroundStyle(Palette.ink)
+                    .contentTransition(.numericText())
+                Spacer()
+                if let remaining {
+                    let urgent = remaining <= 60
+                    Label(String(format: "%02d:%02d", remaining / 60, remaining % 60), systemImage: "timer")
+                        .font(Palette.font(16, bold: true)).monospacedDigit().foregroundStyle(urgent ? Palette.danger : Palette.brand)
+                        .padding(.horizontal, 12).padding(.vertical, 5).background(urgent ? Palette.dangerSoft : Palette.indigoSoft, in: Capsule())
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(remaining < 60 ? "بقي أقل من دقيقة" : "الوقت المتبقي: \(arabicCount(remaining / 60, one: "دقيقة واحدة", two: "دقيقتان", few: "دقائق", many: "دقيقة"))")
+                        .accessibilityIdentifier("quiz.clock")
+                }
+            }.padding(.horizontal, 20)
+            if questions.count > 1 {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(Array(questions.enumerated()), id: \.element.id) { index, mark in
+                            Button { Feel.select(); jump(mark.id) } label: {
+                                Text("\(index + 1)").font(Palette.font(13, bold: true)).foregroundStyle(mark.answered ? .white : Palette.muted)
+                                    .frame(width: 34, height: 34).background(mark.answered ? Palette.greenFill : Palette.paper, in: Circle())
+                                    .overlay(Circle().stroke(mark.answered ? .clear : Palette.sand, lineWidth: 1.2))
+                                    .overlay(alignment: .topTrailing) {
+                                        if mark.saved { Image(systemName: "bookmark.fill").font(.system(size: 11)).foregroundStyle(Palette.brand).offset(x: 3, y: -4) }
+                                    }
+                                    .frame(width: 40, height: 44).contentShape(Rectangle())
+                            }.buttonStyle(.plain)
+                                .accessibilityLabel("السؤال \(index + 1)، \(mark.answered ? "أُجيب" : "بلا إجابة")\(mark.saved ? "، عليه علامة مراجعة" : "")")
+                        }
+                    }.padding(.horizontal, 17)
+                }
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .padding(.top, 8).padding(.bottom, questions.count > 1 ? 2 : 10).background(Palette.canvas)
+        .overlay(alignment: .bottom) { Rectangle().fill(Palette.sand.opacity(0.7)).frame(height: 1) }
+    }
+}
+
+/// One choice: its letter, its words, and a clear mark once chosen.
+struct AnswerOption: View {
+    static let letters = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح"]
+    let letter: String, text: String, selected: Bool
+    var pick: () -> Void
+    var body: some View {
+        Button { if !selected { Feel.select() }; pick() } label: {
+            HStack(spacing: 12) {
+                Text(letter).font(Palette.font(15, bold: true)).foregroundStyle(selected ? .white : Palette.brand)
+                    .frame(width: 34, height: 34).background(selected ? Palette.brand : Palette.indigoSoft, in: Circle()).dynamicTypeSize(...DynamicTypeSize.xLarge)
+                Text(text).font(Palette.font(16, bold: selected)).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if selected { Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(Palette.brand) }
+            }
+            .padding(12).frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+            .background(selected ? Palette.indigoSoft : Palette.canvas, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected ? Palette.brand : .clear, lineWidth: 1.5))
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+        }.buttonStyle(PressStyle()).accessibilityElement(children: .ignore).accessibilityLabel(text).accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+    }
+}
+
+/// A figure before the quiz starts: how long, how many, what passes.
+struct QuizFigure: View {
+    let icon: String, value: String, label: String
+    var body: some View {
+        VStack(spacing: 4) {
+            Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Palette.brand)
+            Text(value).font(Palette.font(22, bold: true)).foregroundStyle(Palette.ink).lineLimit(1).minimumScaleFactor(0.6)
+            Text(label).font(Palette.font(12)).foregroundStyle(Palette.muted).lineLimit(1).minimumScaleFactor(0.6)
+        }.frame(maxWidth: .infinity).padding(.vertical, 16).background(Palette.paper, in: RoundedRectangle(cornerRadius: 20))
+            .accessibilityElement(children: .combine)
+    }
+}
+
+/// The mark, drawn as a ring that fills once.
+struct ScoreRing: View {
+    let score: Double, passed: Bool
+    @State private var shown = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var body: some View {
+        ZStack {
+            Circle().stroke(Palette.sand.opacity(0.6), lineWidth: 11)
+            Circle().trim(from: 0, to: max(0.001, shown)).stroke(passed ? Palette.green : Palette.brand, style: StrokeStyle(lineWidth: 11, lineCap: .round)).rotationEffect(.degrees(-90))
+            Text(percent(Int(score.rounded()))).font(Palette.font(34, bold: true)).foregroundStyle(passed ? Palette.greenDeep : Palette.brand)
+        }
+        .frame(width: 142, height: 142).dynamicTypeSize(...DynamicTypeSize.large)
+        .onAppear {
+            let end = min(1, max(0, score / 100))
+            if reduceMotion { shown = end } else { withAnimation(.easeOut(duration: 0.9)) { shown = end } }
+        }
+        .accessibilityElement(children: .ignore).accessibilityLabel("الدرجة \(Int(score.rounded())) بالمئة")
     }
 }

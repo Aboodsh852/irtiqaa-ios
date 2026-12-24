@@ -32,7 +32,7 @@ struct LessonsScreen: View {
             }
             if home && required.value.exists { RequiredTrackCard(required: required.value) }
             if home, let next = LessonLogic.resume(library.lessons, lastOpened: ResumeStore.lastOpened(session.userID), now: now) {
-                NavigationLink { LessonScreen(id: next.id) } label: { NextLessonHero(lesson: next) }.buttonStyle(.plain).accessibilityIdentifier("lessons.continue")
+                NavigationLink { LessonScreen(id: next.id) } label: { NextLessonHero(lesson: next) }.buttonStyle(PressStyle()).accessibilityIdentifier("lessons.continue")
             }
             if home && !plan.todayPlan.isEmpty { TodayPlanCard(lines: plan.todayPlan) }
             if home && plan.ready {
@@ -86,7 +86,7 @@ struct LessonsScreen: View {
                 }
                 ForEach(group.rows) { row in
                     NavigationLink { LessonScreen(id: row.id) } label: { LessonRow(lesson: row, showSource: order != .matn, now: now) }
-                        .buttonStyle(.plain).disabled(!LessonLogic.available(row, now: now)).accessibilityIdentifier("lesson.\(row.id)")
+                        .buttonStyle(PressStyle()).disabled(!LessonLogic.available(row, now: now)).accessibilityIdentifier("lesson.\(row.id)")
                 }
             }
         }.clockStrip().toolbar(.hidden, for: .navigationBar)
@@ -152,7 +152,7 @@ struct NextLessonHero: View {
                             Text(step.0).font(Palette.font(11, bold: true)).foregroundStyle(.white.opacity(step.2 ? 0.95 : 0.6)).lineLimit(1)
                         }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore).accessibilityLabel(step.2 ? "\(step.0): منجزة" : "\(step.0): لم تُنجز")
                     }
-                }.padding(.top, 14)
+                }.padding(.top, 14).dynamicTypeSize(...DynamicTypeSize.xLarge)
             }
             HStack {
                 Text(started ? "أكمل الدرس" : "ابدأ الدرس").font(Palette.font(15, bold: true))
@@ -177,7 +177,7 @@ struct LessonRow: View {
         if done { return "اكتمل الدرس" }
         if locked { return "يفتح \(arabicDate(lesson["open_at"]))" }
         if finished == 0 { return "لم تبدأ بعد" }
-        return "\(finished) من \(steps.count) خطوات"
+        return "أنجزت \(finished) من \(steps.count)"
     }
     var body: some View {
         HStack(spacing: 13) {
@@ -192,7 +192,7 @@ struct LessonRow: View {
                 Text(status).font(Palette.font(13)).foregroundStyle(Palette.muted)
                 if !locked && steps.count > 1 {
                     // The lesson's parts, green once done (مشاهدة · ملحق · تسميع · تمرين).
-                    HStack(spacing: 4) {
+                    FlowLayout(spacing: 4) {
                         ForEach(Array(steps.enumerated()), id: \.offset) { _, step in
                             HStack(spacing: 3) {
                                 if step.2 { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)) }

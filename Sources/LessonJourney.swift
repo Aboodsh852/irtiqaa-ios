@@ -26,21 +26,24 @@ struct LessonScreen: View {
     private var completed: Bool { progress["completed_at"].exists }
     private var current: LessonStep? { steps.first { $0.id == (active ?? .finish) } }
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 ResourceStatus(resource: resource) { Task { await load() } }
                 if lesson.exists {
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(lesson["title"].text).font(Palette.font(23, bold: true)).foregroundStyle(Palette.ink)
+                        Text(lesson["title"].text).font(Palette.font(23, bold: true)).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
                         if !lesson["description"].text.isEmpty {
                             Text(lesson["description"].text).font(Palette.font(14)).foregroundStyle(Palette.muted).lineLimit(3)
                         }
                     }
-                    JourneyRail(steps: steps, progress: progress, active: active ?? .finish) { active = $0 }
+                    JourneyRail(steps: steps, progress: progress, active: active ?? .finish) { step in withAnimation(.snappy(duration: 0.3)) { active = step } }.id("rail")
                     if queued { Label("حُفظ إنجازك على الجهاز، ويُرسل فور عودة الاتصال.", systemImage: "wifi.slash").font(Palette.font(13)).foregroundStyle(Palette.muted) }
-                    stageContent
+                    // One step gives way to the next with a soft fade.
+                    VStack(alignment: .leading, spacing: 16) { stageContent }.id(active ?? .finish).transition(.opacity)
                 }
             }.frame(maxWidth: 720).padding(.horizontal, 20).padding(.vertical, 12).frame(maxWidth: .infinity)
+        }.onChange(of: active) { old, _ in if old != nil { withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo("rail", anchor: .center) } } }
         }.background(Palette.canvas)
             .safeAreaInset(edge: .bottom) {
                 if lesson.exists, let current, current.id != .finish {
@@ -109,7 +112,7 @@ struct LessonScreen: View {
                     }.frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: "chevron.left").foregroundStyle(Palette.brand)
                 }.padding(16).frame(minHeight: 64).background(done ? Palette.greenSoft : Palette.indigoSoft, in: RoundedRectangle(cornerRadius: 18))
-            }.buttonStyle(.plain).accessibilityIdentifier("lesson.pdf")
+            }.buttonStyle(PressStyle()).accessibilityIdentifier("lesson.pdf")
         }
         ForEach(Array(lesson["image_srcs"].rows.enumerated()), id: \.offset) { index, item in
             if let url = safeURL(item.text) {
@@ -143,12 +146,12 @@ struct LessonScreen: View {
             QuizScreen(id: resource.value["inline_quiz"].id, inline: resource.value["inline_quiz"], lessonID: currentID, onLessonProgress: { apply($0) })
         } label: {
             HStack {
-                Image(systemName: progress["quiz_done"].flag ? "checkmark.seal.fill" : "checkmark.seal").font(.system(size: 24))
+                Image(systemName: progress["quiz_done"].flag ? "checkmark.seal.fill" : "square.and.pencil").font(.system(size: 24))
                 Text(progress["quiz_done"].flag ? "مراجعة إجابات التمرين" : "ابدأ التمرين").font(Palette.font(17, bold: true))
                 Spacer(); Image(systemName: "chevron.left")
             }.foregroundStyle(progress["quiz_done"].flag ? Palette.greenDeep : .white).padding(18)
                 .background(progress["quiz_done"].flag ? Palette.greenSoft : Palette.brand, in: RoundedRectangle(cornerRadius: 18))
-        }.buttonStyle(.plain).accessibilityIdentifier("lesson.exercise")
+        }.buttonStyle(PressStyle()).accessibilityIdentifier("lesson.exercise")
     }
     private func completeButton(_ title: String, field: String) -> some View {
         PrimaryButton(title: stepBusy ? "جارٍ الحفظ…" : title, icon: "checkmark.circle", busy: stepBusy) { Task { await complete(field) } }
@@ -244,10 +247,10 @@ struct LessonScreen: View {
                 }
             }
             if !completed {
-                Button { active = LessonLogic.firstRemaining(resource.value) } label: {
+                Button { withAnimation(.snappy(duration: 0.3)) { active = LessonLogic.firstRemaining(resource.value) } } label: {
                     Label("العودة إلى أول خطوة متبقية", systemImage: "arrow.left").font(Palette.font(16, bold: true)).frame(maxWidth: .infinity, minHeight: 54)
                         .foregroundStyle(Palette.brand).overlay(RoundedRectangle(cornerRadius: 18).stroke(Palette.brand, lineWidth: 1.2))
-                }.buttonStyle(.plain).accessibilityIdentifier("lesson.reviewRemaining")
+                }.buttonStyle(PressStyle()).accessibilityIdentifier("lesson.reviewRemaining")
             } else {
                 if let next = LessonLogic.next(library.lessons, after: currentID) {
                     VStack(alignment: .leading, spacing: 6) {
@@ -257,7 +260,7 @@ struct LessonScreen: View {
                         Button { resource.value = .null; active = nil; replacementID = next.id } label: {
                             Label("ابدأ الدرس التالي", systemImage: "arrow.left").font(Palette.font(16, bold: true)).frame(maxWidth: .infinity, minHeight: 50)
                                 .foregroundStyle(Palette.night).background(Palette.green, in: RoundedRectangle(cornerRadius: 16))
-                        }.buttonStyle(.plain).padding(.top, 6).accessibilityIdentifier("lesson.next")
+                        }.buttonStyle(PressStyle()).padding(.top, 6).accessibilityIdentifier("lesson.next")
                     }.padding(18).background(Palette.hero, in: RoundedRectangle(cornerRadius: 26))
                 } else {
                     HStack(spacing: 11) {
@@ -273,17 +276,17 @@ struct LessonScreen: View {
                     Text("تقييمك يساعد الإدارة على تحسين المادة وطريقة عرضها.").font(Palette.font(13)).foregroundStyle(Palette.muted)
                     HStack(spacing: 4) {
                         ForEach(1...5, id: \.self) { value in
-                            Button { rating = value; ratingSaved = false } label: {
+                            Button { Feel.select(); withAnimation(.snappy(duration: 0.2)) { rating = value }; ratingSaved = false } label: {
                                 Image(systemName: value <= rating ? "star.fill" : "star").font(.system(size: 24)).foregroundStyle(value <= rating ? Palette.green : Palette.sand).frame(minWidth: 44, minHeight: 44)
-                            }.accessibilityLabel("\(value) نجوم")
+                            }.accessibilityLabel(arabicCount(value, one: "نجمة واحدة", two: "نجمتان", few: "نجوم", many: "نجمة")).accessibilityAddTraits(value == rating ? .isSelected : [])
                         }
                     }
                     TextField("ملاحظة اختيارية عن الدرس", text: $feedback, axis: .vertical).lineLimit(2...5).fieldStyle().onChange(of: feedback) { _, value in feedback = String(value.prefix(2000)); ratingSaved = false }
                     if ratingSaved { StepDone(text: "تم حفظ تقييمك") }
                     else {
                         PrimaryButton(title: "حفظ التقييم", icon: "star", busy: resource.busy) {
-                            Task { if await saveProgress(["rating": .number(Double(rating)), "feedback": .string(feedback)]) { ratingSaved = true } }
-                        }.disabled(rating == 0).opacity(rating == 0 ? 0.55 : 1)
+                            Task { if await saveProgress(["rating": .number(Double(rating)), "feedback": .string(feedback)]) { ratingSaved = true; Feel.success() } }
+                        }.disabled(rating == 0)
                     }
                 }
             }
@@ -291,7 +294,8 @@ struct LessonScreen: View {
     }
     private func advance() {
         guard let active, let index = steps.firstIndex(where: { $0.id == active }), index + 1 < steps.count else { return }
-        withAnimation(.easeOut(duration: 0.18)) { self.active = steps[index + 1].id }
+        Feel.tap()
+        withAnimation(.snappy(duration: 0.3)) { self.active = steps[index + 1].id }
     }
     private func apply(_ updated: JSON) {
         guard updated.exists else { return }
@@ -316,9 +320,11 @@ struct LessonScreen: View {
         stepBusy = true; stepError = nil
         defer { stepBusy = false }
         guard let result = await library.complete(session, lesson: currentID, field: field) else {
+            Feel.warn()
             stepError = field == "pdf_done" ? "تعذر حفظ الاطلاع على الملحق؛ تحقق من الاتصال." : "تعذر حفظ الإنجاز؛ تحقق من الاتصال."
             return
         }
+        Feel.success()
         if result.queued {
             queued = true
             resource.value = resource.value.setting("progress", progress.setting(field, .bool(true)))
@@ -362,6 +368,7 @@ struct JourneyRail: View {
     let active: LessonStage
     var select: (LessonStage) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Namespace private var space
     var body: some View {
         GeometryReader { proxy in
             let roomy = proxy.size.width / CGFloat(max(1, steps.count)) >= (typeSize.isAccessibilitySize ? 110 : 74)
@@ -372,7 +379,7 @@ struct JourneyRail: View {
                 ForEach(steps) { step in
                     let selected = step.id == active
                     let done = step.required ? progress[step.key].flag : (step.id == .finish && progress["completed_at"].exists)
-                    Button { select(step.id) } label: {
+                    Button { if !selected { Feel.select() }; select(step.id) } label: {
                         VStack(spacing: 3) {
                             Image(systemName: done ? "checkmark.circle.fill" : step.icon).font(.system(size: 17, weight: .medium))
                                 .foregroundStyle(selected ? (done ? Palette.green : .white) : done ? Palette.greenDeep : Palette.muted)
@@ -380,14 +387,15 @@ struct JourneyRail: View {
                                 Text(step.title).font(Palette.font(11, bold: true)).foregroundStyle(selected ? .white : Palette.muted).lineLimit(1).fixedSize()
                             }
                         }.frame(width: selected && !roomy ? unit * 2.2 : unit).frame(minHeight: 52)
-                            .background(selected ? Palette.brand : .clear, in: RoundedRectangle(cornerRadius: 16))
+                            .background { if selected { RoundedRectangle(cornerRadius: 16).fill(Palette.brand).matchedGeometryEffect(id: "step", in: space) } }
+                            .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                         .accessibilityLabel("\(step.title) · \(done ? "منجزة" : step.required ? "متبقية" : "اختيارية")")
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("stage.\(step.id.rawValue)")
                 }
             }.padding(4).background(Palette.paper, in: RoundedRectangle(cornerRadius: 20))
-        }.frame(height: 60).accessibilityElement(children: .contain).accessibilityIdentifier("lesson.stages")
+        }.frame(height: 60).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityElement(children: .contain).accessibilityIdentifier("lesson.stages")
     }
 }
 
@@ -415,8 +423,8 @@ struct StepFooter: View {
                     }.padding(.horizontal, 16).frame(minHeight: 48)
                         .foregroundStyle(ready ? .white : Palette.brand)
                         .background(ready ? Palette.brand : Palette.indigoSoft, in: RoundedRectangle(cornerRadius: 16))
-                }.buttonStyle(.plain).accessibilityIdentifier("lesson.footer.next")
+                }.buttonStyle(PressStyle()).accessibilityIdentifier("lesson.footer.next")
             }
-        }.padding(.horizontal, 18).padding(.vertical, 10).background(Palette.paper.shadow(.drop(color: .black.opacity(0.06), radius: 8, y: -3)))
+        }.dynamicTypeSize(...DynamicTypeSize.xxxLarge).padding(.horizontal, 18).padding(.vertical, 10).background(Palette.paper.shadow(.drop(color: .black.opacity(0.06), radius: 8, y: -3)))
     }
 }

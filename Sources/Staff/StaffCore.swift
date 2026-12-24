@@ -221,11 +221,11 @@ struct StaffTarget: Hashable {
             defer { busy = false }
             do {
                 try await block()
-                if let success { notify(success) }
+                if let success { notify(success); Feel.success() }
                 done?()
             } catch {
                 if error is CancellationError { return }
-                notify(staffMessage(error))
+                notify(staffMessage(error)); Feel.warn()
                 if (error as? APIError)?.status == 401 { session.handle(error) }
             }
         }

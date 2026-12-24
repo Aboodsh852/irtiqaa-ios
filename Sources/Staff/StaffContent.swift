@@ -749,6 +749,7 @@ private struct BankList: View {
     @State private var total = 0
     @State private var next: Int? = 0
     @State private var loading = false
+    @State private var failed: String?
     var body: some View {
         let program = staff.overview?.program(programID)
         VStack(spacing: 0) {
@@ -759,9 +760,12 @@ private struct BankList: View {
                 ForEach(program?.matns ?? []) { m in StaffChip(title: m["name"].text, selected: matn == m.id) { matn = matn == m.id ? nil : m.id } }
             }
             StaffScroll(refresh: { await fetch(reset: true) }) {
-                if total > 0 { Text("\(total) سؤالًا").font(Palette.font(13)).foregroundStyle(Palette.muted).padding(.horizontal, 6) }
+                if total > 0 { Text(arabicCount(total, one: "سؤال واحد", two: "سؤالان", few: "أسئلة", many: "سؤالًا")).font(Palette.font(13)).foregroundStyle(Palette.muted).padding(.horizontal, 6) }
                 if items.isEmpty && loading { ErteqaaLoader(size: 34).frame(maxWidth: .infinity).padding(40) }
-                if items.isEmpty && !loading { StaffEmpty(title: "لا أسئلة", subtitle: "أضف أسئلة ليُبنى منها كل اختبار تلقائيًا.", icon: "books.vertical") }
+                if items.isEmpty, !loading, let failed {
+                    EmptyState(title: "تعذّر التحميل", subtitle: failed, icon: "wifi.exclamationmark")
+                    StaffButton(title: "إعادة المحاولة", icon: "arrow.clockwise") { Task { await fetch(reset: true) } }
+                } else if items.isEmpty && !loading { StaffEmpty(title: "لا أسئلة", subtitle: "أضف أسئلة ليُبنى منها كل اختبار تلقائيًا.", icon: "books.vertical") }
                 ForEach(items) { q in
                     StaffCard(padding: 14, action: { staff.open(StaffRoute.bankEdit(q)) }) {
                         Text(q["text"].text).font(Palette.font(16)).foregroundStyle(Palette.ink).lineLimit(3)
@@ -801,10 +805,12 @@ private struct BankList: View {
             let page = try await staff.get(apiQuery("/api/questions", params))
             if reset { items = [] }
             items += page["questions"].rows
-            total = page["total"].int
+            total = page["total"].int; failed = nil
             next = page["next_cursor"].exists ? page["next_cursor"].int : nil
         } catch {
-            if !(error is CancellationError) { staff.notify(staffMessage(error)) }
+            guard !(error is CancellationError), (error as? URLError)?.code != .cancelled else { return }
+            failed = staffMessage(error)
+            if !items.isEmpty { staff.notify(staffMessage(error)) }
         }
     }
 }

@@ -152,6 +152,10 @@ import SwiftUI
         }
     }
     @discardableResult func perform(_ session: Session, path: String = "/api/mobile/student", body: [String: JSON], success: String = "تم الحفظ") async -> JSON? {
+        #if DEBUG
+        // The sample quiz can be taken from start to finish; every other sample write stays silent.
+        if session.demo, ["quiz_start", "quiz_submit"].contains(body["action"]?.text ?? "") { return Fixtures.write(path, body) }
+        #endif
         guard !busy, !session.demo else { return nil }
         let owner = session.token
         busy = true; error = nil; notice = nil

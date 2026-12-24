@@ -57,9 +57,9 @@ enum LessonLogic {
         if ["video_src", "video_url", "audio_src"].contains(where: { !lesson[$0].text.isEmpty }) { result.append(LessonStep(id: .media, title: "مشاهدة", icon: "play.rectangle", key: "video_done")) }
         if !lesson["pdf_src"].text.isEmpty || !lesson["image_srcs"].rows.isEmpty { result.append(LessonStep(id: .reading, title: "ملحق", icon: "book", key: "pdf_done")) }
         if !lesson["audio_question"].text.isEmpty { result.append(LessonStep(id: .voice, title: "تسميع", icon: "mic", key: "audio_done")) }
-        if detail["inline_quiz"].exists { result.append(LessonStep(id: .exercise, title: "تمرين", icon: "checkmark.seal", key: "quiz_done")) }
+        if detail["inline_quiz"].exists { result.append(LessonStep(id: .exercise, title: "تمرين", icon: "square.and.pencil", key: "quiz_done")) }
         result.append(LessonStep(id: .questions, title: "اسأل", icon: "bubble.left.and.bubble.right", key: ""))
-        result.append(LessonStep(id: .finish, title: "الخلاصة", icon: "checkmark.circle", key: ""))
+        result.append(LessonStep(id: .finish, title: "الخلاصة", icon: "flag.checkered", key: ""))
         return result
     }
     static func firstRemaining(_ detail: JSON) -> LessonStage { steps(detail).first { $0.required && !detail["progress"][$0.key].flag }?.id ?? .finish }

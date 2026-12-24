@@ -261,7 +261,7 @@ struct SegmentBar: View {
         HStack(spacing: 4) {
             ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                 let on = index == selected
-                Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { onSelect(index) } } label: {
+                Button { if !on { Feel.select() }; withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { onSelect(index) } } label: {
                     HStack(spacing: 6) {
                         Text(item.title).font(Palette.font(14, bold: true)).lineLimit(1).minimumScaleFactor(0.8)
                         if let count = item.count, count > 0 {
@@ -279,6 +279,7 @@ struct SegmentBar: View {
                 }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .padding(4).background(Palette.paper, in: RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).stroke(Palette.sand.opacity(0.6)))
         .padding(.horizontal, 16).padding(.bottom, 6)
@@ -299,7 +300,7 @@ struct StaffChip: View {
     let selected: Bool
     var action: () -> Void
     var body: some View {
-        Button(action: action) {
+        Button { Feel.select(); action() } label: {
             HStack(spacing: 5) {
                 if selected { Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)) }
                 Text(title).font(Palette.font(13, bold: true)).lineLimit(1)

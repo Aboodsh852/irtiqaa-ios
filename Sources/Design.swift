@@ -175,6 +175,7 @@ struct PrimaryButton: View {
     var icon = "arrow.left"
     var busy = false
     var action: () -> Void
+    @Environment(\.isEnabled) private var enabled
     var body: some View {
         Button(action: action) {
             HStack(spacing: 10) {
@@ -182,7 +183,7 @@ struct PrimaryButton: View {
                 Text(title).font(Palette.font(16, bold: true))
             }.frame(maxWidth: .infinity).padding(.vertical, 15)
                 .foregroundStyle(.white).background(Palette.brand, in: RoundedRectangle(cornerRadius: 18))
-        }.buttonStyle(.plain).disabled(busy)
+        }.buttonStyle(PressStyle()).disabled(busy).opacity(enabled ? 1 : 0.5)
     }
 }
 /// A finished step: a quiet green line instead of a button.
@@ -202,7 +203,7 @@ struct FilterPill: View {
     let title: String, selected: Bool
     var action: () -> Void
     var body: some View {
-        Button(action: action) {
+        Button { if !selected { Feel.select() }; withAnimation(.snappy(duration: 0.25)) { action() } } label: {
             HStack(spacing: 6) {
                 if selected { Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)) }
                 Text(title).font(Palette.font(14, bold: true))
@@ -210,7 +211,7 @@ struct FilterPill: View {
                 .foregroundStyle(selected ? .white : Palette.muted)
                 .background(selected ? Palette.brand : Palette.paper, in: Capsule())
                 .overlay(Capsule().stroke(selected ? Palette.brand : Palette.sand, lineWidth: 1))
-        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+        }.buttonStyle(PressStyle()).accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 struct ResourceStatus: View {

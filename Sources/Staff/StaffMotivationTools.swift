@@ -316,6 +316,7 @@ struct QuickChallengeEditor: View {
     }
     private func save() {
         if let editingID {
+            guard loaded else { staff.notify("لم تُقرأ بيانات التحدي بعد. تحقق من الاتصال وافتحه من جديد."); return }
             let text = details.trimmingCharacters(in: .whitespacesAndNewlines)
             let patch: [String: JSON] = ["title": .string(title.trimmingCharacters(in: .whitespacesAndNewlines)), "description": text.isEmpty ? .null : .string(text),
                                          "points_reward": .number(Double(Int(points) ?? 50)), "max_winners": Int(winners).map { .number(Double($0)) } ?? .null,

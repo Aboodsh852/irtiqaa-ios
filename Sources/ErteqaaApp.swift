@@ -27,6 +27,8 @@ import SwiftUI
             .environment(\.layoutDirection, .rightToLeft)
             .environment(\.locale, Locale(identifier: "ar-u-nu-latn"))
             .font(Palette.font()).tint(Palette.brand)
+            // Every page is laid out up to here; the two largest sizes would leave three words on a line.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .overlay { ThemeRevealLayer() }
             .overlay { if session.token != nil && !session.isStaff { CelebrationLayer() } }
             .overlay(alignment: .bottom) { UpdateBanner() }

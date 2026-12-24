@@ -123,7 +123,7 @@ struct StaffDock: View {
                 let selected = staff.tab == tab
                 let badge = tab == .review ? (staff.overview?.waiting ?? 0) + staff.taskInbox : 0
                 Button {
-                    if staff.tab == tab { staff.paths[tab] = NavigationPath() }
+                    if staff.tab == tab { staff.paths[tab] = NavigationPath() } else { Feel.select() }
                     withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) { staff.tab = tab }
                 } label: {
                     VStack(spacing: 3) {
@@ -156,6 +156,7 @@ struct StaffDock: View {
                 .accessibilityIdentifier("staff.tab.\(tab.rawValue)")
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(5)
         .background(Palette.paper, in: RoundedRectangle(cornerRadius: 25))
         .overlay(RoundedRectangle(cornerRadius: 25).stroke(Palette.sand.opacity(0.7)))

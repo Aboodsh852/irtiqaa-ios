@@ -21,6 +21,8 @@ struct WeeklyPlanScreen: View {
     /// The website lets a plan cover a chosen period: it ends on _end_date (a week by default).
     @State private var length = 7
     @State private var loadedKey = ""
+    @State private var failed: String?
+    @State private var tries = 0
     static func saturday(_ date: Date) -> Date {
         let day = ammanCalendar.startOfDay(for: date)
         let weekday = ammanCalendar.component(.weekday, from: day) // 7 = Saturday
@@ -57,7 +59,10 @@ struct WeeklyPlanScreen: View {
                     let items = [Segment(title: "خطتي"), Segment(title: "خططي السابقة", count: history.count)] + (canSeeTeam ? [Segment(title: "خطط المشرفين", count: team.count)] : [])
                     SegmentBar(items: items, selected: segment) { segment = $0 }.padding(.horizontal, -16)
                 }
-                if loadedKey != key {
+                if let failed {
+                    EmptyState(title: "تعذّر إحضار الخطة", subtitle: failed + "\nلا نعرض نموذجًا فارغًا حتى لا يُحفظ فوق خطتك.", icon: "wifi.exclamationmark")
+                    StaffButton(title: "إعادة المحاولة", icon: "arrow.clockwise") { tries += 1 }
+                } else if loadedKey != key {
                     BrandLoading(text: "لحظة…")
                 } else if canWrite && segment == 1 {
                     if history.isEmpty { StaffEmpty(title: "لا خطط سابقة", subtitle: "كل خطة تحفظها تبقى هنا، وتفتحها بلمسة لتعديلها.", icon: "clock.arrow.circlepath") }
@@ -128,22 +133,30 @@ struct WeeklyPlanScreen: View {
             }
         }
         .onAppear { if program == nil { program = (mine.first ?? overview.programs.first)?.id } }
-        .task(id: key) { await load(canWrite: canWrite, canSeeTeam: canSeeTeam, key: key) }
+        .task(id: "\(key):\(tries)") { await load(canWrite: canWrite, canSeeTeam: canSeeTeam, key: key) }
     }
     private func load(canWrite: Bool, canSeeTeam: Bool, key: String) async {
         guard let program else { return }
+        failed = nil
+        do {
         var fresh: [String: String] = [:]
-        if canWrite, let value = try? await staff.get(apiQuery("/api/weekly-plans", ["program_id": program, "week_start": planDayKey(weekStart)])) {
+        if canWrite {
+            let value = try await staff.get(apiQuery("/api/weekly-plans", ["program_id": program, "week_start": planDayKey(weekStart)]))
             let days = (try? JSON.decode(Data(value["plan"]["plan_json"].text.utf8))) ?? .null
             for day in planDays where !days[day.0].text.isEmpty { fresh[day.0] = days[day.0].text }
             if let end = planDate(days["_end_date"].text) {
                 length = max(1, min(30, (ammanCalendar.dateComponents([.day], from: weekStart, to: end).day ?? 6) + 1))
             } else { length = 7 }
         }
-        plan = fresh
-        if canWrite, let value = try? await staff.get(apiQuery("/api/weekly-plans", ["program_id": program])) { history = value["plans"].rows } else { history = [] }
-        if canSeeTeam, let value = try? await staff.get(apiQuery("/api/weekly-plans", ["program_id": program, "manager": "1"])) { team = value["plans"].rows } else { team = [] }
+        let past = canWrite ? try await staff.get(apiQuery("/api/weekly-plans", ["program_id": program]))["plans"].rows : []
+        let others = canSeeTeam ? try await staff.get(apiQuery("/api/weekly-plans", ["program_id": program, "manager": "1"]))["plans"].rows : []
+        guard !Task.isCancelled else { return }
+        plan = fresh; history = past; team = others
         loadedKey = key
+        } catch {
+            guard !Task.isCancelled, !(error is CancellationError), (error as? URLError)?.code != .cancelled else { return }
+            failed = staffMessage(error)
+        }
     }
     private func save() {
         guard let program else { return }

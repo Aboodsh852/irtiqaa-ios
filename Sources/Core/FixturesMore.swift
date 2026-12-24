@@ -37,6 +37,8 @@ extension Fixtures {
     static func write(_ path: String, _ body: [String: JSON]) -> JSON {
         if path.hasPrefix("/api/conversations") { return json(#"{"conversation":{"id":"sc1"}}"#) }
         switch body["action"]?.text ?? "" {
+        case "quiz_start": liveStarted = Date().timeIntervalSince1970; return json(#"{"ok":true}"#)
+        case "quiz_submit": liveStarted = nil; return json(#"{"ok":true,"attempt":{"score":90,"passed":1}}"#)
         case "quick_answer": return json(#"{"ok":true,"correct":true,"message":"إجابة صحيحة! أنت من أوائل الفائزين، +50 نقطة"}"#)
         case "daily_claim": return json(#"{"ok":true,"points":20}"#)
         case "garden_harvest": return json(#"{"ok":true,"reward":15}"#)

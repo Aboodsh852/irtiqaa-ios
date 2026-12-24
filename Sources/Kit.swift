@@ -11,6 +11,18 @@ extension Session {
     }
 }
 
+// MARK: - Touch
+
+/// Small taps the hand feels: a tick when a choice moves, a firmer one when
+/// something is done or refused. iOS itself mutes them when the person turned
+/// vibration off, so nothing is asked here.
+@MainActor enum Feel {
+    static func select() { UISelectionFeedbackGenerator().selectionChanged() }
+    static func tap() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    static func warn() { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+}
+
 // MARK: - Motion
 
 /// Cards arrive one after another, rising a little; nothing moves when the
@@ -109,7 +121,7 @@ struct HeroStats: View {
                 .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 15))
                 .accessibilityElement(children: .combine)
             }
-        }
+        }.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }
 
@@ -133,7 +145,7 @@ struct LevelRing: View {
                 Text("\(level)").font(Palette.font(size * 0.3, bold: true)).foregroundStyle(light ? .white : Palette.brand)
             }
         }
-        .frame(width: size, height: size)
+        .frame(width: size, height: size).dynamicTypeSize(...DynamicTypeSize.large)
         .onAppear { withAnimation(.easeOut(duration: 0.9)) { shown = min(1, max(0, progress)) } }
         .onChange(of: progress) { _, value in withAnimation(.easeOut(duration: 0.6)) { shown = min(1, max(0, value)) } }
         .accessibilityElement(children: .ignore)
@@ -287,6 +299,7 @@ struct ThemeSwitcherCard: View {
                     GeometryReader { proxy in
                         let selected = center.mode == mode
                         Button {
+                            Feel.select()
                             let frame = proxy.frame(in: .global)
                             center.choose(mode, at: CGPoint(x: frame.midX, y: frame.midY))
                         } label: {

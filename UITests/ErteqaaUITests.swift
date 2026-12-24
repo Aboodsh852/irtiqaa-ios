@@ -280,6 +280,74 @@ final class ErteqaaUITests: XCTestCase {
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5), "leaving a track asks first")
         app.alerts.buttons["إلغاء"].tap()
     }
+    /// A quiz from the first tap to the mark: the clock and the question map stay in view.
+    @MainActor func testTakingAQuiz() throws {
+        let app = XCUIApplication(); app.launchArguments = ["--ui-fixtures"]; app.launch()
+        func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id] }
+        XCTAssertTrue(app.tabBars.buttons["الاختبارات"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["الاختبارات"].tap()
+        let row = app.staticTexts["اختبار باب النية"]
+        XCTAssertTrue(row.waitForExistence(timeout: 6)); row.tap()
+        XCTAssertTrue(element("quiz.start").waitForExistence(timeout: 6)); capture("56-quiz-intro")
+        element("quiz.start").tap()
+        XCTAssertTrue(element("quiz.option.0.0").waitForExistence(timeout: 6), "the questions open")
+        element("quiz.option.0.0").tap()
+        XCTAssertTrue(element("quiz.option.0.0").isSelected, "the choice is marked")
+        capture("56b-quiz-answering")
+        app.swipeUp()
+        XCTAssertTrue(element("quiz.clock").isHittable, "the clock stays in view while scrolling")
+        capture("56c-quiz-scrolled")
+        for _ in 0..<5 { if element("quiz.submit").isHittable { break }; app.swipeUp() }
+        element("quiz.submit").tap()
+        XCTAssertTrue(app.buttons["إلى أول سؤال بلا إجابة"].firstMatch.waitForExistence(timeout: 5)); capture("56d-quiz-confirm")
+        app.buttons["تسليم الآن"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["أحسنت، اجتزت الاختبار"].waitForExistence(timeout: 6)); sleep(1)
+        capture("56e-quiz-result")
+    }
+    /// The main pages with the text enlarged as far as people with weak sight set it.
+    @MainActor func testLargeText() throws {
+        for (arguments, wait, name) in Self.pages {
+            let app = XCUIApplication()
+            app.launchArguments = ["--ui-fixtures", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"] + arguments.dropFirst()
+            app.launch(); visit(app, arguments[0], wait)
+            capture("T" + name); app.swipeUp(); capture("T" + name + "-below")
+        }
+    }
+    /// Apple's own accessibility check on the main pages. What it finds is written to the log and joined to the results.
+    @MainActor func testAccessibilityAudit() throws {
+        for (arguments, wait, name) in Self.pages {
+            let app = XCUIApplication(); app.launchArguments = ["--ui-fixtures"] + arguments.dropFirst(); app.launch(); visit(app, arguments[0], wait)
+            var unnamed: [String] = []
+            try app.performAccessibilityAudit(for: [.sufficientElementDescription, .hitRegion, .contrast, .textClipped, .trait]) { issue in
+                let label = issue.element?.label ?? "", id = issue.element?.identifier ?? "", frame = issue.element?.frame ?? .zero
+                print("A11Y | \(name) | \(issue.compactDescription) | \(label.prefix(60)) | \(id) | \(Int(frame.minX)),\(Int(frame.minY)) \(Int(frame.width))x\(Int(frame.height))")
+                if issue.auditType == .sufficientElementDescription { unnamed.append(id + "@\(Int(frame.minX)),\(Int(frame.minY))") }
+                return true
+            }
+            XCTAssertTrue(unnamed.isEmpty, "\(name): VoiceOver has no words for \(unnamed)")
+        }
+    }
+    /// [where to go, launch arguments…], a word that must be there, the picture's name.
+    private static let pages: [([String], String, String)] = [
+        (["tab:الدروس"], "دروسك", "1-lessons"), (["lesson"], "ملحق الدرس", "2-lesson"), (["tab:الاختبارات"], "الاختبارات", "3-quizzes"), (["quiz"], "بدء الاختبار", "4-quiz"),
+        (["more.motivation"], "مهام اليوم", "5-motivation"), (["tab:المزيد"], "رحلتي", "6-more"), (["tab:قناتي"], "قناتي", "7-channels"),
+        (["", "--ui-staff"], "بانتظارك الآن", "8-staff-home"), (["", "--ui-staff", "--ui-open", "student:u1"], "البيانات", "9-student"),
+        (["", "--ui-staff", "--ui-open", "challenges"], "اجتز ثلاثة اختبارات", "A-challenges"), (["staff.tab.4", "--ui-staff"], "المتابعة اليومية", "B-tools")]
+    @MainActor private func visit(_ app: XCUIApplication, _ place: String, _ word: String) {
+        func tap(_ found: XCUIElement) {
+            XCTAssertTrue(found.waitForExistence(timeout: 15), "«\(place)» can be reached")
+            for _ in 0..<6 where !found.isHittable { app.swipeUp() }
+            found.tap()
+        }
+        if place.hasPrefix("tab:") { tap(app.tabBars.buttons[String(place.dropFirst(4))]) }
+        else if place == "lesson" { tap(app.buttons["lessons.continue"]) }
+        else if place == "quiz" { tap(app.tabBars.buttons["الاختبارات"]); tap(app.staticTexts["اختبار باب النية"]) }
+        else if place.hasPrefix("more.") { tap(app.tabBars.buttons["المزيد"]); tap(app.descendants(matching: .any)[place]) }
+        else if !place.isEmpty { tap(app.descendants(matching: .any)[place]) }
+        let words = NSPredicate(format: "label CONTAINS %@", word)
+        XCTAssertTrue(app.descendants(matching: .any).matching(words).firstMatch.waitForExistence(timeout: 12), "«\(word)» is shown")
+        usleep(900_000)
+    }
     @MainActor func testStudySitting() throws {
         let app = XCUIApplication(); app.launchArguments = ["--ui-fixtures", "--ui-sitting"]; app.launch()
         XCTAssertTrue(app.tabBars.buttons["المزيد"].waitForExistence(timeout: 15))

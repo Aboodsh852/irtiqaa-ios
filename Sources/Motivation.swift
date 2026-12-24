@@ -277,7 +277,7 @@ struct LevelHero: View {
                 }
                 Spacer(minLength: 0)
             }
-            HStack(spacing: 8) {
+            FlowLayout {
                 HeroChip(text: p["tier"]["label"].text.nonempty ?? "برونزي", glyph: tierGlyph(p["tier"]["code"].text))
                 HeroChip(text: "\(m["streak"]["current"].int) \(dayWord(m["streak"]["current"].int))", glyph: .flame)
                 HeroChip(text: "\(badges)", glyph: .cert)
@@ -311,7 +311,7 @@ struct MotivationPages: View {
         HStack(spacing: 4) {
             ForEach(Array(pages.enumerated()), id: \.offset) { index, page in
                 let on = index == selected
-                Button { onPick(index) } label: {
+                Button { if !on { Feel.select() }; onPick(index) } label: {
                     HStack(spacing: 5) {
                         Text(page.0).font(Palette.font(14, bold: true)).lineLimit(1).minimumScaleFactor(0.75)
                         if page.1 > 0 {
@@ -328,6 +328,7 @@ struct MotivationPages: View {
                 .accessibilityIdentifier("motivation.page.\(index)")
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .padding(4).background(Palette.paper, in: RoundedRectangle(cornerRadius: 18))
     }
 }
@@ -414,7 +415,7 @@ struct StreakCard: View {
                 Image(systemName: "flame").font(.system(size: 28, weight: .semibold)).foregroundStyle(current > 0 ? Palette.greenDeep : Palette.muted)
                     .scaleEffect(pulse && current > 0 ? 1.12 : 1)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(current > 0 ? "\(current) \(dayWord(current)) متتالية" : "ابدأ سلسلتك اليوم").font(Palette.font(17, bold: true)).foregroundStyle(Palette.ink)
+                    Text(current > 0 ? arabicCount(current, one: "يوم واحد في السلسلة", two: "يومان متتاليان", few: "أيام متتالية", many: "يومًا متتاليًا") : "ابدأ سلسلتك اليوم").font(Palette.font(17, bold: true)).foregroundStyle(Palette.ink)
                     Text(streak["today_done"].flag ? "أنجزت اليوم، أحسنت" : "أتمّ درسًا اليوم لتبقى السلسلة").font(Palette.font(13))
                         .foregroundStyle(streak["today_done"].flag ? Palette.greenDeep : Palette.muted)
                 }
@@ -445,7 +446,7 @@ struct StreakCard: View {
         .padding(16).background(Palette.paper, in: RoundedRectangle(cornerRadius: 24))
         .onAppear {
             guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { pulse = true }
+            withAnimation(.easeInOut(duration: 1.1).repeatCount(5, autoreverses: true)) { pulse = true }
         }
     }
 }
@@ -555,7 +556,7 @@ struct QuickChallengeCard: View {
                         } else {
                             let options = q["type"].text == "TRUE_FALSE" ? ["صح", "خطأ"] : q["options"].rows.map(\.text)
                             ForEach(Array(options.enumerated()), id: \.offset) { index, option in
-                                Button { choice = index } label: {
+                                Button { Feel.select(); withAnimation(.snappy(duration: 0.2)) { choice = index } } label: {
                                     HStack {
                                         Image(systemName: choice == index ? "largecircle.fill.circle" : "circle")
                                         Text(option).font(Palette.font(15)).multilineTextAlignment(.leading)
@@ -563,7 +564,7 @@ struct QuickChallengeCard: View {
                                     }
                                     .foregroundStyle(choice == index ? Palette.logoIndigo : .white)
                                     .padding(12).background(choice == index ? Color.white : .white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
-                                }.buttonStyle(.plain)
+                                }.buttonStyle(PressStyle()).accessibilityAddTraits(choice == index ? .isSelected : [])
                             }
                         }
                         Button { confirm = true } label: {
@@ -594,6 +595,7 @@ struct QuickChallengeCard: View {
             defer { busy = false }
             do {
                 let result = try await MotivationCenter.shared.answerQuick(item.id, answer: answer, session)
+                if result["correct"].flag { Feel.success() } else { Feel.warn() }
                 verdict = result["message"].text.nonempty ?? (result["correct"].flag ? "إجابة صحيحة، بارك الله فيك!" : "سُجّلت إجابتك.")
             } catch { verdict = error.localizedDescription }
         }
@@ -779,7 +781,7 @@ struct DailyQuestsCard: View {
                     Text("\(doneCount) من \(quests.count) · مكافأة \(daily["bonus"].int) نقطة عند إتمامها").font(Palette.font(12)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
-                Text("\(daily["week_done"].int)/7").font(Palette.font(13, bold: true)).foregroundStyle(Palette.greenDeep)
+                Text("الأسبوع: \(daily["week_done"].int) من 7").font(Palette.font(12, bold: true)).foregroundStyle(Palette.greenDeep)
                     .padding(.horizontal, 9).padding(.vertical, 4).background(Palette.greenSoft, in: Capsule())
                     .accessibilityLabel("أتممت مهام \(daily["week_done"].int) أيام هذا الأسبوع")
             }
@@ -800,7 +802,7 @@ struct DailyQuestsCard: View {
                     busy = true
                     Task {
                         defer { busy = false }
-                        do { let points = try await center.claimDaily(session); message = "أُضيفت \(points) نقطة إلى رصيدك" }
+                        do { let points = try await center.claimDaily(session); message = "أُضيفت \(points) نقطة إلى رصيدك"; Feel.success() }
                         catch { message = error.localizedDescription }
                     }
                 }.accessibilityIdentifier("daily.claim")
@@ -819,6 +821,7 @@ struct DailyQuestsCard: View {
 /// streak, the way to the next level and the closest badge.
 struct DailyPulse: View {
     @ObservedObject private var center = MotivationCenter.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         let m = center.value
         let week = Array(m["streak"]["calendar"].rows.suffix(7))
@@ -843,6 +846,7 @@ struct DailyPulse: View {
                     }.frame(maxWidth: .infinity)
                 }
             }
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("أنجزت في \(week.filter { $0["done"].flag }.count) من آخر سبعة أيام")
             HStack(spacing: 10) {
@@ -856,7 +860,9 @@ struct DailyPulse: View {
             // Today's three quests, as one compact row (the full card lives in «محفزاتي»).
             let quests = m["daily"]["quests"].rows
             if !quests.isEmpty {
-                HStack(spacing: 6) {
+                // Side by side and equally tall; one above another once the words need the width.
+                let layout = typeSize >= .xxxLarge ? AnyLayout(VStackLayout(spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+                layout {
                     ForEach(Array(quests.enumerated()), id: \.offset) { _, quest in
                         let done = quest["done"].flag
                         HStack(spacing: 5) {
@@ -864,9 +870,10 @@ struct DailyPulse: View {
                             else if let symbol = glyphFor(quest["code"].text).symbol { Image(systemName: symbol).font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.brand) }
                             Text(quest["title"].text).font(Palette.font(11, bold: true)).foregroundStyle(done ? Palette.greenDeep : Palette.ink).lineLimit(2)
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).padding(8)
+                        .accessibilityElement(children: .ignore).accessibilityLabel("\(quest["title"].text)، \(done ? "تمت" : "لم تتم بعد")")
                         .background(done ? Palette.greenSoft : Palette.canvas, in: RoundedRectangle(cornerRadius: 14))
-                    }
+                    }.fixedSize(horizontal: false, vertical: true)
                 }
             }
         }

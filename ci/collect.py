@@ -17,6 +17,13 @@ for part in sorted(glob.glob("parts/*")):
         look = f.split("/")[-2]; os.makedirs(f"results/shots/{look}", exist_ok=True)
         shutil.copy(f, f"results/shots/{look}/"); shots.setdefault(os.path.basename(f)[:-4], {})[look] = f
 open("results/summary.txt", "w").write("\n".join(lines) + "\n\nFAILURES\n" + "\n".join(bad or ["none"]) + "\n\nFAILED AT LEAST ONCE\n" + "\n".join(tried or ["none"]) + "\n")
+# What Apple's accessibility check found, once each.
+found = {}
+for f in glob.glob("results/access-*.txt"):
+    for line in open(f, errors="replace"):
+        if "A11Y |" in line:
+            line = line[line.index("A11Y |"):].strip(); key = " | ".join(line.split(" | ")[1:5]); found.setdefault(key, (os.path.basename(f)[:-4], line))
+open("results/accessibility.txt", "w").write("\n".join(sorted(f"{a}: {b}" for a, b in found.values())) + "\n")
 cols, names = ["small-light", "small-dark", "large-light", "large-dark"], sorted(shots)
 try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
 except Exception: font = ImageFont.load_default()
