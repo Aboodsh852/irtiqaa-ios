@@ -278,7 +278,9 @@ struct GardenScreen: View {
     }
     private func push() {
         guard bridge.ready, data.exists else { return }
-        let hour = ammanCalendar.component(.hour, from: Date())
+        // The tests see the garden by day in light and by night in dark, whatever the clock says.
+        let hour = ProcessInfo.processInfo.arguments.contains("--ui-fixtures")
+            ? (UITraitCollection.current.userInterfaceStyle == .dark ? 21 : 10) : ammanCalendar.component(.hour, from: Date())
         let list: [JSON] = plants.map { p in
             .object(["id": .string(p.id), "species_id": p["species_id"], "stage": p["stage"], "health": p["health"], "x_pos": p["x_pos"], "y_pos": p["y_pos"],
                      "variant": p["variant"], "bonus_glow": p["bonus_glow"], "withered_since": p["withered_since"], "species_category": p["species_category"]])

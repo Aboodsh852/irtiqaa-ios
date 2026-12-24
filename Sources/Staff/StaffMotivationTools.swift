@@ -190,7 +190,7 @@ struct QuickChallengesScreen: View {
                  addTitle: "تحدٍّ سريع", onAdd: { staff.open(StaffRoute.tool("qc_new")) }) { data in
             let list = data.rows.isEmpty ? data["items"].rows : data.rows
             let live = list.filter { $0["is_active"].flag && ($0["ends_at"].double <= 0 || $0["ends_at"].double > now()) }.count
-            ToolHero(headline: "\(live) \(live == 1 ? "تحدٍّ يعمل الآن" : "تحديات تعمل الآن")", detail: "يظهر التحدي للطلاب فور تفعيله، ويصلهم إشعار.", icon: "bolt",
+            ToolHero(headline: live == 0 ? "لا تحديات تعمل الآن" : arabicCount(live, one: "تحدٍّ واحد يعمل الآن", two: "تحدّيان يعملان الآن", few: "تحديات تعمل الآن", many: "تحديًا يعمل الآن"), detail: "يظهر التحدي للطلاب فور تفعيله، ويصلهم إشعار.", icon: "bolt",
                      stats: [("\(list.count)", "كل التحديات"), ("\(list.reduce(0) { $0 + $1["total_completions"].int })", "مشاركات"), ("\(list.filter { !$0["is_active"].flag }.count)", "متوقف")])
             if list.isEmpty { StaffEmpty(title: "لا تحديات سريعة بعد", subtitle: "سؤال سرّي يفوز به أول من يجيب، أو مضاعفة نقاط العطلة.", icon: "bolt") }
             ForEach(list) { item in
@@ -363,7 +363,7 @@ struct RewardsAdminScreen: View {
             let rewards = data["rewards"].rows
             let all = claims.value["claims"].rows
             let pending = all.filter { $0["status"].text == "PENDING" }
-            ToolHero(headline: pending.isEmpty ? "لا طلبات تنتظرك" : "\(pending.count) \(pending.count == 1 ? "طلب ينتظر قرارك" : "طلبات تنتظر قرارك")",
+            ToolHero(headline: pending.isEmpty ? "لا طلبات تنتظرك" : arabicCount(pending.count, one: "طلب واحد ينتظر قرارك", two: "طلبان ينتظران قرارك", few: "طلبات تنتظر قرارك", many: "طلبًا ينتظر قرارك"),
                      detail: "تُخصم النقاط عند الطلب، وتُعاد للطالب تلقائيًا إن رُفض.", icon: "gift",
                      stats: [("\(rewards.count)", "مكافآت"), ("\(all.filter { $0["status"].text == "APPROVED" }.count)", "سُلِّمت"), ("\(pending.count)", "بانتظارك")])
             SegmentBar(items: [Segment(title: "الطلبات", count: pending.count), Segment(title: "المكافآت")], selected: segment) { segment = $0 }.padding(.horizontal, -16)

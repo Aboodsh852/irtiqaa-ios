@@ -1,1 +1,1 @@
-{"images":[{"filename":"logo_on_light.png","idiom":"universal"}],"info":{"author":"xcode","version":1}}
+{"images":[{"filename":"logo_on_light.png","idiom":"universal"},{"appearances":[{"appearance":"luminosity","value":"dark"}],"filename":"logo-dark.png","idiom":"universal"}],"info":{"author":"xcode","version":1}}

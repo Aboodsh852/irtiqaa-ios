@@ -33,7 +33,7 @@ struct AccountScreen: View {
                         Image(systemName: item.0).foregroundStyle(Palette.brand).frame(width: 24)
                         Text(item.1).foregroundStyle(Palette.muted)
                         Spacer()
-                        Text(item.2).foregroundStyle(index == 0 && item.1 == "الرقم الأكاديمي" ? Palette.brand : Palette.ink).bold(index == 0).textSelection(.enabled)
+                        Text(item.2).foregroundStyle(index == 0 && item.1 == "الرقم الأكاديمي" ? Palette.brand : Palette.ink).bold(index == 0).lineLimit(1).minimumScaleFactor(0.6).textSelection(.enabled)
                     }.font(Palette.font(15)).padding(.vertical, 13)
                     if index < details.count - 1 { Divider().overlay(Palette.sand) }
                 }
@@ -145,7 +145,7 @@ struct NotificationsScreen: View {
     private var unread: Int { rows.filter { !$0["is_read"].flag }.count }
     var body: some View {
         Page {
-            ScreenHeader(eyebrow: resource.value.exists ? (unread > 0 ? "\(unread) غير مقروءة" : "أنت مطّلع على كل جديد") : nil, title: "الإشعارات")
+            ScreenHeader(eyebrow: resource.value.exists ? (unread > 0 ? arabicCount(unread, one: "إشعار جديد", two: "إشعاران جديدان", few: "إشعارات جديدة", many: "إشعارًا جديدًا") : "أنت مطّلع على كل جديد") : nil, title: "الإشعارات")
             NotificationsOffBanner()
             ResourceStatus(resource: resource) { Task { await load() } }
             if resource.value.exists && rows.isEmpty { EmptyState(title: "لا إشعارات جديدة", subtitle: "ستصلك هنا تنبيهات الدروس والاختبارات ورسائل الإدارة.", icon: "bell") }

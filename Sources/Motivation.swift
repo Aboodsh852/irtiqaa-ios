@@ -138,6 +138,7 @@ struct PlanLine: Identifiable, Hashable {
 // MARK: - The screen
 
 struct MotivationScreen: View {
+    @Environment(\.colorScheme) private var scheme
     @EnvironmentObject private var session: Session
     @ObservedObject private var center = MotivationCenter.shared
     @State private var badgeFilter = 0
@@ -159,6 +160,7 @@ struct MotivationScreen: View {
         .navigationTitle("محفزاتي").navigationBarTitleDisplayMode(.inline)
         // The purple card passing under the bar must not turn it black.
         .toolbarBackground(Palette.canvas, for: .navigationBar).toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(scheme, for: .navigationBar)
         .task { await center.refresh(session) }
         .sheet(item: $openBadge) { badge in BadgeSheet(badge: badge).presentationDetents([.medium]) }
         .sheet(item: $submitting) { task in SubmitTaskSheet(task: task).presentationDetents([.medium, .large]) }
