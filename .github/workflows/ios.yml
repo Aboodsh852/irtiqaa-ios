@@ -88,7 +88,7 @@ jobs:
           pip install --quiet pillow; python3 ci/collect.py
           cp parts/part-build/compile-errors.txt parts/part-device/device-errors.txt parts/part-device/device-result.txt results/ 2>/dev/null || true
           state="build=${{ needs.build.result }} device=${{ needs.device.result }} test=${{ needs.test.result }}"
-          cd results; echo "$state" >> summary.txt
+          cd results; echo "$state" >> summary.txt; echo "${{ github.sha }} $state" > commit.txt
           git init -q -b results; git config user.name ci; git config user.email ci@users.noreply.github.com
           git add -A; git commit -qm "${{ github.sha }} $state"
           git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" results
