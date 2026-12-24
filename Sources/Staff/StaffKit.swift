@@ -218,7 +218,7 @@ struct ContactButtons: View {
         Button(action: action) {
             if compact {
                 Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(tone)
-                    .frame(width: 42, height: 42).background(tone.opacity(0.1), in: Circle())
+                    .frame(width: 44, height: 44).background(tone.opacity(0.1), in: Circle())
             } else {
                 Label(label, systemImage: icon).font(Palette.font(14, bold: true)).foregroundStyle(tone)
                     .padding(.horizontal, 14).frame(minHeight: 42).overlay(Capsule().stroke(tone.opacity(0.35)))
@@ -570,12 +570,15 @@ struct OutlineButton: View {
     let title: String
     var icon: String? = nil
     var tone = Palette.brand
+    /// Leads to another screen: the arrow stands after the words.
+    var leads = false
     var action: () -> Void
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let icon { Image(systemName: icon) }
                 Text(title).font(Palette.font(15, bold: true)).lineLimit(1).minimumScaleFactor(0.6)
+                if leads { Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)) }
             }
             .padding(.horizontal, 8).frame(maxWidth: .infinity, minHeight: 48).foregroundStyle(tone)
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(tone.opacity(0.35)))

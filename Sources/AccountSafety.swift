@@ -154,8 +154,8 @@ struct ChannelTermsGate<Content: View>: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Image(systemName: "checkmark.shield").font(.system(size: 40)).foregroundStyle(Palette.brand)
-                    Text("قبل أن تشارك في القنوات").font(Palette.font(22, bold: true)).foregroundStyle(Palette.ink)
-                    Text("القنوات مجلس علم، فلا تسامح فيها مع:").font(Palette.font(16)).foregroundStyle(Palette.ink)
+                    Text("قبل أن تكتب لغيرك").font(Palette.font(22, bold: true)).foregroundStyle(Palette.ink)
+                    Text("القنوات والرسائل مجلس علم، فلا تسامح فيها مع:").font(Palette.font(16)).foregroundStyle(Palette.ink)
                     ForEach(["المحتوى المسيء أو الفاحش أو غير اللائق", "السبّ والتنمّر والتحرّش والتهديد", "الإعلانات والرسائل المزعجة"], id: \.self) { item in
                         Label(item, systemImage: "xmark.circle").font(Palette.font(15)).foregroundStyle(Palette.ink)
                     }

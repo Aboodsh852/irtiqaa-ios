@@ -134,7 +134,7 @@ struct MyProgramsScreen: View {
                             }
                         }
                     }
-                    OutlineButton(title: "تفاصيل البرنامج", icon: "chevron.left") { staff.open(StaffRoute.program(p.id)) }
+                    OutlineButton(title: "تفاصيل البرنامج", leads: true) { staff.open(StaffRoute.program(p.id)) }
                 }
             }
         }

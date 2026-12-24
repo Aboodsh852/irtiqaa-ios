@@ -59,7 +59,7 @@ private struct VoiceQueue: View {
                             .font(Palette.font(13)).foregroundStyle(Palette.muted)
                         Spacer()
                         Toggle("انتقال تلقائي", isOn: $autoplay).font(Palette.font(13, bold: true)).foregroundStyle(Palette.muted)
-                            .tint(Palette.brand).fixedSize()
+                            .tint(Palette.green).fixedSize()
                     }.padding(.horizontal, 6)
                 }
                 if items.isEmpty {

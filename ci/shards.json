@@ -1,6 +1,7 @@
 {
   "unit": ["ErteqaaTests"],
   "access": ["ErteqaaUITests/ErteqaaUITests/testLargeText", "ErteqaaUITests/ErteqaaUITests/testAccessibilityAudit"],
+  "store": ["ErteqaaUITests/ErteqaaUITests/testStorePictures"],
   "student": ["ErteqaaUITests/ErteqaaUITests/testTakingAQuiz", "ErteqaaUITests/ErteqaaUITests/testIntroductionPages", "ErteqaaUITests/ErteqaaUITests/testNativeLogin", "ErteqaaUITests/ErteqaaUITests/testNativeStudentJourney", "ErteqaaUITests/ErteqaaUITests/testScreenshotsOfDetails", "ErteqaaUITests/ErteqaaUITests/testCompletedLessonContinuesForwardAndFiltersWork"],
   "more": ["ErteqaaUITests/ErteqaaUITests/testStudentMoreAndMotivation", "ErteqaaUITests/ErteqaaUITests/testBatchChannels", "ErteqaaUITests/ErteqaaUITests/testStudentPeopleAndPrograms", "ErteqaaUITests/ErteqaaUITests/testStudySitting"],
   "staff": ["ErteqaaUITests/ErteqaaUITests/testStaffWorkspace", "ErteqaaUITests/ErteqaaUITests/testStaffToolsReturn", "ErteqaaUITests/ErteqaaUITests/testStaffInboxAndSearch", "ErteqaaUITests/ErteqaaUITests/testStaffScreensMotivation"],

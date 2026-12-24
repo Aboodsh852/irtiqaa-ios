@@ -1052,6 +1052,7 @@ private struct MessageActionsSheet: View {
 /// Why a message is reported; the channel's moderators see the reason and the note.
 struct ReportMessageSheet: View {
     let name: String
+    var footer = "يصل البلاغ إلى مشرفي القناة وحدهم، ولا يعرف صاحب الرسالة من أبلغ."
     let send: (String, String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var reason: String?
@@ -1070,7 +1071,7 @@ struct ReportMessageSheet: View {
                         }.buttonStyle(.plain)
                     }
                 } footer: {
-                    Text("يصل البلاغ إلى مشرفي القناة وحدهم، ولا يعرف صاحب الرسالة من أبلغ.")
+                    Text(footer)
                 }
                 Section("تفاصيل (اختياري)") {
                     TextField("ما الذي حدث؟", text: $note, axis: .vertical).lineLimit(2...5)

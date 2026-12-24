@@ -390,7 +390,10 @@ struct RewardsAdminScreen: View {
         return StaffCard {
             HStack {
                 PersonHeader(name: name, subtitle: "طلب «\(claim["reward_title"].text)» · \(pointCount(claim["cost_points"].int)) · \(relativeTime(claim["created_at"].double))")
-                Spacer()
+                Spacer(minLength: 6)
+                if status == "PENDING" {
+                    ContactButtons(whatsapp: claim["student_wa"].text, telegram: claim["student_tg"].text, message: "السلام عليكم \(name)، بخصوص مكافأة «\(claim["reward_title"].text)»")
+                }
                 Pill(text: status == "APPROVED" ? "سُلِّمت" : status == "REJECTED" ? "رُفض" : "ينتظر",
                      color: status == "APPROVED" ? Palette.greenDeep : status == "REJECTED" ? Palette.danger : Palette.amber)
             }
@@ -399,7 +402,6 @@ struct RewardsAdminScreen: View {
                     OutlineButton(title: "رفض", tone: Palette.danger) { decide(claim, "REJECTED", "رُفض الطلب وأُعيدت النقاط") }.frame(maxWidth: 130)
                     StaffButton(title: "اعتماد التسليم", icon: "checkmark", tone: Palette.greenFill, busy: staff.busy) { decide(claim, "APPROVED", "اعتُمد الطلب") }
                 }
-                ContactButtons(whatsapp: claim["student_wa"].text, telegram: claim["student_tg"].text, message: "السلام عليكم \(name)، بخصوص مكافأة «\(claim["reward_title"].text)»")
             }
         }
     }

@@ -8,7 +8,7 @@ echo "$shard on $NAME"
 run=$(ls build/Products/*.xctestrun | head -1)
 only=$(python3 -c 'import json,sys; print(" ".join("-only-testing:"+t for t in json.load(open("ci/shards.json"))[sys.argv[1]]))' "$shard")
 xcrun simctl boot "$ID" || true; xcrun simctl bootstatus "$ID" -b || true
-looks="light dark"; [ "$shard" = unit ] && looks=light
+looks="light dark"; { [ "$shard" = unit ] || [ "$shard" = store ]; } && looks=light
 failed=0
 for look in $looks; do
   xcrun simctl ui "$ID" appearance $look || true

@@ -254,11 +254,24 @@ final class ErteqaaUITests: XCTestCase {
         open("more.messages")
         XCTAssertTrue(shows("سعيد المشرف")); capture("51-messages")
         element("messages.sc1").tap()
+        // The rules come before the first message (App Store 1.2).
+        if element("channel.terms.agree").waitForExistence(timeout: 4) { element("channel.terms.agree").tap() }
         XCTAssertTrue(shows("تسجيلك واضح"))
         element("chat.input").tap(); element("chat.input").typeText("جزاك الله خيرا")
         element("chat.send").tap()
         XCTAssertTrue(shows("جزاك الله خيرا")); capture("52-chat")
-        back(); back()
+        back()
+        element("messages.sc2").tap()
+        XCTAssertTrue(shows("هل نذاكر")); element("chat.options").tap()
+        XCTAssertTrue(app.buttons["حظر أحمد سالم"].waitForExistence(timeout: 5), "a fellow student can be blocked"); capture("52b-chat-options")
+        app.buttons["الإبلاغ عن آخر رسالة"].tap()
+        XCTAssertTrue(app.buttons["محتوى مسيء"].waitForExistence(timeout: 5)); app.buttons["محتوى مسيء"].tap()
+        element("channel.report.send").tap()
+        XCTAssertTrue(shows("وصل بلاغك")); capture("52c-chat-reported")
+        element("chat.options").tap(); app.buttons["حظر أحمد سالم"].tap()
+        XCTAssertTrue(app.buttons["حظر"].firstMatch.waitForExistence(timeout: 5)); app.buttons["حظر"].firstMatch.tap()
+        XCTAssertTrue(element("messages.new").waitForExistence(timeout: 6), "blocking closes the conversation")
+        back()
         open("more.study")
         XCTAssertTrue(shows("خالد يوسف"), "an invitation is waiting"); capture("53-study-room")
         open("study.peer.u1"); bring(app, element("study.send")); XCTAssertTrue(element("study.send").isEnabled, "a chosen friend can be invited")
@@ -348,6 +361,25 @@ final class ErteqaaUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).matching(words).firstMatch.waitForExistence(timeout: 12), "«\(word)» is shown")
         usleep(900_000)
     }
+    /// The pictures of the store page, at full size, on the largest iPhone and the 13-inch iPad.
+    @MainActor func testStorePictures() throws {
+        let shots: [([String], String, String)] = [
+            (["--ui-fixtures"], "دروسك", "S1-home"), (["--ui-fixtures", "tap:lessons.continue"], "ملحق الدرس", "S2-lesson"), (["--ui-fixtures", "label:الاختبارات", "label:اختبار باب النية", "tap:quiz.start", "tap:quiz.option.0.0"], "السؤال 1", "S3-quiz"),
+            (["--ui-fixtures", "label:المزيد", "tap:more.motivation"], "مهام اليوم", "S4-motivation"), (["--ui-fixtures", "label:قناتي"], "قناة مسار التأسيس", "S5-channels"),
+            (["--ui-fixtures", "--ui-staff"], "بانتظارك الآن", "S6-staff"), (["--ui-fixtures", "--ui-staff", "--ui-open", "student:u1"], "البيانات", "S7-student")]
+        for (steps, word, name) in shots {
+            let app = XCUIApplication(); app.launchArguments = steps.filter { !$0.hasPrefix("tap:") && !$0.hasPrefix("label:") }; app.launch()
+            for step in steps where step.hasPrefix("tap:") || step.hasPrefix("label:") {
+                let key = String(step.drop { $0 != ":" }.dropFirst())
+                let found = step.hasPrefix("tap:") ? app.descendants(matching: .any)[key].firstMatch : app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", key)).firstMatch
+                XCTAssertTrue(found.waitForExistence(timeout: 15), "\(name): \(key)")
+                for _ in 0..<4 where !found.isHittable { app.swipeUp() }
+                found.tap()
+            }
+            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", word)).firstMatch.waitForExistence(timeout: 12), "\(name) shows «\(word)»")
+            sleep(2); capture(name)
+        }
+    }
     @MainActor func testStudySitting() throws {
         let app = XCUIApplication(); app.launchArguments = ["--ui-fixtures", "--ui-sitting"]; app.launch()
         XCTAssertTrue(app.tabBars.buttons["المزيد"].waitForExistence(timeout: 15))
@@ -419,7 +451,7 @@ final class ErteqaaUITests: XCTestCase {
     }
     @MainActor func testOtherRoles() throws {
         tour([("home", "أعلى طلابك نقاطًا", "9S-supervisor-home"), ("my_programs", "طلابي", "9T-supervisor-programs"), ("compose", "العنوان", "9U-supervisor-compose")], role: "SUPERVISOR")
-        tour([("badges", "أول درس", "9V-admin-badges"), ("payments", "مقبوضة", "9W-admin-payments"), ("backup", "استرجاع من نسخة", "9X-admin-backup"),
+        tour([("badges", "أول درس", "9V-admin-badges"), ("payments", "المقبوض", "9W-admin-payments"), ("backup", "استرجاع من نسخة", "9X-admin-backup"),
               ("archive", "المجالات", "9Y-admin-archive"), ("program_edit:new", "اسم البرنامج", "9Z-admin-program-new")], role: "SUPER_ADMIN")
     }
     /// Opens each screen in a fresh launch, checks its words, photographs it.

@@ -24,7 +24,7 @@ for f in glob.glob("results/access-*.txt"):
         if "A11Y |" in line:
             line = line[line.index("A11Y |"):].strip(); key = " | ".join(line.split(" | ")[1:5]); found.setdefault(key, (os.path.basename(f)[:-4], line))
 open("results/accessibility.txt", "w").write("\n".join(sorted(f"{a}: {b}" for a, b in found.values())) + "\n")
-cols, names = ["small-light", "small-dark", "large-light", "large-dark"], sorted(shots)
+cols, names = ["small-light", "small-dark", "large-light", "large-dark"], sorted(n for n in shots if not re.match(r"S\d-", n))
 try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
 except Exception: font = ImageFont.load_default()
 for page in range(0, len(names), 6):

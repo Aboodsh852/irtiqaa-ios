@@ -444,7 +444,7 @@ struct StudentMessagesScreen: View {
                 if list.isEmpty { EmptyState(title: "لا رسائل بعد", subtitle: "راسل مشرفك أو زميلًا في دفعتك.", icon: "message") }
                 ForEach(list) { c in
                     let title = conversationTitle(c)
-                    NavigationLink { StudentChatScreen(id: c.id, title: title) } label: { person(title, c["last_message"].text.nonempty ?? "لا رسائل بعد") }
+                    NavigationLink { ChannelTermsGate { StudentChatScreen(id: c.id, title: title, peerID: c["other_id"].text.nonempty, withStudent: c["role_priority"].exists && c["role_priority"].int == 3) } } label: { person(title, c["last_message"].text.nonempty ?? "لا رسائل بعد") }
                         .buttonStyle(PressStyle()).accessibilityIdentifier("messages.\(c.id)")
                 }
             }
@@ -458,20 +458,20 @@ struct StudentMessagesScreen: View {
         }
         .refreshable { await load.load(session, path) }
         .sheet(isPresented: $searching) { PeopleSearch { hit in searching = false; start(hit) } }
-        .navigationDestination(item: $opened) { chat in StudentChatScreen(id: chat.id, title: chat.title) }
+        .navigationDestination(item: $opened) { chat in ChannelTermsGate { StudentChatScreen(id: chat.id, title: chat.title, peerID: chat.peerID, withStudent: chat.student) } }
     }
     private func start(_ hit: JSON) {
         Task {
             do {
                 let result = try await session.site("/api/conversations", "POST", ["user_id": .string(hit.id)])
                 guard let id = result["conversation"].id.nonempty ?? result.id.nonempty else { throw APIError.invalidResponse }
-                opened = OpenedChat(id: id, title: hit["full_name"].text)
+                opened = OpenedChat(id: id, title: hit["full_name"].text, peerID: hit.id, student: hit["role"].text == "STUDENT")
             } catch { problem = studentMessage(error) }
         }
     }
 }
 
-private struct OpenedChat: Identifiable, Hashable { let id: String, title: String }
+private struct OpenedChat: Identifiable, Hashable { let id: String, title: String, peerID: String, student: Bool }
 
 @MainActor private func person(_ name: String, _ detail: String) -> some View {
     HStack(spacing: 12) {
@@ -516,12 +516,25 @@ private struct PeopleSearch: View {
 
 struct StudentChatScreen: View {
     let id: String, title: String
+    /// The other person, when the list already told us; otherwise read from their messages.
+    var peerID: String? = nil
+    var withStudent = false
     @EnvironmentObject private var session: Session
+    @Environment(\.dismiss) private var dismiss
+    @State private var reporting: JSON?
+    @State private var blocking = false
+    @State private var thanks: String?
     @StateObject private var load = SiteLoad()
     @State private var text = ""
     @State private var sending = false
     @State private var problem: String?
     private var path: String { apiQuery("/api/messages", ["conversation_id": id]) }
+    private var theirs: [JSON] { load.value["messages"].rows.filter { $0["sender_id"].text != session.userID } }
+    /// Only a fellow student can be blocked: a supervisor must always be able to reach the student.
+    private var blockable: String? {
+        guard withStudent || theirs.contains(where: { $0["sender_role"].text == "STUDENT" }) else { return nil }
+        return peerID ?? theirs.last?["sender_id"].text.nonempty
+    }
     var body: some View {
         let messages = load.value["messages"].rows
         ScrollViewReader { proxy in
@@ -541,6 +554,7 @@ struct StudentChatScreen: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 6) {
                 if let problem { NoticeLine(text: problem, good: false) }
+                if let thanks { NoticeLine(text: thanks) }
                 HStack(spacing: 8) {
                     TextField("اكتب رسالة…", text: $text, axis: .vertical).lineLimit(1...5).font(Palette.font(16)).padding(12)
                         .background(Palette.canvas, in: RoundedRectangle(cornerRadius: 20)).accessibilityIdentifier("chat.input")
@@ -551,6 +565,23 @@ struct StudentChatScreen: View {
             }.padding(.horizontal, 12).padding(.vertical, 8).background(Palette.paper)
         }
         .navigationTitle(title).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+        .toolbar {
+            if blockable != nil || !theirs.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        if let last = theirs.last { Button { reporting = last } label: { Label("الإبلاغ عن آخر رسالة", systemImage: "flag") } }
+                        if blockable != nil { Button(role: .destructive) { blocking = true } label: { Label("حظر \(title)", systemImage: "hand.raised") } }
+                    } label: { Image(systemName: "ellipsis.circle") }.accessibilityLabel("خيارات المحادثة").accessibilityIdentifier("chat.options")
+                }
+            }
+        }
+        .sheet(item: $reporting) { message in
+            ReportMessageSheet(name: title, footer: "يصل البلاغ إلى إدارة المنصة وحدها وتراجعه خلال 24 ساعة، ولا يعرف صاحب الرسالة من أبلغ.") { reason, note in report(message, reason, note) }
+        }
+        .confirmationDialog("حظر \(title)؟", isPresented: $blocking, titleVisibility: .visible) {
+            Button("حظر", role: .destructive) { block() }
+            Button("إلغاء", role: .cancel) {}
+        } message: { Text("تختفي المحادثة ولا تصلك رسائله. يمكنك رفع الحظر من «ملفي الأكاديمي».") }
         .task {
             while !Task.isCancelled {
                 await load.load(session, path)
@@ -561,12 +592,36 @@ struct StudentChatScreen: View {
     private func bubble(_ m: JSON) -> some View {
         let mine = m["sender_id"].text == session.userID
         return VStack(alignment: .leading, spacing: 3) {
-            Text(m["body"].text).font(Palette.font(16)).foregroundStyle(mine ? .white : Palette.ink).textSelection(.enabled)
+            Text(m["body"].text).font(Palette.font(16)).foregroundStyle(mine ? .white : Palette.ink)
             Text(relativeTime(m["created_at"].double)).font(Palette.font(11)).foregroundStyle(mine ? .white.opacity(0.75) : Palette.muted)
         }
         .padding(.horizontal, 14).padding(.vertical, 9)
         .background(mine ? Color(hex: 0x4A3E97) : Palette.paper, in: RoundedRectangle(cornerRadius: 18))
+        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 18))
+        .contextMenu {
+            Button { UIPasteboard.general.string = m["body"].text } label: { Label("نسخ", systemImage: "doc.on.doc") }
+            if !mine {
+                Button { reporting = m } label: { Label("إبلاغ عن الرسالة", systemImage: "flag") }
+                if blockable != nil { Button(role: .destructive) { blocking = true } label: { Label("حظر \(title)", systemImage: "hand.raised") } }
+            }
+        }
         .frame(maxWidth: .infinity, alignment: mine ? .leading : .trailing).padding(mine ? .trailing : .leading, 44)
+    }
+    private func report(_ message: JSON, _ reason: String, _ note: String) {
+        problem = nil; thanks = nil
+        Task {
+            do {
+                try await session.site("/api/messages", "POST", ["action": .string("report"), "message_id": .string(message.id), "reason": .string(reason), "note": .string(note)])
+                Feel.success(); withAnimation { thanks = "وصل بلاغك، شكرًا لك." }
+            } catch { Feel.warn(); problem = studentMessage(error) }
+        }
+    }
+    private func block() {
+        guard let person = blockable else { return }
+        Task {
+            do { try await ChannelAPI(session: session).setBlocked(person, true); Feel.success(); dismiss() }
+            catch { Feel.warn(); problem = channelErrorText(error) }
+        }
     }
     private func send() {
         let words = text.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -57,8 +57,7 @@ struct StaffHomeScreen: View {
                                     Button { staff.open(StaffRoute.program(program.id)) } label: {
                                         VStack(alignment: .leading, spacing: 6) {
                                             Text(program.name).font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink).lineLimit(2, reservesSpace: true)
-                                            Text([arabicCount(program.batches.count, one: "دفعة", two: "دفعتان", few: "دفعات", many: "دفعة"),
-                                                  arabicCount(program.matns.count, one: "متن", two: "متنان", few: "متون", many: "متنًا")].joined(separator: " · "))
+                                            Text(programLine(program))
                                                 .font(Palette.font(12)).foregroundStyle(Palette.muted)
                                         }.frame(width: 190, alignment: .leading).padding(14)
                                             .background(Palette.paper, in: RoundedRectangle(cornerRadius: 20))
@@ -241,4 +240,13 @@ private struct WeekCard: View {
         guard let date = parser.date(from: day) else { return "" }
         return platformDate(date.timeIntervalSince1970 + 43_200, "EEE")
     }
+}
+
+/// «دفعتان · 3 مسارات · متن واحد», leaving out what a program does not have yet.
+func programLine(_ program: StaffProgram, tracks: Bool = false) -> String {
+    var parts: [String] = []
+    if !program.batches.isEmpty { parts.append(arabicCount(program.batches.count, one: "دفعة واحدة", two: "دفعتان", few: "دفعات", many: "دفعة")) }
+    if tracks && !program.tracks.isEmpty { parts.append(arabicCount(program.tracks.count, one: "مسار واحد", two: "مساران", few: "مسارات", many: "مسارًا")) }
+    if !program.matns.isEmpty { parts.append(arabicCount(program.matns.count, one: "متن واحد", two: "متنان", few: "متون", many: "متنًا")) }
+    return parts.isEmpty ? "لا دفعات ولا متون بعد" : parts.joined(separator: " · ")
 }

@@ -31,9 +31,7 @@ struct StaffProgramsScreen: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(program.name).font(Palette.font(17, bold: true)).foregroundStyle(Palette.ink).lineLimit(2)
-                                Text([arabicCount(program.batches.count, one: "دفعة واحدة", two: "دفعتان", few: "دفعات", many: "دفعة"),
-                                      arabicCount(program.tracks.count, one: "مسار واحد", two: "مساران", few: "مسارات", many: "مسارًا"),
-                                      arabicCount(program.matns.count, one: "متن واحد", two: "متنان", few: "متون", many: "متنًا")].joined(separator: " · "))
+                                Text(programLine(program, tracks: true))
                                     .font(Palette.font(12)).foregroundStyle(Palette.muted)
                             }
                             Spacer()

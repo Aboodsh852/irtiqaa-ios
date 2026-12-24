@@ -266,6 +266,7 @@ struct IncompleteEnrollmentsScreen: View {
                 PersonHeader(name: row["full_name"].text, subtitle: row["program_name"].text)
                 Spacer()
                 if row["supervisor_mismatch"].flag { Pill(text: "المشرف لا يطابق", color: Palette.amber) }
+                ContactButtons(whatsapp: row["whatsapp"].text, telegram: row["telegram_id"].text, message: "السلام عليكم \(row["full_name"].text)")
             }
             if !programBatches.isEmpty {
                 PickerField(label: "الدفعة", choices: [Choice(id: nil, name: "بلا دفعة")] + programBatches.map { Choice(id: $0.id, name: $0["name"].text) }, value: pick.0) { picks[key] = ($0, nil) }
@@ -280,7 +281,6 @@ struct IncompleteEnrollmentsScreen: View {
                     staff.run("حُفظ التعيين", then: { picks[key] = nil; staff.changed() }) { try await staff.send("/api/enrollments", "PATCH", body) }
                 }
             }
-            ContactButtons(whatsapp: row["whatsapp"].text, telegram: row["telegram_id"].text, message: "السلام عليكم \(row["full_name"].text)")
         }
     }
 }
@@ -370,7 +370,7 @@ struct PaymentsScreen: View {
         ToolPage(title: "المدفوعات", subtitle: "سجل آخر المدفوعات", path: "/api/mobile/staff-tools?view=payments") { data in
             let t = data["totals"]
             let list = data["payments"].rows
-            ToolHero(headline: "\(Int(t["sum_approved"].double.rounded())) مقبوضة", detail: "مجموع المدفوعات المعتمدة.", icon: "creditcard",
+            ToolHero(headline: "المقبوض: \(Int(t["sum_approved"].double.rounded()))", detail: "مجموع المدفوعات المعتمدة.", icon: "creditcard",
                      stats: [("\(t["total"].int)", "كل الدفعات"), ("\(t["approved"].int)", "معتمدة"), ("\(t["pending"].int)", "معلّقة")])
             if list.isEmpty { StaffEmpty(title: "لا مدفوعات بعد", subtitle: "تظهر هنا مدفوعات الرسوم حين تُسجَّل.", icon: "creditcard") }
             ForEach(list) { p in

@@ -7,11 +7,15 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.1.0"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "2.2.1"
+    CURRENT_PROJECT_VERSION: "6"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    # Push goes to Apple's test service from Xcode, and to the real one from the store's build.
+    Debug: { APS_ENVIRONMENT: development }
+    Release: { APS_ENVIRONMENT: production }
 targets:
   Erteqaa:
     type: application

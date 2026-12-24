@@ -17,11 +17,12 @@ extension Fixtures {
             return json(#"{"active":\#(active),"members":[{"user_id":"ui-student","full_name":"طالب ارتقاء"},{"user_id":"u1","full_name":"أحمد سالم"}],"invitations":[{"id":"si1","duration_min":45,"from_name":"خالد يوسف"}],"peers":[{"id":"u1","full_name":"أحمد سالم","academic_number":"100210"},{"id":"u2","full_name":"عمر ياسين","academic_number":"100211"},{"id":"u3","full_name":"يوسف علي","academic_number":"100212"}],"server_now":\#(now)}"#)
         }
         if path.hasPrefix("/api/conversations") {
-            return json(#"{"conversations":[{"id":"sc1","other_names":"سعيد المشرف","last_message":"أحسنت، تسجيلك واضح."},{"id":"sc2","other_names":"أحمد سالم","last_message":"هل نذاكر بعد الدرس؟"}]}"#)
+            return json(#"{"conversations":[{"id":"sc1","other_names":"سعيد المشرف","other_id":"sv1","role_priority":2,"last_message":"أحسنت، تسجيلك واضح."},{"id":"sc2","other_names":"أحمد سالم","other_id":"u1","role_priority":3,"last_message":"هل نذاكر بعد الدرس؟"}]}"#)
         }
         if path.hasPrefix("/api/messages") {
             let now = Int(Date().timeIntervalSince1970)
-            return json(#"{"messages":[{"id":"sm1","sender_id":"ui-student","body":"السلام عليكم، أرسلت تسجيل الدرس الثاني.","created_at":\#(now - 7200)},{"id":"sm2","sender_id":"sv1","sender_name":"سعيد المشرف","body":"وعليكم السلام، أحسنت، تسجيلك واضح.","created_at":\#(now - 3600)}]}"#)
+            if path.contains("sc2") { return json(#"{"messages":[{"id":"sm3","sender_id":"u1","sender_name":"أحمد سالم","sender_role":"STUDENT","body":"هل نذاكر بعد الدرس؟","created_at":\#(now - 900)}]}"#) }
+            return json(#"{"messages":[{"id":"sm1","sender_id":"ui-student","body":"السلام عليكم، أرسلت تسجيل الدرس الثاني.","created_at":\#(now - 7200)},{"id":"sm2","sender_id":"sv1","sender_name":"سعيد المشرف","sender_role":"SUPERVISOR","body":"وعليكم السلام، أحسنت، تسجيلك واضح.","created_at":\#(now - 3600)}]}"#)
         }
         if path.hasPrefix("/api/users/search") { return json(#"{"users":[{"id":"sv1","full_name":"سعيد المشرف","role":"SUPERVISOR"}]}"#) }
         if path.contains("view=garden") { return garden(visiting: path.contains("&id=")) }
