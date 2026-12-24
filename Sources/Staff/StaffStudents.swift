@@ -439,8 +439,8 @@ struct MiniStat: View {
     var body: some View {
         VStack(spacing: 2) {
             Text(value).font(Palette.font(21, bold: true)).foregroundStyle(Palette.brand).lineLimit(1).minimumScaleFactor(0.7)
-            Text(label).font(Palette.font(12, bold: true)).foregroundStyle(Palette.muted).lineLimit(1)
-        }.frame(maxWidth: .infinity).padding(.vertical, 12).background(Palette.paper, in: RoundedRectangle(cornerRadius: 18))
+            Text(label).font(Palette.font(12, bold: true)).foregroundStyle(Palette.muted).lineLimit(1).minimumScaleFactor(0.6)
+        }.padding(.horizontal, 6).frame(maxWidth: .infinity).padding(.vertical, 12).background(Palette.paper, in: RoundedRectangle(cornerRadius: 18)).accessibilityElement(children: .combine)
     }
 }
 

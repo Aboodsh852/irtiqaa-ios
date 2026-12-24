@@ -70,7 +70,7 @@ struct MyCertificatesScreen: View {
                 Insignia(glyph: .cert, size: 64, level: 3)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(cert["cert_name"].text.nonempty ?? "شهادة").font(Palette.font(17, bold: true)).foregroundStyle(.white)
-                    if !cert["program_name"].text.isEmpty { Text(cert["program_name"].text).font(Palette.font(13)).foregroundStyle(.white.opacity(0.78)) }
+                    if !cert["program_name"].text.isEmpty { Text(cert["program_name"].text).font(Palette.font(13)).foregroundStyle(.white.opacity(0.92)) }
                 }
                 Spacer(minLength: 0)
             }

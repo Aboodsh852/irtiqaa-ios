@@ -628,7 +628,7 @@ struct ArchivePdfScreen: View {
                 Stepper("إلى سنة \(String(to))", value: $to, in: min(from, years.upperBound)...years.upperBound)
             }
             FormGroup(title: "المجالات (فارغ = الكل)") {
-                ChipFlow(options: domainOptions, selected: "") { id in if domains.contains(id) { domains.remove(id) } else { domains.insert(id) } }
+                MultiChipFlow(options: domainOptions, selected: Set(domains)) { id in if domains.contains(id) { domains.remove(id) } else { domains.insert(id) } }
                 FormField(text: $query, label: "كلمة بحث (اختياري)")
             }
             FormGroup(title: "الترتيب والتقسيم") {
@@ -644,7 +644,7 @@ struct ArchivePdfScreen: View {
         .task { await loadIndex() }
     }
     private var domainOptions: [(String, String)] {
-        index["domains"].rows.map { d in (d.id, (domains.contains(d.id) ? "✓ " : "") + d["n"].text) }
+        index["domains"].rows.map { d in (d.id, d["n"].text) }
     }
     private func loadIndex() async {
         guard !index.exists else { return }

@@ -58,7 +58,7 @@ struct ChannelAvatar: View {
                              with: .color(.white.opacity(0.16)))
             }.clipShape(RoundedRectangle(cornerRadius: size * 0.3))
             Text(channelInitials(name)).font(Palette.font(size * 0.34, bold: true)).foregroundStyle(.white)
-        }.frame(width: size, height: size).accessibilityHidden(true)
+        }.frame(width: size, height: size).dynamicTypeSize(...DynamicTypeSize.large).accessibilityHidden(true)
     }
 }
 
@@ -141,7 +141,7 @@ struct ChannelsScreen: View {
                 }
                 Text(session.isStaff ? "قنوات برامجك" : "قناتي").font(Palette.font(22, bold: true)).foregroundStyle(.white)
                 Text(hub.unread > 0 ? "لديك \(hub.unread) رسائل جديدة" : "دفعتك ومسارك في مكان واحد")
-                    .font(Palette.font(13)).foregroundStyle(.white.opacity(0.8))
+                    .font(Palette.font(13)).foregroundStyle(.white.opacity(0.92))
         }
         .padding(.horizontal, 18).padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -227,7 +227,7 @@ struct ChannelsHomeCard: View {
                     .frame(width: 52, height: 52).background(.white.opacity(0.16), in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
                     Text("قنوات الدفعات والمسارات").font(Palette.font(18, bold: true)).foregroundStyle(.white)
-                    Text(hub.unread > 0 ? "\(hub.unread) رسائل جديدة بانتظارك" : "كل قنواتك هادئة الآن").font(Palette.font(14)).foregroundStyle(.white.opacity(0.85))
+                    Text(hub.unread > 0 ? arabicCount(hub.unread, one: "رسالة جديدة", two: "رسالتان جديدتان", few: "رسائل جديدة", many: "رسالة جديدة") + " بانتظارك" : "كل قنواتك هادئة الآن").font(Palette.font(14)).foregroundStyle(.white.opacity(0.92))
                 }
                 Spacer()
                 Image(systemName: "chevron.forward").foregroundStyle(.white.opacity(0.9))
@@ -238,7 +238,7 @@ struct ChannelsHomeCard: View {
                         ChannelAvatar(name: channel.name, tone: channel.tone, size: 40)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(channel.name).font(Palette.font(15, bold: true)).foregroundStyle(.white).lineLimit(1)
-                            Text(channel.lastPreview ?? "").font(Palette.font(13)).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
+                            Text(channel.lastPreview ?? "").font(Palette.font(13)).foregroundStyle(.white.opacity(0.92)).lineLimit(1)
                         }
                         Spacer()
                         Text("\(channel.unread)").font(Palette.font(12, bold: true)).foregroundStyle(Color(hex: 0x2F6A22))

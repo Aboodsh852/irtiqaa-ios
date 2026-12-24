@@ -211,7 +211,7 @@ struct QuickChallengesScreen: View {
                         })).labelsHidden().tint(Palette.green).disabled(ended || staff.busy).accessibilityLabel("تفعيل «\(item["title"].text)»")
                     }
                     HStack(spacing: 6) {
-                        Pill(text: "+\(item["points_reward"].int) نقطة")
+                        Pill(text: "\(pointCount(item["points_reward"].int, plus: true))")
                         Pill(text: item["max_winners"].exists ? "\(item["total_completions"].int) من \(item["max_winners"].int) فائزين" : "\(item["total_completions"].int) شاركوا", color: Palette.brand)
                         if ended { Pill(text: "انتهى", color: Palette.muted) }
                     }
@@ -389,7 +389,7 @@ struct RewardsAdminScreen: View {
         let name = claim["student_name"].text
         return StaffCard {
             HStack {
-                PersonHeader(name: name, subtitle: "طلب «\(claim["reward_title"].text)» · \(claim["cost_points"].int) نقطة · \(relativeTime(claim["created_at"].double))")
+                PersonHeader(name: name, subtitle: "طلب «\(claim["reward_title"].text)» · \(pointCount(claim["cost_points"].int)) · \(relativeTime(claim["created_at"].double))")
                 Spacer()
                 Pill(text: status == "APPROVED" ? "سُلِّمت" : status == "REJECTED" ? "رُفض" : "ينتظر",
                      color: status == "APPROVED" ? Palette.greenDeep : status == "REJECTED" ? Palette.danger : Palette.amber)
@@ -497,7 +497,7 @@ struct CouponsScreen: View {
                             Text(programs.first { $0.id == coupon["program_id"].text }?.name ?? "").font(Palette.font(12)).foregroundStyle(Palette.muted).lineLimit(1)
                         }
                         Spacer()
-                        Button { confirm = coupon } label: { Image(systemName: "trash").foregroundStyle(Palette.danger).frame(width: 40, height: 40) }
+                        Button { confirm = coupon } label: { Image(systemName: "trash").foregroundStyle(Palette.danger).frame(width: 44, height: 44) }
                             .buttonStyle(.plain).accessibilityLabel("حذف")
                     }
                     HStack(spacing: 6) {
@@ -575,12 +575,11 @@ struct BadgesAdminScreen: View {
             ForEach(shown) { badge in
                 StaffCard {
                     HStack(spacing: 12) {
-                        Text(badge["icon"].text.nonempty ?? "🏅").font(.system(size: 24)).frame(width: 50, height: 50)
-                            .background(badge["published"].flag ? Palette.greenSoft : Palette.canvas, in: Circle())
+                        Insignia(glyph: badge["is_secret"].flag ? .lock : glyphFor(badge["code"].text.nonempty ?? badge["trigger_code"].text.nonempty, name: badge["name"].text), size: 50, earned: badge["published"].flag)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(badge["name"].text + (badge["is_secret"].flag ? " · سرّي" : "")).font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink)
                             if !badge["description"].text.isEmpty { Text(badge["description"].text).font(Palette.font(12)).foregroundStyle(Palette.muted).lineLimit(2) }
-                            Text("نالَه \(badge["earned_count"].int) · +\(badge["points"].int) نقطة").font(Palette.font(11, bold: true)).foregroundStyle(Palette.greenDeep)
+                            Text("نالَه \(badge["earned_count"].int) · \(pointCount(badge["points"].int, plus: true))").font(Palette.font(11, bold: true)).foregroundStyle(Palette.greenDeep)
                         }
                         Spacer()
                         Toggle("", isOn: Binding(get: { badge["published"].flag }, set: { on in

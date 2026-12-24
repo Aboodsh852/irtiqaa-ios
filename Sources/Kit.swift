@@ -79,7 +79,7 @@ struct MoreRow: View {
             Spacer(minLength: 4)
             if badge > 0 {
                 Text("\(badge)").font(Palette.font(12, bold: true)).foregroundStyle(.white)
-                    .padding(.horizontal, 7).frame(minHeight: 22).background(Palette.green, in: Capsule())
+                    .padding(.horizontal, 7).frame(minHeight: 22).background(Palette.greenFill, in: Capsule())
             }
             Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)).foregroundStyle(Palette.muted)
         }
@@ -114,7 +114,7 @@ struct HeroStats: View {
             ForEach(Array(stats.enumerated()), id: \.offset) { _, stat in
                 VStack(alignment: .leading, spacing: 1) {
                     Text(stat.0).font(Palette.font(17, bold: true)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
-                    Text(stat.1).font(Palette.font(11)).foregroundStyle(.white.opacity(0.78)).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(stat.1).font(Palette.font(11)).foregroundStyle(.white.opacity(0.92)).lineLimit(1).minimumScaleFactor(0.8)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 10).padding(.vertical, 8)

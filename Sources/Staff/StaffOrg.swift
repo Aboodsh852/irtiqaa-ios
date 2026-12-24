@@ -431,7 +431,7 @@ private struct NewSupervisorSheet: View {
                     let others = programs.filter { $0.id != programID }
                     if programID != nil, !others.isEmpty {
                         Text("برامج أخرى (اختياري)").font(Palette.font(13, bold: true)).foregroundStyle(Palette.muted)
-                        ChipFlow(options: others.map { ($0.id, (more.contains($0.id) ? "✓ " : "") + $0.name) }, selected: "") { id in
+                        MultiChipFlow(options: others.map { ($0.id, $0.name) }, selected: Set(more)) { id in
                             if more.contains(id) { more.remove(id) } else { more.insert(id) }
                         }
                     }

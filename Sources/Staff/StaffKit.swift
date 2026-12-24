@@ -13,16 +13,17 @@ struct StaffHeader<Actions: View>: View {
         HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
                 if let eyebrow, !eyebrow.isEmpty {
-                    Text(eyebrow).font(Palette.font(13, bold: true)).foregroundStyle(Palette.greenDeep).lineLimit(1)
+                    Text(eyebrow).font(Palette.font(13, bold: true)).foregroundStyle(Palette.greenDeep).lineLimit(1).minimumScaleFactor(0.65)
                 }
                 Text(title).font(Palette.font(27, bold: true)).foregroundStyle(Palette.ink).lineLimit(2).minimumScaleFactor(0.8)
                 if let subtitle, !subtitle.isEmpty {
-                    Text(subtitle).font(Palette.font(14)).foregroundStyle(Palette.muted).lineLimit(2)
+                    Text(subtitle).font(Palette.font(14)).foregroundStyle(Palette.muted).lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
             Spacer(minLength: 4)
             actions
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.horizontal, 18).padding(.top, 10).padding(.bottom, 14)
         .background {
             ZStack {
@@ -46,7 +47,7 @@ struct HeaderIcon: View {
                 .overlay(alignment: .topTrailing) {
                     if badge > 0 {
                         Text(badge > 99 ? "99+" : "\(badge)").font(Palette.font(11, bold: true)).foregroundStyle(.white)
-                            .padding(.horizontal, 5).frame(minWidth: 19, minHeight: 19).background(Palette.green, in: Capsule())
+                            .padding(.horizontal, 5).frame(minWidth: 19, minHeight: 19).background(Palette.greenFill, in: Capsule())
                             .offset(x: 5, y: -4)
                     }
                 }
@@ -151,7 +152,7 @@ struct StaffAvatar: View {
         Text(initials.isEmpty ? "؟" : initials).font(Palette.font(size * 0.34, bold: true)).foregroundStyle(.white)
             .frame(width: size, height: size)
             .background(LinearGradient(colors: [tone.opacity(0.85), tone], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
-            .accessibilityHidden(true)
+            .dynamicTypeSize(...DynamicTypeSize.large).accessibilityHidden(true)
     }
 }
 
@@ -191,8 +192,8 @@ struct StatLine: View {
             Image(systemName: icon).foregroundStyle(Palette.brand).frame(width: 22)
             Text(label).font(Palette.font(14)).foregroundStyle(Palette.muted)
             Spacer()
-            Text(value).font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.trailing)
-        }.padding(.vertical, 3)
+            Text(value).font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.trailing).lineLimit(value.contains("@") ? 1 : nil).minimumScaleFactor(0.6)
+        }.padding(.vertical, 3).accessibilityElement(children: .ignore).accessibilityLabel("\(label): \(value)")
     }
 }
 
@@ -267,7 +268,7 @@ struct SegmentBar: View {
                         if let count = item.count, count > 0 {
                             Text(count > 99 ? "99+" : "\(count)").font(Palette.font(11, bold: true))
                                 .foregroundStyle(on ? Palette.brand : .white)
-                                .padding(.horizontal, 6).frame(minHeight: 18).background(on ? Color.white : Palette.green, in: Capsule())
+                                .padding(.horizontal, 6).frame(minHeight: 18).background(on ? Color.white : Palette.greenFill, in: Capsule())
                         }
                     }
                     .foregroundStyle(on ? .white : Palette.muted)
@@ -502,7 +503,7 @@ struct UploadField: View {
             }
             Spacer()
             if key != nil && progress == nil {
-                Button { onChange(nil) } label: { Image(systemName: "trash").foregroundStyle(Palette.danger).frame(width: 40, height: 40) }
+                Button { onChange(nil) } label: { Image(systemName: "trash").foregroundStyle(Palette.danger).frame(width: 44, height: 44) }
                     .buttonStyle(.plain).accessibilityLabel("إزالة \(label)")
             }
             Button(key == nil ? "اختيار" : "تغيير") { picking = true }
@@ -574,9 +575,9 @@ struct OutlineButton: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let icon { Image(systemName: icon) }
-                Text(title).font(Palette.font(15, bold: true)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(title).font(Palette.font(15, bold: true)).lineLimit(1).minimumScaleFactor(0.6)
             }
-            .frame(maxWidth: .infinity, minHeight: 48).foregroundStyle(tone)
+            .padding(.horizontal, 8).frame(maxWidth: .infinity, minHeight: 48).foregroundStyle(tone)
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(tone.opacity(0.35)))
             .contentShape(Rectangle())
         }.buttonStyle(PressStyle())

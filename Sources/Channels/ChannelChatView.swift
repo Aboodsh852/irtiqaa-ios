@@ -245,7 +245,7 @@ struct ChannelChatScreen: View {
     private var subtitle: String {
         if store.offline { return "بانتظار الاتصال…" }
         guard let meta = store.meta else { return "جارٍ التحميل…" }
-        return "\(meta.memberCount) عضوًا · \(meta.scopeLabel)"
+        return "\(memberCount(meta.memberCount)) · \(meta.scopeLabel)"
     }
 
     // MARK: Messages
@@ -295,7 +295,7 @@ struct ChannelChatScreen: View {
                                 .frame(width: 46, height: 46).background(Palette.paper, in: Circle()).shadow(color: .black.opacity(0.12), radius: 8, y: 3)
                             if unseen > 0 {
                                 Text("\(unseen)").font(Palette.font(11, bold: true)).foregroundStyle(.white)
-                                    .padding(.horizontal, 6).frame(minWidth: 20, minHeight: 20).background(Palette.green, in: Capsule()).offset(x: 6, y: -6)
+                                    .padding(.horizontal, 6).frame(minWidth: 20, minHeight: 20).background(Palette.greenFill, in: Capsule()).offset(x: 6, y: -6)
                             }
                         }
                     }.padding(14).accessibilityLabel("إلى آخر الرسائل")

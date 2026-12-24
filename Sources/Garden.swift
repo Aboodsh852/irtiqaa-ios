@@ -119,12 +119,12 @@ struct GardenScreen: View {
             }.accessibilityLabel("رجوع")
             VStack(alignment: .leading, spacing: 1) {
                 Text(own ? "بستاني" : "بستان \(data["owner"]["full_name"].text)").font(Palette.font(18, bold: true)).foregroundStyle(.white)
-                Text(staffStudentID != nil ? "عرض فقط" : own ? "ينمو مع كل درس تُتمّه" : "زائر · اترك دعاءً من القلب").font(Palette.font(12)).foregroundStyle(.white.opacity(0.88))
+                Text(staffStudentID != nil ? "عرض فقط" : own ? "ينمو مع كل درس تُتمّه" : "زائر · اترك دعاءً من القلب").font(Palette.font(12)).foregroundStyle(.white.opacity(0.92))
             }
             Spacer()
             if data.exists {
-                GlassChip(text: "🌱 \(plants.count)")
-                if own { GlassChip(text: "⭐ \(data["owner"]["points"].int)") }
+                GlassChip(icon: "leaf.fill", text: "\(plants.count)").accessibilityLabel(arabicCount(plants.count, one: "نبتة واحدة", two: "نبتتان", few: "نباتات", many: "نبتة"))
+                if own { GlassChip(icon: "star.fill", text: "\(data["owner"]["points"].int)").accessibilityLabel(pointCount(data["owner"]["points"].int)) }
             }
         }
         .padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 26)
@@ -142,7 +142,7 @@ struct GardenScreen: View {
                     let ready = plants.filter(harvestable)
                     DockButton(icon: "basket", title: ready.isEmpty ? "لا ثمار" : "اقطف \(ready.count)", enabled: !ready.isEmpty && !busy) {
                         if let first = ready.first {
-                            act("garden_harvest", ["plant_id": .string(first.id)]) { r in "🍎 قطفت ثمار \(first["species_arabic_name"].text): +\(r["reward"].int) نقطة" }
+                            act("garden_harvest", ["plant_id": .string(first.id)]) { r in "قطفت ثمار \(first["species_arabic_name"].text): \(pointCount(r["reward"].int, plus: true))" }
                         }
                     }
                     DockButton(icon: "hands.and.sparkles", title: "الدعوات", dot: garden["recent_visits"].rows.contains { $0["is_read"].int == 0 }) { sheet = .visits }
@@ -162,7 +162,7 @@ struct GardenScreen: View {
         let maxStage = plant["species_max_stage"].exists ? plant["species_max_stage"].int : 4
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                Text(plant["species_emoji"].text.nonempty ?? "🌱").font(.system(size: 34))
+                Insignia(glyph: plant["species_category"].text == "tree" ? .tree : plant["species_category"].text == "flower" ? .flower : .seedling, size: 52)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(plant["species_arabic_name"].text.nonempty ?? "نبتة").font(Palette.font(17, bold: true)).foregroundStyle(Palette.ink)
                     Text("المرحلة \(plant["stage"].int) من \(maxStage) · الصحة \(plant["health"].exists ? plant["health"].int : 100)٪")
@@ -171,7 +171,7 @@ struct GardenScreen: View {
                     if !plant["gifted_by"].text.isEmpty { Text("هدية من \(plant["gifted_by"].text)").font(Palette.font(12)).foregroundStyle(Palette.brand) }
                 }
                 Spacer()
-                Button { selected = nil; moving = nil } label: { Image(systemName: "xmark").foregroundStyle(Palette.muted).frame(width: 36, height: 36) }
+                Button { selected = nil; moving = nil } label: { Image(systemName: "xmark").foregroundStyle(Palette.muted).frame(width: 44, height: 44) }
                     .accessibilityLabel("إغلاق")
             }
             ProgressView(value: Double(plant["stage"].int), total: Double(max(1, maxStage))).tint(Palette.green)
@@ -183,7 +183,7 @@ struct GardenScreen: View {
                     HStack(spacing: 8) {
                         if harvestable(plant) {
                             StaffButton(title: "اقطف", icon: "basket", tone: Palette.greenFill, busy: busy) {
-                                act("garden_harvest", ["plant_id": .string(plant.id)]) { r in "🍎 قطفت الثمار: +\(r["reward"].int) نقطة" }
+                                act("garden_harvest", ["plant_id": .string(plant.id)]) { r in "قطفت الثمار: \(pointCount(r["reward"].int, plus: true))" }
                             }
                         }
                         OutlineButton(title: "انقل", icon: "arrow.up.and.down.and.arrow.left.and.right") { moving = plant.id }
@@ -208,7 +208,7 @@ struct GardenScreen: View {
                 case .dua: DuaComposer(name: data["owner"]["full_name"].text, busy: busy) { template, text in
                     act("garden_visit", ["host_id": .string(visiting ?? ""), "template": .string(template), "dua": .string(text)]) { _ in
                         sheet = nil
-                        return "وصل دعاؤك إلى \(data["owner"]["full_name"].text) 🤲"
+                        return "وصل دعاؤك إلى \(data["owner"]["full_name"].text)"
                     }
                 }
                 }
@@ -223,8 +223,8 @@ struct GardenScreen: View {
         List {
             Section("مساحة الأرض") {
                 Text("\(state["land_cols"].exists ? state["land_cols"].int : 14) × \(state["land_rows"].exists ? state["land_rows"].int : 8) خانة").font(Palette.font(16, bold: true))
-                Button("وسّع الأرض عمودًا") { act("garden_expand", ["axis": .string("col")]) { _ in "اتسعت أرضك عمودًا 🌿" } }
-                Button("وسّع الأرض صفًا") { act("garden_expand", ["axis": .string("row")]) { _ in "اتسعت أرضك صفًا 🌿" } }
+                Button("وسّع الأرض عمودًا") { act("garden_expand", ["axis": .string("col")]) { _ in "اتسعت أرضك عمودًا" } }
+                Button("وسّع الأرض صفًا") { act("garden_expand", ["axis": .string("row")]) { _ in "اتسعت أرضك صفًا" } }
             }
             Section {
                 Toggle("بستاني ظاهر لزملائي", isOn: Binding(get: { (state["is_public"].exists ? state["is_public"].int : 1) == 1 }, set: { on in
@@ -406,9 +406,14 @@ struct DuaComposer: View {
 }
 
 struct GlassChip: View {
+    let icon: String
     let text: String
     var body: some View {
-        Text(text).font(Palette.font(13, bold: true)).foregroundStyle(.white)
+        HStack(spacing: 5) {
+            Image(systemName: icon).font(.system(size: 12, weight: .bold)).foregroundStyle(Palette.onPurple)
+            Text(text).font(Palette.font(13, bold: true)).foregroundStyle(.white)
+        }
+            .accessibilityElement(children: .ignore)
             .padding(.horizontal, 10).padding(.vertical, 6).background(.black.opacity(0.25), in: Capsule())
     }
 }

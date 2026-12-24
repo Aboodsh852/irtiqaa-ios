@@ -133,7 +133,7 @@ struct StaffDock: View {
                                     Text(badge > 99 ? "99+" : "\(badge)").font(Palette.font(10, bold: true))
                                         .foregroundStyle(selected ? Palette.brand : .white)
                                         .padding(.horizontal, 4).frame(minWidth: 17, minHeight: 17)
-                                        .background(selected ? Color.white : Palette.green, in: Capsule())
+                                        .background(selected ? Color.white : Palette.greenFill, in: Capsule())
                                         .offset(x: 11, y: -7)
                                 }
                             }

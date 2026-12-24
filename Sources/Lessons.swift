@@ -142,14 +142,14 @@ struct NextLessonHero: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(started ? "تابع من حيث توقفت" : "درسك التالي").font(Palette.font(14, bold: true)).foregroundStyle(Palette.onPurple)
             Text(lesson["title"].text).font(Palette.font(22, bold: true)).foregroundStyle(.white).multilineTextAlignment(.leading).lineLimit(3)
-            Text(lesson["matn_name"].text.nonempty ?? lesson["program_name"].text).font(Palette.font(14)).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+            Text(lesson["matn_name"].text.nonempty ?? lesson["program_name"].text).font(Palette.font(14)).foregroundStyle(.white.opacity(0.92)).lineLimit(1)
             if !steps.isEmpty {
                 // One segment per required step: filled when done, labelled underneath.
                 HStack(spacing: 6) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { _, step in
                         VStack(alignment: .leading, spacing: 5) {
                             Capsule().fill(step.2 ? Palette.green : .white.opacity(0.18)).frame(height: 5)
-                            Text(step.0).font(Palette.font(11, bold: true)).foregroundStyle(.white.opacity(step.2 ? 0.95 : 0.6)).lineLimit(1)
+                            Text(step.0).font(Palette.font(11, bold: true)).foregroundStyle(.white.opacity(step.2 ? 1 : 0.85)).lineLimit(1)
                         }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore).accessibilityLabel(step.2 ? "\(step.0): منجزة" : "\(step.0): لم تُنجز")
                     }
                 }.padding(.top, 14).dynamicTypeSize(...DynamicTypeSize.xLarge)

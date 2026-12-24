@@ -9,7 +9,7 @@ struct StaffReviewScreen: View {
         segments.append(Segment(title: "الطلبات", count: (staff.manages ? overview.requests : 0) + staff.taskInbox))
         let selected = min(staff.reviewSegment, segments.count - 1)
         return VStack(spacing: 0) {
-            StaffHeader(title: "الوارد", subtitle: "التسجيلات والأسئلة والطلبات والمهام في مكان واحد") { StaffHeaderActions() }
+            StaffHeader(title: "الوارد", subtitle: "كل ما ينتظر منك قرارًا") { StaffHeaderActions() }
             SegmentBar(items: segments, selected: selected) { staff.reviewSegment = $0 }
             switch selected {
             case 0: VoiceReview()
@@ -595,7 +595,7 @@ private struct RequestsQueue: View {
                     StaffCard {
                         PersonHeader(name: task["student_name"].text, subtitle: "\(task["title"].text) · \(relativeTime(task["completed_at"].double))")
                         HStack(spacing: 6) {
-                            Pill(text: "+\(task["points"].int) نقطة")
+                            Pill(text: "\(pointCount(task["points"].int, plus: true))")
                             Pill(text: task["program_name"].text, color: Palette.muted)
                         }
                         if let proof = task["proof_text"].text.nonempty {

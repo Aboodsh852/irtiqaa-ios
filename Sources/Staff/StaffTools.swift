@@ -189,14 +189,14 @@ struct StaffToolsHub: View {
     private func accountStrip(_ o: StaffOverview) -> some View {
         HStack(spacing: 12) {
             Text(String(o.fullName.trimmingCharacters(in: .whitespaces).prefix(1)).nonempty ?? "؟").font(Palette.font(20, bold: true)).foregroundStyle(.white)
-                .frame(width: 46, height: 46).background(Palette.green, in: Circle())
+                .frame(width: 46, height: 46).background(Palette.greenFill, in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(o.fullName).font(Palette.font(16, bold: true)).foregroundStyle(.white).lineLimit(1)
-                let programs = o.programs.count == 1 ? o.programs[0].name : o.programs.count > 1 ? "\(o.programs.count) برامج" : ""
-                Text([o.role.label, programs].filter { !$0.isEmpty }.joined(separator: " · ")).font(Palette.font(12)).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
+                let programs = o.programs.count == 1 ? o.programs[0].name : o.programs.count > 1 ? arabicCount(o.programs.count, one: "برنامج واحد", two: "برنامجان", few: "برامج", many: "برنامجًا") : ""
+                Text([o.role.label, programs].filter { !$0.isEmpty }.joined(separator: " · ")).font(Palette.font(12)).foregroundStyle(.white.opacity(0.92)).lineLimit(1)
             }
             Spacer()
-            Image(systemName: "chevron.left").foregroundStyle(.white.opacity(0.8))
+            Image(systemName: "chevron.left").foregroundStyle(.white.opacity(0.92))
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
         .background { ZStack { Palette.hero; IslamicLattice(cell: 40, opacity: 0.12, fadeTo: 1.4, tint: .white) } }
@@ -234,7 +234,7 @@ struct ToolGroupCard: View {
                                     if tool.badge > 0 {
                                         Text(tool.badge > 99 ? "99+" : "\(tool.badge)").font(Palette.font(10, bold: true)).foregroundStyle(.white)
                                             .padding(.horizontal, 5).frame(minWidth: 20, minHeight: 20)
-                                            .background(Palette.green, in: Capsule()).overlay(Capsule().stroke(Palette.paper, lineWidth: 2))
+                                            .background(Palette.greenFill, in: Capsule()).overlay(Capsule().stroke(Palette.paper, lineWidth: 2))
                                             .offset(x: 6, y: -5)
                                     }
                                 }
@@ -347,7 +347,7 @@ struct ToolHero: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(headline).font(Palette.font(20, bold: true)).foregroundStyle(.white)
-                    if let detail, !detail.isEmpty { Text(detail).font(Palette.font(13)).foregroundStyle(.white.opacity(0.8)) }
+                    if let detail, !detail.isEmpty { Text(detail).font(Palette.font(13)).foregroundStyle(.white.opacity(0.92)) }
                 }
                 Spacer()
                 Image(systemName: icon).font(.system(size: 26, weight: .semibold)).foregroundStyle(Palette.green)
@@ -398,6 +398,20 @@ struct ChipFlow: View {
         FlowLayout {
             ForEach(options, id: \.0) { option in
                 StaffChip(title: option.1, selected: selected == option.0) { onPick(option.0) }
+            }
+        }
+    }
+}
+
+/// The same chips where several can be on at once.
+struct MultiChipFlow: View {
+    let options: [(String, String)]
+    let selected: Set<String>
+    var onToggle: (String) -> Void
+    var body: some View {
+        FlowLayout {
+            ForEach(options, id: \.0) { option in
+                StaffChip(title: option.1, selected: selected.contains(option.0)) { onToggle(option.0) }
             }
         }
     }

@@ -37,7 +37,7 @@ struct UpdateBanner: View {
                 }
                 Spacer()
                 if !forced {
-                    Button { dismissed = release["latest_code"].int } label: { Image(systemName: "xmark").foregroundStyle(Palette.muted).frame(width: 36, height: 36) }
+                    Button { dismissed = release["latest_code"].int } label: { Image(systemName: "xmark").foregroundStyle(Palette.muted).frame(width: 44, height: 44) }
                         .accessibilityLabel("لاحقًا")
                 }
             }

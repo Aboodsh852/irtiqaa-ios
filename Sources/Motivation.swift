@@ -272,8 +272,8 @@ struct LevelHero: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(greetingName(name) ?? "رحلتك").font(Palette.font(14, bold: true)).foregroundStyle(Palette.onPurple)
                     Text("\(p["total"].int)").font(Palette.font(38, bold: true)).foregroundStyle(.white).monospacedDigit()
-                        .contentTransition(.numericText())
-                    Text("نقطة في رحلتك").font(Palette.font(13)).foregroundStyle(.white.opacity(0.78))
+                        .contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.5)
+                    Text("نقطة في رحلتك").font(Palette.font(13)).foregroundStyle(.white.opacity(0.92))
                 }
                 Spacer(minLength: 0)
             }
@@ -316,7 +316,7 @@ struct MotivationPages: View {
                         Text(page.0).font(Palette.font(14, bold: true)).lineLimit(1).minimumScaleFactor(0.75)
                         if page.1 > 0 {
                             Text("\(page.1)").font(Palette.font(11, bold: true)).foregroundStyle(on ? Palette.brand : .white)
-                                .padding(.horizontal, 6).background(on ? Color.white : Palette.green, in: Capsule())
+                                .padding(.horizontal, 6).background(on ? Color.white : Palette.greenFill, in: Capsule())
                         }
                     }
                     .foregroundStyle(on ? .white : Palette.muted)
@@ -379,7 +379,7 @@ struct TierRoad: View {
                 Text("درجات الارتقاء").font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink)
                 Spacer()
                 if points["next_tier"].exists {
-                    Text("بقي \(points["next_tier"]["remaining"].int) نقطة لتبلغ الدرجة \(points["next_tier"]["label"].text)")
+                    Text("بقي \(pointCount(points["next_tier"]["remaining"].int)) لتبلغ الدرجة \(points["next_tier"]["label"].text)")
                         .font(Palette.font(12, bold: true)).foregroundStyle(Palette.greenDeep)
                 }
             }
@@ -394,7 +394,7 @@ struct TierRoad: View {
                         Text("\(tier["min"].int)").font(Palette.font(10)).foregroundStyle(Palette.muted)
                     }.frame(maxWidth: .infinity)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(tier["label"].text)\(here ? "، درجتك الحالية" : reached ? "، بلغتها" : "، من \(tier["min"].int) نقطة")")
+                        .accessibilityLabel("\(tier["label"].text)\(here ? "، درجتك الحالية" : reached ? "، بلغتها" : "، من \(pointCount(tier["min"].int))")")
                 }
             }
         }
@@ -546,11 +546,11 @@ struct QuickChallengeCard: View {
                     }
                     let meta = [item["max_winners"].exists ? "\(item["winners"].int) من \(item["max_winners"].int) فائزين" : nil,
                                 item["ends_at"].double > 0 ? "ينتهي \(platformDate(item["ends_at"].double, "d MMMM · h:mm a"))" : nil].compactMap { $0 }
-                    if !meta.isEmpty { Text(meta.joined(separator: " · ")).font(Palette.font(12)).foregroundStyle(.white.opacity(0.75)) }
+                    if !meta.isEmpty { Text(meta.joined(separator: " · ")).font(Palette.font(12)).foregroundStyle(.white.opacity(0.92)) }
                     if q.exists {
                         Text(q["text"].text).font(Palette.font(15)).foregroundStyle(.white)
                         if q["type"].text == "TEXT" {
-                            TextField("", text: $text, prompt: Text("اكتب إجابتك").foregroundStyle(.white.opacity(0.6)))
+                            TextField("", text: $text, prompt: Text("اكتب إجابتك").foregroundStyle(.white.opacity(0.92)))
                                 .font(Palette.font(15)).foregroundStyle(.white).padding(12)
                                 .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                         } else {
@@ -695,7 +695,7 @@ struct BadgeSheet: View {
             if !badge["description"].text.isEmpty {
                 Text(badge["description"].text).font(Palette.font(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center)
             }
-            if badge["points"].int > 0 { Pill(text: "+\(badge["points"].int) نقطة") }
+            if badge["points"].int > 0 { Pill(text: "\(pointCount(badge["points"].int, plus: true))") }
             if earned {
                 Text("نلته في \(platformDate(badge["earned_at"].double, "d MMMM yyyy"))").font(Palette.font(15, bold: true)).foregroundStyle(Palette.greenDeep)
             } else if badge["progress"]["target"].int > 0 {
@@ -778,7 +778,7 @@ struct DailyQuestsCard: View {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("مهام اليوم").font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink)
-                    Text("\(doneCount) من \(quests.count) · مكافأة \(daily["bonus"].int) نقطة عند إتمامها").font(Palette.font(12)).foregroundStyle(Palette.muted)
+                    Text("\(doneCount) من \(quests.count) · مكافأة \(pointCount(daily["bonus"].int)) عند إتمامها").font(Palette.font(12)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
                 Text("الأسبوع: \(daily["week_done"].int) من 7").font(Palette.font(12, bold: true)).foregroundStyle(Palette.greenDeep)
@@ -802,7 +802,7 @@ struct DailyQuestsCard: View {
                     busy = true
                     Task {
                         defer { busy = false }
-                        do { let points = try await center.claimDaily(session); message = "أُضيفت \(points) نقطة إلى رصيدك"; Feel.success() }
+                        do { let points = try await center.claimDaily(session); message = "أُضيفت \(pointCount(points)) إلى رصيدك"; Feel.success() }
                         catch { message = error.localizedDescription }
                     }
                 }.accessibilityIdentifier("daily.claim")
@@ -932,7 +932,7 @@ struct CelebrationLayer: View {
                     Text(kindLabel(event["kind"].text)).font(Palette.font(13, bold: true)).foregroundStyle(Palette.greenDeep)
                     Text(noEmoji(event["title"].text)).font(Palette.font(22, bold: true)).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
                     if !event["body"].text.isEmpty { Text(noEmoji(event["body"].text)).font(Palette.font(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center) }
-                    if event["points"].int > 0 { Pill(text: "+\(event["points"].int) نقطة") }
+                    if event["points"].int > 0 { Pill(text: "\(pointCount(event["points"].int, plus: true))") }
                     StaffButton(title: "الحمد لله", icon: "heart") { center.dismiss(event.id, session) }.accessibilityIdentifier("celebration.ok")
                     if center.queue.count > 1 {
                         Button("لاحقًا (\(center.queue.count))") { center.dismissAll(session) }.font(Palette.font(14, bold: true)).foregroundStyle(Palette.muted)

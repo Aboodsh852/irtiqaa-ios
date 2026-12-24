@@ -87,8 +87,8 @@ private struct WaitingBoard: View {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(waiting == 0 ? "لا شيء ينتظرك الآن" : "بانتظارك الآن").font(Palette.font(22, bold: true)).foregroundStyle(.white)
-                    Text(waiting == 0 ? "راجعت كل شيء. ستصلك الإشعارات فور وصول جديد." : "كلها في «الوارد»، والعدّاد يتحدّث تلقائيًا.")
-                        .font(Palette.font(13)).foregroundStyle(.white.opacity(0.78))
+                    Text(waiting == 0 ? "راجعت كل شيء. ستصلك الإشعارات فور وصول جديد." : "كلها في «الوارد»، بالترتيب.")
+                        .font(Palette.font(13)).foregroundStyle(.white.opacity(0.92))
                 }
                 Spacer(minLength: 8)
                 if waiting > 0 {
@@ -99,16 +99,16 @@ private struct WaitingBoard: View {
                 }
             }
             HStack(spacing: 10) {
-                tile(overview.voice, "تسجيل صوتي", "mic.fill") { staff.show(.review, segment: 0) }
-                tile(overview.questions, "سؤال", "questionmark.bubble.fill") { staff.show(.review, segment: 1) }
-                tile(requests, overview.role.manages ? "طلب" : "مهمة", "tray.full.fill") { staff.show(.review, segment: 2) }
+                tile(overview.voice, (3...10).contains(overview.voice) ? "تسجيلات" : "تسجيل", "mic.fill") { staff.show(.review, segment: 0) }
+                tile(overview.questions, (3...10).contains(overview.questions) ? "أسئلة" : "سؤال", "questionmark.bubble.fill") { staff.show(.review, segment: 1) }
+                tile(requests, (3...10).contains(requests) ? (overview.role.manages ? "طلبات" : "مهام") : (overview.role.manages ? "طلب" : "مهمة"), "tray.full.fill") { staff.show(.review, segment: 2) }
             }.padding(.top, 12)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             ZStack {
-                LinearGradient(colors: [Color(hex: 0x5B4BC4), Palette.brand, Color(hex: 0x2E2660)], startPoint: .topTrailing, endPoint: .bottomLeading)
+                Palette.hero
                 IslamicLattice(cell: 50, opacity: 0.15, fadeTo: 1.3, tint: .white)
             }
         }
@@ -121,7 +121,7 @@ private struct WaitingBoard: View {
                 Image(systemName: count > 0 ? icon : "checkmark.circle.fill").font(.system(size: 19))
                     .foregroundStyle(count > 0 ? Color.white : Color(hex: 0xBFE6AE))
                 Text("\(count)").font(Palette.font(28, bold: true)).foregroundStyle(.white).contentTransition(.numericText())
-                Text(label).font(Palette.font(12, bold: true)).foregroundStyle(.white.opacity(0.82)).lineLimit(1)
+                Text(label).font(Palette.font(12, bold: true)).foregroundStyle(.white.opacity(0.92)).lineLimit(1).minimumScaleFactor(0.6)
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(12)
             .background(.white.opacity(count > 0 ? 0.16 : 0.07), in: RoundedRectangle(cornerRadius: 20))

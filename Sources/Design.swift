@@ -312,6 +312,12 @@ func arabicCount(_ n: Int, one: String, two: String, few: String, many: String) 
 }
 /// A percentage that reads "60%" inside an Arabic sentence, never "%60".
 func percent(_ value: CustomStringConvertible) -> String { "\u{2066}\(value)%\u{2069}" }
+/// «نقطة واحدة»، «نقطتان»، «5 نقاط»، «20 نقطة»; with a plus for what was earned.
+func pointCount(_ n: Int, plus: Bool = false) -> String {
+    if plus { return "+\(n) " + ((3...10).contains(n) ? "نقاط" : "نقطة") }
+    return n == 0 ? "0 نقطة" : arabicCount(n, one: "نقطة واحدة", two: "نقطتان", few: "نقاط", many: "نقطة")
+}
+func memberCount(_ n: Int) -> String { arabicCount(n, one: "عضو واحد", two: "عضوان", few: "أعضاء", many: "عضوًا") }
 func lessonCount(_ n: Int) -> String { arabicCount(n, one: "درس واحد", two: "درسان", few: "دروس", many: "درسًا") }
 func quizCount(_ n: Int) -> String { arabicCount(n, one: "اختبار واحد", two: "اختباران", few: "اختبارات", many: "اختبارًا") }
 

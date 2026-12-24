@@ -638,7 +638,7 @@ struct StudyRoomScreen: View {
                 Text(String(format: "%d:%02d", left / 60, left % 60)).font(Palette.font(56, bold: true)).monospacedDigit().foregroundStyle(.white)
                     .lineLimit(1).minimumScaleFactor(0.6).environment(\.layoutDirection, .leftToRight)
                 ProgressView(value: Double(min(total, max(0, total - left))), total: Double(total)).tint(Palette.green)
-                Text(members.map { $0["full_name"].text }.joined(separator: "، ")).font(Palette.font(15)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+                Text(members.map { $0["full_name"].text }.joined(separator: "، ")).font(Palette.font(15)).foregroundStyle(.white.opacity(0.92)).multilineTextAlignment(.center)
                 Button("إنهاء الجلسة") { ending = true }.font(Palette.font(15, bold: true)).foregroundStyle(.white).frame(minHeight: 44).disabled(busy)
             }
             .frame(maxWidth: .infinity).padding(24).background(Palette.hero).clipShape(RoundedRectangle(cornerRadius: 30))

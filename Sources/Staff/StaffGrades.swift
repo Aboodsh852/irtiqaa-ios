@@ -100,7 +100,7 @@ struct GradeCalculatorScreen: View {
                         PickerField(label: scopeType == "batch" ? "الدفعة" : "المسار", choices: options, value: scopeID) { scopeID = $0; report = .null }
                         if !current.matns.isEmpty {
                             Text("المادة / المتون (فارغ = جميع المواد)").font(Palette.font(12, bold: true)).foregroundStyle(Palette.muted)
-                            ChipFlow(options: matnOptions(current), selected: "") { id in
+                            MultiChipFlow(options: matnOptions(current), selected: Set(matnIDs)) { id in
                                 if matnIDs.contains(id) { matnIDs.remove(id) } else { matnIDs.insert(id) }
                                 report = .null
                             }
@@ -198,9 +198,8 @@ struct GradeCalculatorScreen: View {
         }
     }
     private func matnOptions(_ current: StaffProgram) -> [(String, String)] {
-        current.matns.map { m -> (String, String) in
-            let mark = matnIDs.contains(m.id) ? "✓ " : ""
-            return (m.id, mark + m["name"].text)
+        current.matns.map { m in
+            (m.id, m["name"].text)
         }
     }
     private func summaryStats(rows: [GradeRow], failing: Int) -> [(String, String)] {

@@ -115,7 +115,7 @@ struct QuizScreen: View {
                 ResourceStatus(resource: resource) { Task { await load() } }
                 if quiz.exists {
                     heading.id("top")
-                    stage
+                    stage(proxy)
                 }
             }
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -127,14 +127,9 @@ struct QuizScreen: View {
                 }
             }
             .onChange(of: result.exists) { _, shown in if shown { withAnimation { proxy.scrollTo("top", anchor: .top) } } }
-            .confirmationDialog("تسليم الاختبار؟", isPresented: $confirm, titleVisibility: .visible) {
-                if let first = questions.first(where: { !isAnswered($0) }) {
-                    Button("إلى أول سؤال بلا إجابة") { withAnimation(.snappy) { proxy.scrollTo("q." + first.id, anchor: .top) } }
-                }
-                Button("تسليم الآن") { Task { await submit() } }
-                Button("مراجعة الإجابات", role: .cancel) {}
-            } message: { Text("أجبت عن \(answered) من \(questions.count). لا يمكن تعديل الإجابات بعد التسليم.") }
         }
+        // Nothing but the questions while they are being answered.
+        .toolbar(live ? .hidden : .automatic, for: .tabBar)
         .navigationTitle(inline.exists ? "التمرين" : "الاختبار").navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .onChange(of: draft) { _, _ in if !draftKey.isEmpty { draft.save(draftKey) } }
@@ -156,20 +151,27 @@ struct QuizScreen: View {
             if !quiz["description"].text.isEmpty { Text(quiz["description"].text).font(Palette.font(14)).foregroundStyle(Palette.muted) }
         }
     }
-    @ViewBuilder private var stage: some View {
+    @ViewBuilder private func stage(_ proxy: ScrollViewProxy) -> some View {
         if result.exists { resultCard(result) }
         else if passedReview {
             resultCard(review)
             ForEach(questions) { q in reviewCard(q) }
-        } else if live { answering }
+        } else if live { answering(proxy) }
         else if !resource.value["can_take"].flag && (quiz["score"].exists || resource.value["expired"].flag || resource.value["performance_expired"].flag) { closed }
         else { intro }
     }
-    @ViewBuilder private var answering: some View {
+    @ViewBuilder private func answering(_ proxy: ScrollViewProxy) -> some View {
         ForEach(Array(questions.enumerated()), id: \.element.id) { index, question in questionCard(question, index: index).id("q." + question.id) }
         Label("تُحفظ إجاباتك على جهازك أولًا بأول حتى تسليمها.", systemImage: "lock.iphone").font(Palette.font(12)).foregroundStyle(Palette.muted)
         if remaining == 0 { NoticeLine(text: "انتهى الوقت. نرسل إجاباتك المحفوظة؛ إذا تعذّر الاتصال أعد المحاولة بزر التسليم.", good: false) }
         PrimaryButton(title: "تسليم الإجابات", icon: "paperplane.fill", busy: resource.busy) { confirm = true }.accessibilityIdentifier("quiz.submit")
+            .confirmationDialog("تسليم الاختبار؟", isPresented: $confirm, titleVisibility: .visible) {
+                if let first = questions.first(where: { !isAnswered($0) }) {
+                    Button("إلى أول سؤال بلا إجابة") { withAnimation(.snappy) { proxy.scrollTo("q." + first.id, anchor: .top) } }
+                }
+                Button("تسليم الآن") { Task { await submit() } }
+                Button("مراجعة الإجابات", role: .cancel) {}
+            } message: { Text("أجبت عن \(answered) من \(questions.count). لا يمكن تعديل الإجابات بعد التسليم.") }
     }
     private func reviewCard(_ q: JSON) -> some View {
         let mine = review["answers"][q.id].text, right = review["correct_answers"][q.id].text
@@ -278,6 +280,7 @@ struct QuizScreen: View {
                 Button("مراجعة وإعادة المحاولة") { result = .null; draft.submissionID = "qa_" + UUID().uuidString; draft.save(draftKey) }
                     .font(Palette.font(15, bold: true)).buttonStyle(.bordered).tint(Palette.brand)
             }
+            if !inline.exists && result.exists { PrimaryButton(title: "العودة إلى الاختبارات", icon: "list.bullet") { dismiss() } }
             if inline.exists && passed { PrimaryButton(title: "متابعة الدرس", icon: "checkmark") { dismiss() } }
         }
         .frame(maxWidth: .infinity).padding(24).background(Palette.paper, in: RoundedRectangle(cornerRadius: 26))

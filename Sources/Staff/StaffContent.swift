@@ -376,7 +376,7 @@ private struct InlineQuestionEditor: View {
             HStack {
                 Text("السؤال \(index + 1)").font(Palette.font(14, bold: true)).foregroundStyle(Palette.brand)
                 Spacer()
-                Button(action: remove) { Image(systemName: "trash").foregroundStyle(Palette.danger).frame(width: 36, height: 36) }
+                Button(action: remove) { Image(systemName: "trash").foregroundStyle(Palette.danger).frame(width: 44, height: 44) }
                     .buttonStyle(.plain).accessibilityLabel("حذف السؤال")
             }
             FormField(text: $question.text, label: "نص السؤال", lines: 2)
@@ -725,9 +725,9 @@ private struct CountStepper: View {
         VStack(spacing: 2) {
             Text(label).font(Palette.font(11, bold: true)).foregroundStyle(Palette.muted)
             HStack(spacing: 4) {
-                Button { value = max(0, value - 1) } label: { Image(systemName: "minus").frame(width: 30, height: 30) }.accessibilityLabel("إنقاص \(label)")
+                Button { value = max(0, value - 1) } label: { Image(systemName: "minus").frame(width: 44, height: 44) }.accessibilityLabel("إنقاص \(label)")
                 Text("\(value)").font(Palette.font(16, bold: true)).frame(minWidth: 24)
-                Button { value = min(200, value + 1) } label: { Image(systemName: "plus").frame(width: 30, height: 30) }.accessibilityLabel("زيادة \(label)")
+                Button { value = min(200, value + 1) } label: { Image(systemName: "plus").frame(width: 44, height: 44) }.accessibilityLabel("زيادة \(label)")
             }.foregroundStyle(Palette.brand)
         }.frame(maxWidth: .infinity).padding(.vertical, 4).background(Palette.canvas, in: RoundedRectangle(cornerRadius: 14))
     }

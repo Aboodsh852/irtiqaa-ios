@@ -40,7 +40,7 @@ struct MoreScreen: View {
             }.buttonStyle(PressStyle()).accessibilityIdentifier("more.mistakes")
             NavigationLink { RewardStoreScreen() } label: {
                 MoreRow(icon: "gift", title: "متجر المكافآت",
-                        subtitle: center.ready ? "رصيدك \(m["points"]["total"].int) نقطة · استبدلها بما يسرّك" : "استبدل نقاطك بمكافآت حقيقية", tint: Palette.greenDeep)
+                        subtitle: center.ready ? "رصيدك \(pointCount(m["points"]["total"].int)) · استبدلها بما يسرّك" : "استبدل نقاطك بمكافآت حقيقية", tint: Palette.greenDeep)
             }.buttonStyle(PressStyle()).accessibilityIdentifier("more.store")
             SectionHeading(title: "قلبي")
             NavigationLink { IntentionScreen() } label: {
@@ -93,14 +93,14 @@ struct MotivationTeaser: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("محفزاتي").font(Palette.font(13, bold: true)).foregroundStyle(Palette.onPurple)
                 Text(name).font(Palette.font(17, bold: true)).foregroundStyle(.white).lineLimit(1)
-                Text(center.ready ? "\(m["points"]["total"].int) نقطة · الدرجة \(m["points"]["tier"]["label"].text) · سلسلة \(m["streak"]["current"].int)"
+                Text(center.ready ? "\(pointCount(m["points"]["total"].int)) · الدرجة \(m["points"]["tier"]["label"].text) · سلسلة \(m["streak"]["current"].int)"
                      : "النقاط والأوسمة والتحديات")
-                    .font(Palette.font(12)).foregroundStyle(.white.opacity(0.8)).lineLimit(1).minimumScaleFactor(0.8)
+                    .font(Palette.font(12)).foregroundStyle(.white.opacity(0.92)).lineLimit(1).minimumScaleFactor(0.8)
                 if let next = center.nextBadge {
                     HStack(spacing: 6) {
                         Insignia(glyph: badgeGlyph(next), size: 22, earned: false, progress: MotivationCenter.progress(next))
                         ProgressView(value: MotivationCenter.progress(next)).tint(Palette.green)
-                        Text("\(next["progress"]["current"].int)/\(next["progress"]["target"].int)").font(Palette.font(10)).foregroundStyle(.white.opacity(0.8))
+                        Text("\(next["progress"]["current"].int)/\(next["progress"]["target"].int)").font(Palette.font(10)).foregroundStyle(.white.opacity(0.92))
                     }.padding(.top, 4)
                 }
             }
@@ -155,8 +155,8 @@ struct RewardStoreScreen: View {
                     LazyVStack(alignment: .leading, spacing: 10) {
                         HeroCard {
                             Text("رصيدك").font(Palette.font(13, bold: true)).foregroundStyle(Palette.onPurple)
-                            Text("\(points) نقطة").font(Palette.font(30, bold: true)).foregroundStyle(.white)
-                            Text("تُخصم النقاط عند الطلب، وتُعاد إليك كاملة إن لم يُعتمد.").font(Palette.font(13)).foregroundStyle(.white.opacity(0.8))
+                            Text("\(pointCount(points))").font(Palette.font(30, bold: true)).foregroundStyle(.white)
+                            Text("تُخصم النقاط عند الطلب، وتُعاد إليك كاملة إن لم يُعتمد.").font(Palette.font(13)).foregroundStyle(.white.opacity(0.92))
                         }.entrance(0)
                         if store["rewards"].rows.isEmpty {
                             EmptyState(title: "لا مكافآت في برنامجك بعد", subtitle: "تابع جمع النقاط؛ ستظهر هنا حين يضيفها المشرف.", icon: "gift")
@@ -193,7 +193,7 @@ struct RewardStoreScreen: View {
         .alert("طلب «\(confirm?["title"].text ?? "")»", isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil } })) {
             Button("اطلبها") { if let reward = confirm { claim(reward) } }
             Button("إلغاء", role: .cancel) {}
-        } message: { Text("تُخصم \(confirm?["cost_points"].int ?? 0) نقطة الآن، ويصل طلبك إلى المشرف ليسلّمك المكافأة.") }
+        } message: { Text("تُخصم \(pointCount(confirm?["cost_points"].int ?? 0)) الآن، ويصل طلبك إلى المشرف ليسلّمك المكافأة.") }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("حسنًا") {} }
     }
     private func load() async {
@@ -236,7 +236,7 @@ struct RewardRow: View {
             }
             if !affordable && !pending {
                 ProgressView(value: cost > 0 ? min(1, Double(points) / Double(cost)) : 1).tint(Palette.green)
-                Text("ينقصك \(cost - points) نقطة").font(Palette.font(11)).foregroundStyle(Palette.muted)
+                Text("ينقصك \(pointCount(cost - points))").font(Palette.font(11)).foregroundStyle(Palette.muted)
             }
             HStack {
                 Text(stock < 0 ? "" : stock == 0 ? "نفدت" : "متبقٍّ \(stock)").font(Palette.font(12)).foregroundStyle(stock == 0 ? Palette.danger : Palette.muted)
@@ -264,7 +264,7 @@ struct StudentWeeklyScreen: View {
         Group {
             if plans.exists && plans.rows.isEmpty {
                 VStack(spacing: 10) {
-                    Text("🗓️").font(.system(size: 44))
+                    Insignia(glyph: .calendar, size: 86, earned: false)
                     Text("لم يكتب مشرفك خطة هذا الأسبوع بعد").font(Palette.font(18, bold: true)).foregroundStyle(Palette.ink)
                     Text("ستظهر هنا يومًا بيوم حين يكتبها.").font(Palette.font(14)).foregroundStyle(Palette.muted)
                 }.frame(maxWidth: .infinity, maxHeight: .infinity).padding(32)
@@ -298,7 +298,7 @@ struct WeekPlanBlock: View {
             HeroCard {
                 Text(thisWeek ? "هذا الأسبوع" : start > today ? "الأسبوع القادم" : "الأسبوع الماضي").font(Palette.font(13, bold: true)).foregroundStyle(Palette.onPurple)
                 Text("من \(shortArabicDate(start)) إلى \(shortArabicDate(end))").font(Palette.font(22, bold: true)).foregroundStyle(.white)
-                Text("\(plan["program_name"].text) · \(plan["supervisor_name"].text)").font(Palette.font(13)).foregroundStyle(.white.opacity(0.8))
+                Text("\(plan["program_name"].text) · \(plan["supervisor_name"].text)").font(Palette.font(13)).foregroundStyle(.white.opacity(0.92))
             }
             ForEach(Array(planDays.enumerated()), id: \.offset) { index, day in
                 let text = plan["days"][day.0].text

@@ -142,8 +142,8 @@ struct ChannelInfoScreen: View {
             ChannelAvatar(name: meta.name, tone: meta.tone, size: 96, archived: meta.archived)
                 .overlay(RoundedRectangle(cornerRadius: 29).stroke(.white.opacity(0.35), lineWidth: 4))
             Text(meta.name).font(Palette.font(23, bold: true)).foregroundStyle(.white).multilineTextAlignment(.center)
-            Text([meta.programName, meta.scopeLabel, "\(meta.memberCount) عضوًا"].joined(separator: " · "))
-                .font(Palette.font(14)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+            Text([meta.programName, meta.scopeLabel, memberCount(meta.memberCount)].joined(separator: " · "))
+                .font(Palette.font(14)).foregroundStyle(.white.opacity(0.92)).multilineTextAlignment(.center)
             Text("دورك: " + channelRoleLabel(meta.role, meta.title)).font(Palette.font(13, bold: true)).foregroundStyle(.white)
                 .padding(.horizontal, 14).padding(.vertical, 6).background(.white.opacity(0.18), in: Capsule())
         }
