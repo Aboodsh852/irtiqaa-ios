@@ -17,7 +17,7 @@ extension Fixtures {
             return json(#"{"active":\#(active),"members":[{"user_id":"ui-student","full_name":"طالب ارتقاء"},{"user_id":"u1","full_name":"أحمد سالم"}],"invitations":[{"id":"si1","duration_min":45,"from_name":"خالد يوسف"}],"peers":[{"id":"u1","full_name":"أحمد سالم","academic_number":"100210"},{"id":"u2","full_name":"عمر ياسين","academic_number":"100211"},{"id":"u3","full_name":"يوسف علي","academic_number":"100212"}],"server_now":\#(now)}"#)
         }
         if path.hasPrefix("/api/conversations") {
-            return json(#"{"conversations":[{"id":"sc1","other_names":"سعيد المشرف","other_id":"sv1","role_priority":2,"last_message":"أحسنت، تسجيلك واضح."},{"id":"sc2","other_names":"أحمد سالم","other_id":"u1","role_priority":3,"last_message":"هل نذاكر بعد الدرس؟"}]}"#)
+            return json(#"{"conversations":[{"id":"sc1","other_names":"سعيد المشرف","other_id":"sv1","other_role":"SUPERVISOR","last_message":"أحسنت، تسجيلك واضح."},{"id":"sc2","other_names":"أحمد سالم","other_id":"u1","other_role":"STUDENT","last_message":"هل نذاكر بعد الدرس؟"}]}"#)
         }
         if path.hasPrefix("/api/messages") {
             let now = Int(Date().timeIntervalSince1970)

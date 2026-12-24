@@ -27,6 +27,10 @@ func studentMessage(_ error: Error) -> String {
     case "wrong_current", "wrong_password", "invalid_current": return "كلمة المرور الحالية غير صحيحة."
     case "weak_password": return "كلمة المرور الجديدة من 8 خانات فأكثر."
     case "missing_peers", "no_valid_invitees": return "اختر زميلًا واحدًا على الأقل."
+    case "blocked": return "لا يمكنك مراسلة هذا الشخص."
+    case "own_message": return "هذه رسالتك أنت."
+    case "not_found": return "لم تعد هذه الرسالة موجودة."
+    case "staff_not_blockable": return "لا يُحظر المشرفون. أبلغ إدارة المنصة إن أساء إليك أحد."
     case "no_gender": return "أكمل بياناتك (الجنس) لتستعمل ديوان المذاكرة."
     default: break
     }
@@ -444,7 +448,7 @@ struct StudentMessagesScreen: View {
                 if list.isEmpty { EmptyState(title: "لا رسائل بعد", subtitle: "راسل مشرفك أو زميلًا في دفعتك.", icon: "message") }
                 ForEach(list) { c in
                     let title = conversationTitle(c)
-                    NavigationLink { ChannelTermsGate { StudentChatScreen(id: c.id, title: title, peerID: c["other_id"].text.nonempty, withStudent: c["role_priority"].exists && c["role_priority"].int == 3) } } label: { person(title, c["last_message"].text.nonempty ?? "لا رسائل بعد") }
+                    NavigationLink { ChannelTermsGate { StudentChatScreen(id: c.id, title: title, peerID: c["other_id"].text.nonempty, withStudent: c["other_role"].text == "STUDENT") } } label: { person(title, c["last_message"].text.nonempty ?? "لا رسائل بعد") }
                         .buttonStyle(PressStyle()).accessibilityIdentifier("messages.\(c.id)")
                 }
             }

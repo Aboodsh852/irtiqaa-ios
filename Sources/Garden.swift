@@ -291,7 +291,6 @@ struct GardenScreen: View {
                                    "editMode": .bool(moving != nil),
                                    "selectedPlantId": (moving ?? selected).map { .string($0) } ?? .null])
         bridge.send(scene)
-        bridge.lift(night: hour < 5 || hour > 19)
     }
     private func handle(_ event: JSON) {
         switch event["type"].text {
@@ -450,10 +449,6 @@ struct DockButton: View {
         guard let value = try? JSON.decode(Data(text.utf8)) else { return }
         if value["type"].text == "ready" { ready = true }
         event = value.setting("_seq", .number(Date().timeIntervalSince1970))
-    }
-    /// The night scene is almost black on a phone screen: raise its light so the plants can be seen.
-    func lift(night: Bool) {
-        view?.evaluateJavaScript("document.body.style.filter = '\(night ? "brightness(2.6)" : "none")'")
     }
     func send(_ scene: JSON) {
         guard let data = try? JSONEncoder().encode(scene), let text = String(data: data, encoding: .utf8),
