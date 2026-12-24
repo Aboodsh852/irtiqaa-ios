@@ -613,7 +613,7 @@ struct QuizEditor: View {
                 FormField(text: $title, label: "عنوان الاختبار")
                 FormField(text: $description, label: "تعليمات للطالب (اختياري)", lines: 2)
                 DateTimeField(label: "يُفتح", value: openAt) { openAt = $0 }
-                DateTimeField(label: "يُغلق", value: closeAt) { closeAt = $0 }
+                DateTimeField(label: "يُغلق", value: closeAt, unset: "يبقى مفتوحًا") { closeAt = $0 }
                 HStack(spacing: 10) {
                     FormField(text: $duration, label: "المدة (دقيقة)", keyboard: .numberPad)
                     FormField(text: $passScore, label: "النجاح (%)", keyboard: .numberPad)

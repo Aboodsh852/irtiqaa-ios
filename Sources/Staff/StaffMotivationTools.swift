@@ -130,7 +130,7 @@ struct ChallengeEditor: View {
                 FormField(text: $title, label: "العنوان", hint: automatic ? "مثل: اجتز ثلاثة اختبارات هذا الأسبوع" : "مثل: لخّص درس «العلم قبل القول»")
                 FormField(text: $details, label: automatic ? "وصف (اختياري)" : "المطلوب بالتفصيل", lines: 2)
                 FormField(text: $points, label: "النقاط", keyboard: .numberPad, hint: pointsOK ? nil : "عدد بين 1 و1000")
-                DateTimeField(label: "ينتهي في (اختياري)", value: dueAt) { dueAt = $0 }
+                DateTimeField(label: "ينتهي في (اختياري)", value: dueAt, unset: "بلا موعد نهاية") { dueAt = $0 }
             }
             if automatic && editing == nil {
                 FormGroup(title: "يكتمل تلقائيًا عندما…") {
@@ -273,8 +273,8 @@ struct QuickChallengeEditor: View {
                     FormField(text: $points, label: "النقاط", keyboard: .numberPad)
                     FormField(text: $winners, label: "أقصى عدد فائزين", keyboard: .numberPad)
                 }
-                DateTimeField(label: "يبدأ في (اختياري)", value: startsAt) { startsAt = $0 }
-                DateTimeField(label: "ينتهي في (اختياري)", value: endsAt) { endsAt = $0 }
+                DateTimeField(label: "يبدأ في (اختياري)", value: startsAt, unset: "يبدأ فور الحفظ") { startsAt = $0 }
+                DateTimeField(label: "ينتهي في (اختياري)", value: endsAt, unset: "بلا موعد نهاية") { endsAt = $0 }
                 ToggleRow(title: "تفعيله الآن", subtitle: "يظهر للطلاب ويصلهم إشعار فورًا", isOn: active) { active = $0 }
             }
             if needsQuestion {
@@ -474,7 +474,7 @@ struct CouponsScreen: View {
         ToolPage(title: "القسائم", subtitle: "خصم على رسوم التسجيل", path: "/api/coupons", addTitle: "قسيمة", onAdd: { staff.open(StaffRoute.tool("coupon_new")) }) { data in
             let list = data["coupons"].rows
             let usable = list.filter { ($0["expires_at"].double <= 0 || $0["expires_at"].double > now()) && (!$0["max_uses"].exists || $0["uses_count"].int < $0["max_uses"].int) }.count
-            ToolHero(headline: "\(usable) \(usable == 1 ? "قسيمة صالحة" : "قسائم صالحة")", detail: "اضغط الرمز لنسخه وإرساله.", icon: "ticket",
+            ToolHero(headline: usable == 0 ? "لا قسائم صالحة" : arabicCount(usable, one: "قسيمة واحدة صالحة", two: "قسيمتان صالحتان", few: "قسائم صالحة", many: "قسيمة صالحة"), detail: "اضغط الرمز لنسخه وإرساله.", icon: "ticket",
                      stats: [("\(list.count)", "كل القسائم"), ("\(list.reduce(0) { $0 + $1["uses_count"].int })", "مرات الاستخدام")])
             if list.isEmpty { StaffEmpty(title: "لا قسائم بعد", subtitle: "أنشئ رمزًا يمنح خصمًا عند التسجيل في البرنامج.", icon: "ticket") }
             ForEach(list) { coupon in
@@ -543,7 +543,7 @@ struct CouponEditor: View {
                 }
                 FormField(text: $discount, label: "نسبة الخصم ٪", keyboard: .numberPad, hint: "100 = تسجيل مجاني")
                 FormField(text: $maxUses, label: "أقصى عدد استخدامات (اختياري)", keyboard: .numberPad)
-                DateTimeField(label: "تنتهي في (اختياري)", value: expiresAt) { expiresAt = $0 }
+                DateTimeField(label: "تنتهي في (اختياري)", value: expiresAt, unset: "بلا موعد انتهاء") { expiresAt = $0 }
             }
         }
         .onChange(of: code) { _, value in
@@ -568,7 +568,7 @@ struct BadgesAdminScreen: View {
         ToolPage(title: "الأوسمة", subtitle: "ما يُمنح تلقائيًا عند الإنجاز", path: "/api/badges") { data in
             let list = data["badges"].rows
             let shown = filter == 1 ? list.filter { $0["published"].flag } : filter == 2 ? list.filter { !$0["published"].flag } : list
-            ToolHero(headline: "\(list.filter { $0["published"].flag }.count) وسامًا مفعّلًا", detail: "الوسام المفعّل يُمنح تلقائيًا لكل من يحقق شرطه، مع نقاطه.", icon: "medal",
+            ToolHero(headline: arabicCount(list.filter { $0["published"].flag }.count, one: "وسام واحد مفعّل", two: "وسامان مفعّلان", few: "أوسمة مفعّلة", many: "وسامًا مفعّلًا"), detail: "الوسام المفعّل يُمنح تلقائيًا لكل من يحقق شرطه، مع نقاطه.", icon: "medal",
                      stats: [("\(list.count)", "كل الأوسمة"), ("\(list.reduce(0) { $0 + $1["earned_count"].int })", "مرات المنح")])
             SegmentBar(items: [Segment(title: "الكل"), Segment(title: "مفعّلة"), Segment(title: "موقوفة")], selected: filter) { filter = $0 }.padding(.horizontal, -16)
             ForEach(shown) { badge in
@@ -606,7 +606,7 @@ struct CertificatesScreen: View {
                  addTitle: "قالب شهادة", onAdd: { staff.open(StaffRoute.tool("cert_new")) }) { data in
             let list = data["certificates"].rows
             let needs = list.filter { !$0["designed"].flag || ["", "pending"].contains($0["template_image_key"].text) }.count
-            ToolHero(headline: "\(list.reduce(0) { $0 + $1["earned_count"].int }) شهادة صدرت", detail: "لكل قالب صورة التصميم وأماكن الاسم والتقدير، ويُصدرها النظام عند النجاح.",
+            ToolHero(headline: arabicCount(list.reduce(0) { $0 + $1["earned_count"].int }, one: "شهادة واحدة صدرت", two: "شهادتان صدرتا", few: "شهادات صدرت", many: "شهادة صدرت"), detail: "لكل قالب صورة التصميم وأماكن الاسم والتقدير، ويُصدرها النظام عند النجاح.",
                      icon: "rosette", stats: [("\(list.count)", "قوالب"), ("\(needs)", "تحتاج إعدادًا")])
             if list.isEmpty { StaffEmpty(title: "لا قوالب بعد", subtitle: "أنشئ قالبًا، ثم ارفع صورة الشهادة وحدّد مواضع الحقول.", icon: "rosette") }
             ForEach(list) { cert in

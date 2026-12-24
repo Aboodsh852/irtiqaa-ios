@@ -154,6 +154,7 @@ final class ErteqaaUITests: XCTestCase {
         }
         XCTAssertTrue(element("staff.tab.0").waitForExistence(timeout: 15), "the staff dock is shown")
         XCTAssertTrue(element("staff.waiting").waitForExistence(timeout: 5), "the waiting board is shown")
+        XCTAssertTrue(containing("برامجك بالأرقام").waitForExistence(timeout: 8), "the numbers card loads")
         capture("80-staff-home")
         element("staff.tab.1").tap()
         XCTAssertTrue(containing("أحمد سالم").waitForExistence(timeout: 5), "a recording is listed")

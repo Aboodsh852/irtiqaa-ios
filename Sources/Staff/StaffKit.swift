@@ -449,6 +449,7 @@ struct ToggleRow: View {
 struct DateTimeField: View {
     let label: String
     let value: Double?
+    var unset = "يُفتح فور الحفظ"
     var onChange: (Double?) -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -467,7 +468,7 @@ struct DateTimeField: View {
                     .labelsHidden().environment(\.timeZone, staffZone)
                 Text("بتوقيت المنصة: \(platformDate(value))").font(Palette.font(12)).foregroundStyle(Palette.muted)
             } else {
-                Text("يُفتح فور الحفظ").font(Palette.font(14)).foregroundStyle(Palette.muted)
+                Text(unset).font(Palette.font(14)).foregroundStyle(Palette.muted)
             }
         }
     }

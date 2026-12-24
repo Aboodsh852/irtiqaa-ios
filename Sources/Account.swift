@@ -215,7 +215,7 @@ struct NotificationsOffBanner: View {
     @Environment(\.openURL) private var openURL
     @State private var blocked = false
     var body: some View {
-        Group {
+        VStack(spacing: 0) {   // an empty Group would never run the check below
             if blocked {
                 HStack(spacing: 10) {
                     Image(systemName: "bell.slash").foregroundStyle(Palette.danger)

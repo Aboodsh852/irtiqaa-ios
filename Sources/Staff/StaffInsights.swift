@@ -236,7 +236,7 @@ struct IncompleteEnrollmentsScreen: View {
     var body: some View {
         ToolPage(title: "تسجيلات ناقصة", subtitle: "ينقصها دفعة أو مسار", path: "/api/mobile/staff-tools?view=incomplete") { data in
             let rows = data["rows"].rows
-            ToolHero(headline: rows.isEmpty ? "كل التسجيلات مكتملة" : "\(rows.count) تسجيلًا ينقصه تعيين",
+            ToolHero(headline: rows.isEmpty ? "كل التسجيلات مكتملة" : arabicCount(rows.count, one: "تسجيل واحد ينقصه تعيين", two: "تسجيلان ينقصهما تعيين", few: "تسجيلات ينقصها تعيين", many: "تسجيلًا ينقصه تعيين"),
                      detail: "الطالب الذي ينقصه دفعة أو مسار لا يرى دروس دفعته. عيّنها هنا.", icon: "person.crop.circle.badge.questionmark")
             if rows.isEmpty { StaffEmpty(title: "لا شيء ناقص", subtitle: "كل طالب في برامجك معيّن في دفعته ومساره.", icon: "checkmark.seal") }
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in card(row, batches: data["batches"].rows, tracks: data["tracks"].rows) }

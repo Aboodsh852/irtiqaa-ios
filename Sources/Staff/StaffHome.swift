@@ -7,71 +7,73 @@ struct StaffHomeScreen: View {
     @EnvironmentObject private var session: Session
     var body: some View {
         let overview = staff.overview ?? StaffOverview(raw: .null)
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                StaffHeader(title: greetingName(overview.fullName).map { "أهلًا، \($0)" } ?? "أهلًا بك",
-                            eyebrow: "\(overview.role.label) · \(platformDate(Date().timeIntervalSince1970, "EEEE d MMMM"))") {
-                    HStack(spacing: 8) {
-                        HeaderIcon(icon: "message", label: "الرسائل") { staff.open(StaffRoute.messages) }
-                        HeaderIcon(icon: "bell", label: "الإشعارات", badge: staff.unreadAlerts) { staff.open(StaffRoute.notifications) }
-                        Button { staff.open(StaffRoute.profile) } label: { StaffAvatar(name: overview.fullName, size: 46) }
-                            .buttonStyle(.plain).accessibilityLabel("حسابي").accessibilityIdentifier("staff.profile")
-                    }
-                }.padding(.horizontal, -16)
-                if overview.mustChangePassword {
-                    StaffCard(action: { staff.open(StaffRoute.profile) }) {
-                        HStack(spacing: 12) {
-                            Image(systemName: "key.fill").foregroundStyle(Palette.brand).frame(width: 40, height: 40).background(Palette.indigoSoft, in: Circle())
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("اختر كلمة مرور خاصة بك").font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink)
-                                Text("حسابك يعمل بكلمة مرور مؤقتة. غيّرها من حسابي.").font(Palette.font(13)).foregroundStyle(Palette.muted)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.forward").foregroundStyle(Palette.muted)
-                        }
-                    }
-                }
-                WaitingBoard(overview: overview)
-                if overview.role.manages { ProgramsNumbersCard() } else { TopStudentsCard() }
-                ChannelsHomeCard { route in staff.open(route) }
-                QuickActions(manages: overview.role.manages)
-                if !overview.todayLessons.isEmpty || !overview.todayQuizzes.isEmpty {
-                    SectionTitle(title: "يُفتح اليوم")
-                    ForEach(overview.todayLessons) { lesson in
-                        TodayRow(icon: "play.circle", title: lesson["title"].text,
-                                 subtitle: [lesson["program_name"].text, lesson["batch_name"].text].filter { !$0.isEmpty }.joined(separator: " · "),
-                                 time: platformDate(lesson["open_at"].double, "h:mm a")) { staff.open(StaffRoute.lesson(lesson.id)) }
-                    }
-                    ForEach(overview.todayQuizzes) { quiz in
-                        TodayRow(icon: "checkmark.seal", title: quiz["title"].text, subtitle: quiz["program_name"].text,
-                                 time: platformDate(quiz["open_at"].double, "h:mm a")) { staff.open(StaffRoute.quiz(quiz.id)) }
-                    }
-                }
-                WeekCard(week: overview.week, students: overview.students)
-                if !overview.programs.isEmpty {
-                    SectionTitle(title: "برامجي", actionTitle: "عرض الكل") { staff.open(StaffRoute.tool("programs")) }
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 10) {
-                            ForEach(overview.programs) { program in
-                                Button { staff.open(StaffRoute.program(program.id)) } label: {
-                                    VStack(alignment: .leading, spacing: 6) {
-                                        Text(program.name).font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink).lineLimit(2, reservesSpace: true)
-                                        Text([arabicCount(program.batches.count, one: "دفعة", two: "دفعتان", few: "دفعات", many: "دفعة"),
-                                              arabicCount(program.matns.count, one: "متن", two: "متنان", few: "متون", many: "متنًا")].joined(separator: " · "))
-                                            .font(Palette.font(12)).foregroundStyle(Palette.muted)
-                                    }.frame(width: 190, alignment: .leading).padding(14)
-                                        .background(Palette.paper, in: RoundedRectangle(cornerRadius: 20))
-                                }.buttonStyle(PressStyle())
-                            }
-                        }
-                    }
+        VStack(spacing: 0) {
+            StaffHeader(title: greetingName(overview.fullName).map { "أهلًا، \($0)" } ?? "أهلًا بك",
+                        eyebrow: "\(overview.role.label) · \(platformDate(Date().timeIntervalSince1970, "EEEE d MMMM"))") {
+                HStack(spacing: 8) {
+                    HeaderIcon(icon: "message", label: "الرسائل") { staff.open(StaffRoute.messages) }
+                    HeaderIcon(icon: "bell", label: "الإشعارات", badge: staff.unreadAlerts) { staff.open(StaffRoute.notifications) }
+                    Button { staff.open(StaffRoute.profile) } label: { StaffAvatar(name: overview.fullName, size: 46) }
+                        .buttonStyle(.plain).accessibilityLabel("حسابي").accessibilityIdentifier("staff.profile")
                 }
             }
-            .padding(.horizontal, 16).padding(.bottom, 110)
-            .frame(maxWidth: 720).frame(maxWidth: .infinity)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    if overview.mustChangePassword {
+                        StaffCard(action: { staff.open(StaffRoute.profile) }) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "key.fill").foregroundStyle(Palette.brand).frame(width: 40, height: 40).background(Palette.indigoSoft, in: Circle())
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("اختر كلمة مرور خاصة بك").font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink)
+                                    Text("حسابك يعمل بكلمة مرور مؤقتة. غيّرها من حسابي.").font(Palette.font(13)).foregroundStyle(Palette.muted)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.forward").foregroundStyle(Palette.muted)
+                            }
+                        }
+                    }
+                    WaitingBoard(overview: overview)
+                    if overview.role.manages { ProgramsNumbersCard() } else { TopStudentsCard() }
+                    ChannelsHomeCard { route in staff.open(route) }
+                    QuickActions(manages: overview.role.manages)
+                    if !overview.todayLessons.isEmpty || !overview.todayQuizzes.isEmpty {
+                        SectionTitle(title: "يُفتح اليوم")
+                        ForEach(overview.todayLessons) { lesson in
+                            TodayRow(icon: "play.circle", title: lesson["title"].text,
+                                     subtitle: [lesson["program_name"].text, lesson["batch_name"].text].filter { !$0.isEmpty }.joined(separator: " · "),
+                                     time: platformDate(lesson["open_at"].double, "h:mm a")) { staff.open(StaffRoute.lesson(lesson.id)) }
+                        }
+                        ForEach(overview.todayQuizzes) { quiz in
+                            TodayRow(icon: "checkmark.seal", title: quiz["title"].text, subtitle: quiz["program_name"].text,
+                                     time: platformDate(quiz["open_at"].double, "h:mm a")) { staff.open(StaffRoute.quiz(quiz.id)) }
+                        }
+                    }
+                    WeekCard(week: overview.week, students: overview.students)
+                    if !overview.programs.isEmpty {
+                        SectionTitle(title: "برامجي", actionTitle: "عرض الكل") { staff.open(StaffRoute.tool("programs")) }
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 10) {
+                                ForEach(overview.programs) { program in
+                                    Button { staff.open(StaffRoute.program(program.id)) } label: {
+                                        VStack(alignment: .leading, spacing: 6) {
+                                            Text(program.name).font(Palette.font(15, bold: true)).foregroundStyle(Palette.ink).lineLimit(2, reservesSpace: true)
+                                            Text([arabicCount(program.batches.count, one: "دفعة", two: "دفعتان", few: "دفعات", many: "دفعة"),
+                                                  arabicCount(program.matns.count, one: "متن", two: "متنان", few: "متون", many: "متنًا")].joined(separator: " · "))
+                                                .font(Palette.font(12)).foregroundStyle(Palette.muted)
+                                        }.frame(width: 190, alignment: .leading).padding(14)
+                                            .background(Palette.paper, in: RoundedRectangle(cornerRadius: 20))
+                                    }.buttonStyle(PressStyle())
+                                }
+                            }
+                        }
+                    }
+                }
+                .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 110)
+                .frame(maxWidth: 720).frame(maxWidth: .infinity)
+            }
+            .refreshable { await staff.refreshOverview(); await ChannelHub.shared.refresh(session) }
+            .accessibilityIdentifier("staff.home")
         }
-        .refreshable { await staff.refreshOverview(); await ChannelHub.shared.refresh(session) }
-        .accessibilityIdentifier("staff.home")
     }
 }
 

@@ -97,8 +97,8 @@ extension Fixtures {
         {"own":\#(!visiting),"owner":{"full_name":"\#(visiting ? "أحمد سالم" : "طالب ارتقاء")","points":1240},"server_now":\#(now),
          "garden":{"state":{"land_cols":14,"land_rows":8,"is_public":1,"total_duas_received":5},
            "plants":[{"id":"g1","species_id":"olive","species_arabic_name":"زيتونة","species_emoji":"🫒","species_category":"tree","stage":4,"species_max_stage":4,"health":96,"x_pos":3,"y_pos":2,"next_harvest_at":\#(now - 60),"note":"درس العلم والعمل"},
-                     {"id":"g2","species_id":"rose","species_arabic_name":"وردة","species_emoji":"🌹","species_category":"flower","stage":2,"species_max_stage":3,"health":88,"x_pos":6,"y_pos":4},
-                     {"id":"g3","species_id":"palm","species_arabic_name":"نخلة","species_emoji":"🌴","species_category":"tree","stage":3,"species_max_stage":4,"health":100,"x_pos":9,"y_pos":3,"gifted_by":"يوسف"}],
+                     {"id":"g2","species_id":"rose_damask","species_arabic_name":"وردة","species_emoji":"🌹","species_category":"flower","stage":2,"species_max_stage":3,"health":88,"x_pos":6,"y_pos":4},
+                     {"id":"g3","species_id":"palm_date","species_arabic_name":"نخلة","species_emoji":"🌴","species_category":"tree","stage":3,"species_max_stage":4,"health":100,"x_pos":8,"y_pos":2,"gifted_by":"يوسف"}],
            "recent_visits":[{"id":"v1","visitor_name":"يوسف","dua_template":"barakah","is_read":0},{"id":"v2","visitor_name":"خالد","dua_text":"نفع الله بك وبعلمك","is_read":1}]},
          "peers":[{"id":"u1","full_name":"أحمد سالم","alive_plants":7,"mature_plants":3},{"id":"u2","full_name":"يوسف علي","alive_plants":4,"mature_plants":1}]}
         """#)

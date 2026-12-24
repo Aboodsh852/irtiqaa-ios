@@ -20,7 +20,8 @@ struct TopStudentsCard: View {
     @StateObject private var load = StaffLoad()
     var body: some View {
         let top = Self.topFive(load.value["students"].rows)
-        Group {
+        // A stack, not a Group: an empty Group has nothing to hang .task on, so the card would never load.
+        VStack(alignment: .leading, spacing: 0) {
             if !top.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     SectionTitle(title: "أعلى طلابك نقاطًا", actionTitle: "الصدارة") { staff.open(StaffRoute.tool("progress")) }
@@ -56,7 +57,7 @@ struct ProgramsNumbersCard: View {
     var body: some View {
         let today = load.value["today"]
         let programs = load.value["programs"].rows
-        Group {
+        VStack(alignment: .leading, spacing: 0) {
             if load.value.exists {
                 StaffCard {
                     Text("برامجك بالأرقام").font(Palette.font(16, bold: true)).foregroundStyle(Palette.ink)
@@ -619,7 +620,7 @@ struct ArchivePdfScreen: View {
     }
     var body: some View {
         let count = works.count
-        FormScreen(title: "تحميل الأرشيف", subtitle: "ملف PDF مروّس بالبسملة والشعار", save: busy ? "نجهّز الملف…" : "تجهيز ملف PDF (\(count) عملًا)",
+        FormScreen(title: "تحميل الأرشيف", subtitle: "ملف PDF مروّس بالبسملة والشعار", save: busy ? "نجهّز الملف…" : "تجهيز ملف PDF (\(arabicCount(count, one: "عمل واحد", two: "عملان", few: "أعمال", many: "عملًا")))",
                    valid: !busy && count > 0, onSave: start) {
             if failed { NoticeLine(text: "تعذّر تحميل فهرس الأرشيف. تحقق من الاتصال ثم أعد فتح الصفحة.", good: false) }
             FormGroup(title: "الفترة") {

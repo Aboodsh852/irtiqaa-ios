@@ -258,7 +258,7 @@ struct StudentImportScreen: View {
         let current = programs.first { $0.id == program }
         let batchNeeded = !(current?.batches.isEmpty ?? true)
         let supervisors = students.value["supervisors"].rows.filter { $0["program_id"].text == program }
-        FormScreen(title: "استيراد طلاب", subtitle: current?.name, save: "استيراد \(studentCount(rows.count))",
+        FormScreen(title: "استيراد طلاب", subtitle: current?.name, save: rows.isEmpty ? "استيراد الطلاب" : "استيراد \(studentCount(rows.count))",
                    valid: program != nil && (!batchNeeded || batch != nil) && !rows.isEmpty && issues.isEmpty && missing.isEmpty && rows.count <= 100, onSave: save) {
             FormGroup(title: "التسجيل") {
                 PickerField(label: "البرنامج", choices: programChoices(programs), value: program) { program = $0; batch = nil; track = nil; supervisor = nil }
@@ -338,7 +338,7 @@ struct YoutubeImportScreen: View {
         let current = programs.first { $0.id == program }
         let valid = program != nil && (batch != nil || general) && !rows.isEmpty && issues.isEmpty && missing.isEmpty && !days.isEmpty
             && openTime.range(of: #"^\d{2}:\d{2}$"#, options: .regularExpression) != nil
-        FormScreen(title: "دروس يوتيوب من Excel", subtitle: current?.name, save: "إنشاء \(lessonCount(rows.count)) وجدولتها", valid: valid, onSave: save) {
+        FormScreen(title: "دروس يوتيوب من Excel", subtitle: current?.name, save: rows.isEmpty ? "إنشاء الدروس وجدولتها" : "إنشاء \(lessonCount(rows.count)) وجدولتها", valid: valid, onSave: save) {
             FormGroup(title: "لمن") {
                 PickerField(label: "البرنامج", choices: programChoices(programs), value: program) { program = $0; batch = nil; track = nil; matn = nil }
                 if let current {
@@ -355,8 +355,10 @@ struct YoutubeImportScreen: View {
             FormGroup(title: "الجدولة") {
                 DatePicker("تاريخ البدء", selection: $start, displayedComponents: .date).environment(\.timeZone, staffZone)
                 Text("أيام الدراسة").font(Palette.font(12, bold: true)).foregroundStyle(Palette.muted)
-                ChipFlow(options: weekdays.map { ("\($0.0)", (days.contains($0.0) ? "✓ " : "") + $0.1) }, selected: "") { key in
-                    if let d = Int(key) { if days.contains(d) { days.remove(d) } else { days.insert(d) } }
+                FlowLayout {
+                    ForEach(weekdays, id: \.0) { day in
+                        StaffChip(title: day.1, selected: days.contains(day.0)) { if days.contains(day.0) { days.remove(day.0) } else { days.insert(day.0) } }
+                    }
                 }
                 HStack(spacing: 8) {
                     FormField(text: $perDay, label: "دروس في اليوم", keyboard: .numberPad)
@@ -514,7 +516,7 @@ struct BankImportScreen: View {
         let current = programs.first { $0.id == program }
         let questions = parsed?.0 ?? [], bad = parsed?.1 ?? []
         let tfBad = type == "TRUE_FALSE" ? questions.filter { $0.options.count != 2 || WordQuestions.tfValue($0.options[$0.correct]) == nil }.map(\.index) : []
-        FormScreen(title: "أسئلة من ملف Word", subtitle: current?.name, save: "إضافة \(arabicCount(questions.count, one: "سؤال", two: "سؤالين", few: "أسئلة", many: "سؤالًا")) للبنك",
+        FormScreen(title: "أسئلة من ملف Word", subtitle: current?.name, save: questions.isEmpty ? "إضافة الأسئلة للبنك" : "إضافة \(arabicCount(questions.count, one: "سؤال", two: "سؤالين", few: "أسئلة", many: "سؤالًا")) للبنك",
                    valid: program != nil && !questions.isEmpty && tfBad.isEmpty, onSave: save) {
             FormGroup(title: "إلى أين") {
                 PickerField(label: "البرنامج", choices: programChoices(programs), value: program) { program = $0; matn = nil; section = nil }
