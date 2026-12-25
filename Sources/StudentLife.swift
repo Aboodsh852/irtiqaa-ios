@@ -534,6 +534,8 @@ struct StudentChatScreen: View {
     @State private var problem: String?
     private var path: String { apiQuery("/api/messages", ["conversation_id": id]) }
     private var theirs: [JSON] { load.value["messages"].rows.filter { $0["sender_id"].text != session.userID } }
+    /// A plain string: interpolated straight into a label, SwiftUI wraps the name in invisible direction marks.
+    private var blockTitle: String { "حظر " + title }
     /// Only a fellow student can be blocked: a supervisor must always be able to reach the student.
     private var blockable: String? {
         guard withStudent || theirs.contains(where: { $0["sender_role"].text == "STUDENT" }) else { return nil }
@@ -574,7 +576,7 @@ struct StudentChatScreen: View {
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         if let last = theirs.last { Button { reporting = last } label: { Label("الإبلاغ عن آخر رسالة", systemImage: "flag") } }
-                        if blockable != nil { Button(role: .destructive) { blocking = true } label: { Label("حظر \(title)", systemImage: "hand.raised") } }
+                        if blockable != nil { Button(role: .destructive) { blocking = true } label: { Label(blockTitle, systemImage: "hand.raised") } }
                     } label: { Image(systemName: "ellipsis.circle") }.accessibilityLabel("خيارات المحادثة").accessibilityIdentifier("chat.options")
                 }
             }
@@ -582,7 +584,7 @@ struct StudentChatScreen: View {
         .sheet(item: $reporting) { message in
             ReportMessageSheet(name: title, footer: "يصل البلاغ إلى إدارة المنصة وحدها وتراجعه خلال 24 ساعة، ولا يعرف صاحب الرسالة من أبلغ.") { reason, note in report(message, reason, note) }
         }
-        .confirmationDialog("حظر \(title)؟", isPresented: $blocking, titleVisibility: .visible) {
+        .confirmationDialog(blockTitle + "؟", isPresented: $blocking, titleVisibility: .visible) {
             Button("حظر", role: .destructive) { block() }
             Button("إلغاء", role: .cancel) {}
         } message: { Text("تختفي المحادثة ولا تصلك رسائله. يمكنك رفع الحظر من «ملفي الأكاديمي».") }
@@ -606,7 +608,7 @@ struct StudentChatScreen: View {
             Button { UIPasteboard.general.string = m["body"].text } label: { Label("نسخ", systemImage: "doc.on.doc") }
             if !mine {
                 Button { reporting = m } label: { Label("إبلاغ عن الرسالة", systemImage: "flag") }
-                if blockable != nil { Button(role: .destructive) { blocking = true } label: { Label("حظر \(title)", systemImage: "hand.raised") } }
+                if blockable != nil { Button(role: .destructive) { blocking = true } label: { Label(blockTitle, systemImage: "hand.raised") } }
             }
         }
         .frame(maxWidth: .infinity, alignment: mine ? .leading : .trailing).padding(mine ? .trailing : .leading, 44)
