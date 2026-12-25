@@ -1,0 +1,11 @@
+more-large-dark: Passed 4/4
+more-large-light: Passed 4/4
+more-small-dark: Passed 4/4
+more-small-light: Passed 4/4
+
+FAILURES
+none
+
+FAILED AT LEAST ONCE
+none
+build=success device=success test=success

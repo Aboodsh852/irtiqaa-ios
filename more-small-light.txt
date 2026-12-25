@@ -1,0 +1,958 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/Products/Erteqaa_iphonesimulator26.2-arm64.xctestrun -destination "platform=iOS Simulator,id=9BCEBB3C-0C28-41F3-AB47-A863C2F4A483" "-only-testing:ErteqaaUITests/ErteqaaUITests/testStudentMoreAndMotivation" "-only-testing:ErteqaaUITests/ErteqaaUITests/testBatchChannels" "-only-testing:ErteqaaUITests/ErteqaaUITests/testStudentPeopleAndPrograms" "-only-testing:ErteqaaUITests/ErteqaaUITests/testStudySitting" -retry-tests-on-failure -test-iterations 2 -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 -resultBundlePath raw/more-small-light.xcresult
+
+Retrying tests on failure. Running tests repeatedly up to 2 times.
+
+2026-12-25 02:08:41.618 xcodebuild[2919:14252] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/Users/runner/work/irtiqaa-ios/irtiqaa-ios/raw/more-small-light.xcresult
+
+2026-12-25 02:08:41.779 xcodebuild[2919:14252] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 02:08:43.604 xcodebuild[2919:14252] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+2026-12-25 02:08:47.521 xcodebuild[2919:14252] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 02:08:48.627 xcodebuild[2919:14252] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 02:09:44.073407+0000 ErteqaaUITests-Runner[3886:18141] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 02:09:50.121.
+Test Suite 'ErteqaaUITests.xctest' started at 2026-12-25 02:09:50.122.
+Test Suite 'ErteqaaUITests' started at 2026-12-25 02:09:50.122.
+Test Case '-[ErteqaaUITests.ErteqaaUITests testBatchChannels]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-25 02:09:50.124
+    t =     1.01s Set Up
+    t =     1.02s Open org.alerteqaa.student
+    t =     1.02s     Launch org.alerteqaa.student
+2026-12-25 02:09:52.710 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 02:09:52.711 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.64s         Setting up automation session
+    t =    14.58s         Wait for org.alerteqaa.student to idle
+    t =    17.36s Waiting 15.0s for "قناتي" Button to exist
+    t =    18.41s     Checking `Expect predicate `existsNoRetry == 1` for object "قناتي" Button`
+    t =    18.41s         Checking existence of `"قناتي" Button`
+    t =    18.97s Tap "قناتي" Button
+    t =    18.97s     Wait for org.alerteqaa.student to idle
+    t =    18.97s     Find the "قناتي" Button
+    t =    19.27s     Check for interrupting elements affecting "قناتي" Button
+    t =    19.95s     Synthesize event
+    t =    20.44s     Wait for org.alerteqaa.student to idle
+    t =    22.42s Waiting 10.0s for "channel.c1" Button to exist
+    t =    23.48s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.c1" Button`
+    t =    23.48s         Checking existence of `"channel.c1" Button`
+    t =    24.52s Added attachment named '70-channels'
+    t =    24.52s Tap "channel.c1" Button
+    t =    24.52s     Wait for org.alerteqaa.student to idle
+    t =    24.53s     Find the "channel.c1" Button
+    t =    24.60s     Check for interrupting elements affecting "channel.c1" Button
+    t =    24.67s     Synthesize event
+    t =    24.97s     Wait for org.alerteqaa.student to idle
+    t =    25.40s Waiting 5.0s for "channel.terms.agree" Button to exist
+    t =    26.45s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.terms.agree" Button`
+    t =    26.45s         Checking existence of `"channel.terms.agree" Button`
+    t =    27.41s Added attachment named '69-channel-terms'
+    t =    27.41s Tap "channel.terms.agree" Button
+    t =    27.41s     Wait for org.alerteqaa.student to idle
+    t =    27.42s     Find the "channel.terms.agree" Button
+    t =    27.48s     Check for interrupting elements affecting "channel.terms.agree" Button
+    t =    27.51s     Synthesize event
+    t =    27.82s     Wait for org.alerteqaa.student to idle
+    t =    28.75s Waiting 10.0s for "chat.input" Any to exist
+    t =    29.82s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.input" Any`
+    t =    29.82s         Checking existence of `"chat.input" Any`
+    t =    30.06s Waiting 5.0s for Any (First Match) to exist
+    t =    31.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    31.10s         Checking existence of `Any (First Match)`
+    t =    32.07s Added attachment named '71-chat'
+    t =    32.07s Tap "chat.input" Any
+    t =    32.07s     Wait for org.alerteqaa.student to idle
+    t =    32.07s     Find the "chat.input" Any
+    t =    32.18s     Check for interrupting elements affecting "chat.input" TextField
+    t =    32.28s     Synthesize event
+    t =    32.58s     Wait for org.alerteqaa.student to idle
+    t =    34.51s Type 'جزاكم الله خيرًا' into "chat.input" TextField
+    t =    34.51s     Wait for org.alerteqaa.student to idle
+    t =    34.67s     Find the "chat.input" TextField
+    t =    35.05s     Check for interrupting elements affecting "chat.input" TextField
+    t =    35.22s     Synthesize event
+    t =    35.68s     Wait for org.alerteqaa.student to idle
+    t =    35.68s Tap "chat.send" Button
+    t =    35.68s     Wait for org.alerteqaa.student to idle
+    t =    35.68s     Find the "chat.send" Button
+    t =    35.90s     Check for interrupting elements affecting "chat.send" Button
+    t =    36.10s     Synthesize event
+    t =    36.47s     Wait for org.alerteqaa.student to idle
+    t =    36.48s Waiting 5.0s for Any (First Match) to exist
+    t =    37.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.53s         Checking existence of `Any (First Match)`
+    t =    39.00s Added attachment named '72-chat-sent'
+    t =    39.00s Press Any (First Match) for 0.8 seconds
+    t =    39.00s     Wait for org.alerteqaa.student to idle
+    t =    39.01s     Find the Any (First Match)
+    t =    39.95s     Check for interrupting elements affecting "يوسف خالد‏، هل يلزم حفظ المتن كاملًا قبل الاختبار؟ 🤔‏، 2:08 ص" Button
+    t =    40.51s     Synthesize event
+    t =    41.56s     Wait for org.alerteqaa.student to idle
+    t =    42.23s Waiting 5.0s for "إبلاغ عن الرسالة" Button to exist
+    t =    43.29s     Checking `Expect predicate `existsNoRetry == 1` for object "إبلاغ عن الرسالة" Button`
+    t =    43.29s         Checking existence of `"إبلاغ عن الرسالة" Button`
+    t =    43.60s Checking existence of `Any (First Match)`
+    t =    44.78s Added attachment named '74-message-actions'
+    t =    44.78s Tap "إبلاغ عن الرسالة" Button
+    t =    44.78s     Wait for org.alerteqaa.student to idle
+    t =    44.79s     Find the "إبلاغ عن الرسالة" Button
+    t =    45.26s     Check for interrupting elements affecting "إبلاغ عن الرسالة" Button
+    t =    46.14s     Synthesize event
+    t =    46.86s     Wait for org.alerteqaa.student to idle
+    t =    48.22s Waiting 5.0s for "channel.report.send" Button to exist
+    t =    49.30s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.report.send" Button`
+    t =    49.30s         Checking existence of `"channel.report.send" Button`
+    t =    50.91s Added attachment named '75-report'
+    t =    50.91s Tap "إلغاء" Button
+    t =    50.91s     Wait for org.alerteqaa.student to idle
+    t =    50.92s     Find the "إلغاء" Button
+    t =    51.37s     Check for interrupting elements affecting "إلغاء" Button
+    t =    51.68s     Synthesize event
+    t =    52.09s     Wait for org.alerteqaa.student to idle
+    t =    52.91s Tap "chat.header" Button
+    t =    52.91s     Wait for org.alerteqaa.student to idle
+    t =    53.46s     Find the "chat.header" Button
+    t =    53.74s     Check for interrupting elements affecting "chat.header" Button
+    t =    53.88s     Synthesize event
+    t =    54.22s     Wait for org.alerteqaa.student to idle
+    t =    55.32s Waiting 5.0s for "فريق القناة" StaticText to exist
+    t =    56.35s     Checking `Expect predicate `existsNoRetry == 1` for object "فريق القناة" StaticText`
+    t =    56.35s         Checking existence of `"فريق القناة" StaticText`
+    t =    57.39s Added attachment named '73-channel-info'
+    t =    57.39s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testBatchChannels]' passed (58.032 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStudentMoreAndMotivation]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-25 02:10:48.158
+    t =     0.09s Set Up
+    t =     0.09s Open org.alerteqaa.student
+    t =     0.09s     Launch org.alerteqaa.student
+    t =     0.09s         Terminate org.alerteqaa.student:4553
+2026-12-25 02:10:49.328 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 02:10:49.328 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.21s         Setting up automation session
+    t =     4.42s         Wait for org.alerteqaa.student to idle
+    t =     6.07s Waiting 15.0s for "المزيد" Button to exist
+    t =     7.12s     Checking `Expect predicate `existsNoRetry == 1` for object "المزيد" Button`
+    t =     7.12s         Checking existence of `"المزيد" Button`
+    t =     7.38s Waiting 8.0s for "lessons.pulse" Any to exist
+    t =     8.41s     Checking `Expect predicate `existsNoRetry == 1` for object "lessons.pulse" Any`
+    t =     8.41s         Checking existence of `"lessons.pulse" Any`
+    t =     9.54s Added attachment named '13-lessons-home-motivation'
+    t =     9.55s Tap "المزيد" Button
+    t =     9.55s     Wait for org.alerteqaa.student to idle
+    t =     9.55s     Find the "المزيد" Button
+    t =     9.75s     Check for interrupting elements affecting "square.grid.2x2" Button
+    t =     9.86s     Synthesize event
+    t =    10.90s     Wait for org.alerteqaa.student to idle
+    t =    25.41s Waiting 8.0s for "more.motivation" Any to exist
+    t =    26.43s     Checking `Expect predicate `existsNoRetry == 1` for object "more.motivation" Any`
+    t =    26.43s         Checking existence of `"more.motivation" Any`
+    t =    27.52s Added attachment named '41-more'
+    t =    27.52s Tap "more.motivation" Any
+    t =    27.52s     Wait for org.alerteqaa.student to idle
+    t =    27.52s     Find the "more.motivation" Any
+    t =    27.68s     Check for interrupting elements affecting "more.motivation" Button
+    t =    27.77s     Synthesize event
+    t =    28.08s     Wait for org.alerteqaa.student to idle
+    t =    29.00s Waiting 8.0s for "مهام اليوم" StaticText to exist
+    t =    30.00s     Checking `Expect predicate `existsNoRetry == 1` for object "مهام اليوم" StaticText`
+    t =    30.00s         Checking existence of `"مهام اليوم" StaticText`
+    t =    31.47s Added attachment named '42-motivation'
+    t =    31.47s Swipe up Target Application 'org.alerteqaa.student'
+    t =    31.47s     Wait for org.alerteqaa.student to idle
+    t =    31.48s     Find the Target Application 'org.alerteqaa.student'
+    t =    31.91s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    32.35s     Synthesize event
+    t =    32.88s     Wait for org.alerteqaa.student to idle
+    t =    35.24s Added attachment named '43-motivation-today'
+    t =    35.25s Tap "motivation.page.1" Any
+    t =    35.25s     Wait for org.alerteqaa.student to idle
+    t =    35.25s     Find the "motivation.page.1" Any
+    t =    35.43s     Check for interrupting elements affecting "motivation.page.1" Button
+    t =    35.59s     Synthesize event
+    t =    35.95s     Wait for org.alerteqaa.student to idle
+    t =    38.76s Added attachment named '44-motivation-challenges'
+    t =    38.76s Tap "motivation.page.2" Any
+    t =    38.76s     Wait for org.alerteqaa.student to idle
+    t =    38.77s     Find the "motivation.page.2" Any
+    t =    38.98s     Check for interrupting elements affecting "motivation.page.2" Button
+    t =    39.09s     Synthesize event
+    t =    39.40s     Wait for org.alerteqaa.student to idle
+    t =    40.40s Added attachment named '43b-motivation-badges-page'
+    t =    40.41s Tap "motivation.page.3" Any
+    t =    40.41s     Wait for org.alerteqaa.student to idle
+    t =    40.60s     Find the "motivation.page.3" Any
+    t =    40.82s     Check for interrupting elements affecting "motivation.page.3" Button
+    t =    40.95s     Synthesize event
+    t =    41.30s     Wait for org.alerteqaa.student to idle
+    t =    42.49s Added attachment named '43c-motivation-board-page'
+    t =    42.50s Tap Button (Element at index 0)
+    t =    42.50s     Wait for org.alerteqaa.student to idle
+    t =    42.50s     Find the Button (Element at index 0)
+    t =    42.69s     Check for interrupting elements affecting "BackButton" Button
+    t =    42.86s     Synthesize event
+    t =    43.22s     Wait for org.alerteqaa.student to idle
+    t =    44.12s Checking existence of `"more.certificates" Any`
+    t =    44.43s Find the "more.certificates" Any
+    t =    44.72s Find the "more.certificates" Button
+    t =    44.91s Find the Target Application 'org.alerteqaa.student'
+    t =    45.05s Find the "more.certificates" Button
+    t =    45.26s Tap "more.certificates" Button
+    t =    45.26s     Wait for org.alerteqaa.student to idle
+    t =    45.29s     Find the "more.certificates" Button
+    t =    45.52s     Check for interrupting elements affecting "more.certificates" Button
+    t =    45.67s     Synthesize event
+    t =    45.99s     Wait for org.alerteqaa.student to idle
+    t =    46.53s Waiting 8.0s for Any (First Match) to exist
+    t =    47.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.54s         Checking existence of `Any (First Match)`
+    t =    48.65s Added attachment named '4B-certificates'
+    t =    48.66s Tap Button (Element at index 0)
+    t =    48.66s     Wait for org.alerteqaa.student to idle
+    t =    48.66s     Find the Button (Element at index 0)
+    t =    48.74s     Check for interrupting elements affecting "BackButton" Button
+    t =    48.79s     Synthesize event
+    t =    49.13s     Wait for org.alerteqaa.student to idle
+    t =    50.02s Checking existence of `"more.mistakes" Any`
+    t =    50.32s Find the "more.mistakes" Any
+    t =    50.55s Find the "more.mistakes" Button
+    t =    50.77s Find the Target Application 'org.alerteqaa.student'
+    t =    50.88s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    50.88s     Wait for org.alerteqaa.student to idle
+    t =    50.89s     Find the Target Application 'org.alerteqaa.student'
+    t =    50.98s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    51.13s     Synthesize event
+    t =    51.13s         Find the Target Application 'org.alerteqaa.student'
+    t =    51.21s         Find the Target Application 'org.alerteqaa.student'
+    t =    51.31s         Find the Target Application 'org.alerteqaa.student'
+    t =    51.42s         Find the Target Application 'org.alerteqaa.student'
+    t =    51.52s         Find the Target Application 'org.alerteqaa.student'
+    t =    52.45s     Wait for org.alerteqaa.student to idle
+    t =    54.05s Checking existence of `"more.mistakes" Button`
+    t =    54.50s Find the "more.mistakes" Button
+    t =    54.79s Find the "more.mistakes" Button
+    t =    55.06s Find the Target Application 'org.alerteqaa.student'
+    t =    55.19s Find the "more.mistakes" Button
+    t =    55.41s Tap "more.mistakes" Button
+    t =    55.41s     Wait for org.alerteqaa.student to idle
+    t =    55.42s     Find the "more.mistakes" Button
+    t =    55.57s     Check for interrupting elements affecting "more.mistakes" Button
+    t =    55.70s     Synthesize event
+    t =    56.07s     Wait for org.alerteqaa.student to idle
+    t =    56.50s Waiting 8.0s for Any (First Match) to exist
+    t =    57.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    57.55s         Checking existence of `Any (First Match)`
+    t =    58.73s Added attachment named '4C-mistakes'
+    t =    58.74s Tap Button (Element at index 0)
+    t =    58.74s     Wait for org.alerteqaa.student to idle
+    t =    58.74s     Find the Button (Element at index 0)
+    t =    58.84s     Check for interrupting elements affecting "BackButton" Button
+    t =    58.96s     Synthesize event
+    t =    59.30s     Wait for org.alerteqaa.student to idle
+    t =    60.31s Checking existence of `"more.intention" Any`
+    t =    60.77s Find the "more.intention" Any
+    t =    61.18s Find the "more.intention" Button
+    t =    61.46s Find the Target Application 'org.alerteqaa.student'
+    t =    61.58s Find the "more.intention" Button
+    t =    61.83s Tap "more.intention" Button
+    t =    61.83s     Wait for org.alerteqaa.student to idle
+    t =    61.83s     Find the "more.intention" Button
+    t =    62.08s     Check for interrupting elements affecting "more.intention" Button
+    t =    62.26s     Synthesize event
+    t =    62.59s     Wait for org.alerteqaa.student to idle
+    t =    63.13s Waiting 8.0s for Any (First Match) to exist
+    t =    64.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.18s         Checking existence of `Any (First Match)`
+    t =    65.30s Added attachment named '4D-intention'
+    t =    65.30s Tap Button (Element at index 0)
+    t =    65.30s     Wait for org.alerteqaa.student to idle
+    t =    65.31s     Find the Button (Element at index 0)
+    t =    65.45s     Check for interrupting elements affecting "BackButton" Button
+    t =    65.57s     Synthesize event
+    t =    65.96s     Wait for org.alerteqaa.student to idle
+    t =    67.01s Checking existence of `"more.tasbih" Any`
+    t =    67.57s Find the "more.tasbih" Any
+    t =    67.95s Find the "more.tasbih" Button
+    t =    68.32s Find the Target Application 'org.alerteqaa.student'
+    t =    68.47s Find the "more.tasbih" Button
+    t =    68.76s Tap "more.tasbih" Button
+    t =    68.76s     Wait for org.alerteqaa.student to idle
+    t =    68.77s     Find the "more.tasbih" Button
+    t =    69.03s     Check for interrupting elements affecting "more.tasbih" Button
+    t =    69.17s     Synthesize event
+    t =    69.55s     Wait for org.alerteqaa.student to idle
+    t =    70.04s Waiting 8.0s for Any (First Match) to exist
+    t =    71.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    71.10s         Checking existence of `Any (First Match)`
+    t =    71.33s Tap "tasbih.tap" Any
+    t =    71.33s     Wait for org.alerteqaa.student to idle
+    t =    71.34s     Find the "tasbih.tap" Any
+    t =    71.49s     Check for interrupting elements affecting "tasbih.tap" Button
+    t =    71.63s     Synthesize event
+    t =    71.98s     Wait for org.alerteqaa.student to idle
+    t =    72.00s Tap "tasbih.tap" Any
+    t =    72.00s     Wait for org.alerteqaa.student to idle
+    t =    72.06s     Find the "tasbih.tap" Any
+    t =    72.32s     Check for interrupting elements affecting "tasbih.tap" Button
+    t =    72.59s     Synthesize event
+    t =    72.96s     Wait for org.alerteqaa.student to idle
+    t =    72.97s Tap "tasbih.tap" Any
+    t =    72.97s     Wait for org.alerteqaa.student to idle
+    t =    72.99s     Find the "tasbih.tap" Any
+    t =    73.23s     Check for interrupting elements affecting "tasbih.tap" Button
+    t =    73.36s     Synthesize event
+    t =    73.71s     Wait for org.alerteqaa.student to idle
+    t =    73.72s Tap "tasbih.tap" Any
+    t =    73.72s     Wait for org.alerteqaa.student to idle
+    t =    73.77s     Find the "tasbih.tap" Any
+    t =    73.94s     Check for interrupting elements affecting "tasbih.tap" Button
+    t =    74.11s     Synthesize event
+    t =    74.48s     Wait for org.alerteqaa.student to idle
+    t =    74.49s Tap "tasbih.tap" Any
+    t =    74.49s     Wait for org.alerteqaa.student to idle
+    t =    74.50s     Find the "tasbih.tap" Any
+    t =    74.75s     Check for interrupting elements affecting "tasbih.tap" Button
+    t =    74.96s     Synthesize event
+    t =    75.31s     Wait for org.alerteqaa.student to idle
+    t =    76.42s Added attachment named '4E-tasbih'
+    t =    76.42s Tap Button (Element at index 0)
+    t =    76.42s     Wait for org.alerteqaa.student to idle
+    t =    76.43s     Find the Button (Element at index 0)
+    t =    76.53s     Check for interrupting elements affecting "BackButton" Button
+    t =    76.63s     Synthesize event
+    t =    76.98s     Wait for org.alerteqaa.student to idle
+    t =    78.04s Checking existence of `"more.store" Any`
+    t =    78.46s Find the "more.store" Any
+    t =    78.78s Find the "more.store" Button
+    t =    79.02s Find the Target Application 'org.alerteqaa.student'
+    t =    79.16s Find the "more.store" Button
+    t =    79.46s Tap "more.store" Button
+    t =    79.46s     Wait for org.alerteqaa.student to idle
+    t =    79.47s     Find the "more.store" Button
+    t =    79.77s     Check for interrupting elements affecting "more.store" Button
+    t =    79.95s     Synthesize event
+    t =    80.29s     Wait for org.alerteqaa.student to idle
+    t =    80.53s Waiting 8.0s for "رصيدك" StaticText to exist
+    t =    81.57s     Checking `Expect predicate `existsNoRetry == 1` for object "رصيدك" StaticText`
+    t =    81.58s         Checking existence of `"رصيدك" StaticText`
+    t =    82.70s Added attachment named '45-reward-store'
+    t =    82.70s Tap Button (Element at index 0)
+    t =    82.70s     Wait for org.alerteqaa.student to idle
+    t =    82.71s     Find the Button (Element at index 0)
+    t =    82.83s     Check for interrupting elements affecting "BackButton" Button
+    t =    82.94s     Synthesize event
+    t =    83.33s     Wait for org.alerteqaa.student to idle
+    t =    84.25s Checking existence of `"more.weekly" Any`
+    t =    84.84s Find the "more.weekly" Any
+    t =    85.55s Find the "more.weekly" Button
+    t =    85.92s Find the Target Application 'org.alerteqaa.student'
+    t =    86.05s Find the "more.weekly" Button
+    t =    86.31s Tap "more.weekly" Button
+    t =    86.31s     Wait for org.alerteqaa.student to idle
+    t =    86.32s     Find the "more.weekly" Button
+    t =    86.56s     Check for interrupting elements affecting "more.weekly" Button
+    t =    86.74s     Synthesize event
+    t =    87.08s     Wait for org.alerteqaa.student to idle
+    t =    87.70s Waiting 8.0s for "هذا الأسبوع" StaticText to exist
+    t =    88.72s     Checking `Expect predicate `existsNoRetry == 1` for object "هذا الأسبوع" StaticText`
+    t =    88.72s         Checking existence of `"هذا الأسبوع" StaticText`
+    t =    89.81s Added attachment named '46-weekly-plan'
+    t =    89.81s Tap Button (Element at index 0)
+    t =    89.81s     Wait for org.alerteqaa.student to idle
+    t =    89.81s     Find the Button (Element at index 0)
+    t =    89.91s     Check for interrupting elements affecting "BackButton" Button
+    t =    90.01s     Synthesize event
+    t =    90.36s     Wait for org.alerteqaa.student to idle
+    t =    91.31s Checking existence of `"more.downloads" Any`
+    t =    91.63s Find the "more.downloads" Any
+    t =    91.85s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    91.85s     Wait for org.alerteqaa.student to idle
+    t =    91.86s     Find the Target Application 'org.alerteqaa.student'
+    t =    91.98s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    92.11s     Synthesize event
+    t =    92.11s         Find the Target Application 'org.alerteqaa.student'
+    t =    92.21s         Find the Target Application 'org.alerteqaa.student'
+    t =    92.31s         Find the Target Application 'org.alerteqaa.student'
+    t =    92.39s         Find the Target Application 'org.alerteqaa.student'
+    t =    92.53s         Find the Target Application 'org.alerteqaa.student'
+    t =    93.44s     Wait for org.alerteqaa.student to idle
+    t =    95.72s Checking existence of `"more.downloads" Button`
+    t =    96.13s Find the "more.downloads" Button
+    t =    96.39s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    96.39s     Wait for org.alerteqaa.student to idle
+    t =    96.42s     Find the Target Application 'org.alerteqaa.student'
+    t =    96.62s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    96.82s     Synthesize event
+    t =    96.83s         Find the Target Application 'org.alerteqaa.student'
+    t =    96.93s         Find the Target Application 'org.alerteqaa.student'
+    t =    97.05s         Find the Target Application 'org.alerteqaa.student'
+    t =    97.16s         Find the Target Application 'org.alerteqaa.student'
+    t =    97.31s         Find the Target Application 'org.alerteqaa.student'
+    t =    98.31s     Wait for org.alerteqaa.student to idle
+    t =    99.90s Checking existence of `"more.downloads" Button`
+    t =   100.47s Find the "more.downloads" Button
+    t =   100.69s Find the "more.downloads" Button
+    t =   100.86s Find the Target Application 'org.alerteqaa.student'
+    t =   100.98s Find the "more.downloads" Button
+    t =   101.18s Tap "more.downloads" Button
+    t =   101.18s     Wait for org.alerteqaa.student to idle
+    t =   101.18s     Find the "more.downloads" Button
+    t =   101.37s     Check for interrupting elements affecting "more.downloads" Button
+    t =   101.47s     Synthesize event
+    t =   101.79s     Wait for org.alerteqaa.student to idle
+    t =   102.17s Waiting 5.0s for "لا تنزيلات بعد" StaticText to exist
+    t =   103.19s     Checking `Expect predicate `existsNoRetry == 1` for object "لا تنزيلات بعد" StaticText`
+    t =   103.19s         Checking existence of `"لا تنزيلات بعد" StaticText`
+    t =   104.18s Added attachment named '47-downloads'
+    t =   104.18s Tap Button (Element at index 0)
+    t =   104.18s     Wait for org.alerteqaa.student to idle
+    t =   104.54s     Find the Button (Element at index 0)
+    t =   104.62s     Check for interrupting elements affecting "BackButton" Button
+    t =   104.67s     Synthesize event
+    t =   104.99s     Wait for org.alerteqaa.student to idle
+    t =   105.56s Checking existence of `"more.accounts" Any`
+    t =   105.81s Find the "more.accounts" Any
+    t =   106.01s Find the "more.accounts" Button
+    t =   106.19s Find the Target Application 'org.alerteqaa.student'
+    t =   106.34s Find the "more.accounts" Button
+    t =   106.56s Tap "more.accounts" Button
+    t =   106.56s     Wait for org.alerteqaa.student to idle
+    t =   106.56s     Find the "more.accounts" Button
+    t =   106.74s     Check for interrupting elements affecting "more.accounts" Button
+    t =   107.15s     Synthesize event
+    t =   107.48s     Wait for org.alerteqaa.student to idle
+    t =   108.03s Waiting 5.0s for "accounts.add" Any to exist
+    t =   109.07s     Checking `Expect predicate `existsNoRetry == 1` for object "accounts.add" Any`
+    t =   109.07s         Checking existence of `"accounts.add" Any`
+    t =   110.45s Added attachment named '48-accounts'
+    t =   110.45s Tap "تم" Button
+    t =   110.45s     Wait for org.alerteqaa.student to idle
+    t =   110.45s     Find the "تم" Button
+    t =   110.75s     Check for interrupting elements affecting "تم" Button
+    t =   110.88s     Synthesize event
+    t =   111.22s     Wait for org.alerteqaa.student to idle
+    t =   112.59s Checking existence of `"theme.dark" Any`
+    t =   112.75s Find the "theme.dark" Any
+    t =   112.90s Find the "theme.dark" Button
+    t =   113.02s Find the Target Application 'org.alerteqaa.student'
+    t =   113.11s Find the "theme.dark" Button
+    t =   113.23s Tap "theme.dark" Button
+    t =   113.23s     Wait for org.alerteqaa.student to idle
+    t =   113.23s     Find the "theme.dark" Button
+    t =   113.35s     Check for interrupting elements affecting "theme.dark" Button
+    t =   113.43s     Synthesize event
+    t =   113.73s     Wait for org.alerteqaa.student to idle
+    t =   116.73s Added attachment named '49-theme-dark-chosen'
+    t =   116.74s Checking existence of `"theme.system" Any`
+    t =   117.10s Find the "theme.system" Any
+    t =   117.33s Find the "theme.system" Button
+    t =   117.51s Find the Target Application 'org.alerteqaa.student'
+    t =   117.61s Find the "theme.system" Button
+    t =   117.82s Tap "theme.system" Button
+    t =   117.82s     Wait for org.alerteqaa.student to idle
+    t =   117.82s     Find the "theme.system" Button
+    t =   117.98s     Check for interrupting elements affecting "theme.system" Button
+    t =   118.14s     Synthesize event
+    t =   118.45s     Wait for org.alerteqaa.student to idle
+    t =   120.47s Swipe down Target Application 'org.alerteqaa.student'
+    t =   120.48s     Wait for org.alerteqaa.student to idle
+    t =   120.48s     Find the Target Application 'org.alerteqaa.student'
+    t =   120.63s     Check for interrupting elements affecting "الارتقاء" Application
+    t =   120.72s     Synthesize event
+    t =   121.16s     Wait for org.alerteqaa.student to idle
+    t =   123.25s Swipe down Target Application 'org.alerteqaa.student'
+    t =   123.25s     Wait for org.alerteqaa.student to idle
+    t =   123.27s     Find the Target Application 'org.alerteqaa.student'
+    t =   123.69s     Check for interrupting elements affecting "الارتقاء" Application
+    t =   123.95s     Synthesize event
+    t =   124.39s     Wait for org.alerteqaa.student to idle
+    t =   125.47s Checking existence of `"more.garden" Any`
+    t =   125.78s Find the "more.garden" Any
+    t =   126.02s Find the "more.garden" Button
+    t =   126.65s Find the Target Application 'org.alerteqaa.student'
+    t =   126.74s Find the "more.garden" Button
+    t =   126.89s Tap "more.garden" Button
+    t =   126.89s     Wait for org.alerteqaa.student to idle
+    t =   126.90s     Find the "more.garden" Button
+    t =   127.05s     Check for interrupting elements affecting "more.garden" Button
+    t =   127.18s     Synthesize event
+    t =   127.52s     Wait for org.alerteqaa.student to idle
+    t =   128.56s Waiting 8.0s for "garden.screen" Any to exist
+    t =   129.57s     Checking `Expect predicate `existsNoRetry == 1` for object "garden.screen" Any`
+    t =   129.57s         Checking existence of `"garden.screen" Any`
+    t =   160.79s Added attachment named '4A-garden'
+    t =   160.84s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStudentMoreAndMotivation]' passed (161.672 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStudentPeopleAndPrograms]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-25 02:13:29.833
+    t =     0.12s Set Up
+    t =     0.12s Open org.alerteqaa.student
+    t =     0.13s     Launch org.alerteqaa.student
+    t =     0.13s         Terminate org.alerteqaa.student:5767
+2026-12-25 02:13:40.332 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 02:13:40.333 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.11s         Setting up automation session
+    t =    18.64s         Wait for org.alerteqaa.student to idle
+    t =    20.65s Waiting 15.0s for "المزيد" Button to exist
+    t =    21.69s     Checking `Expect predicate `existsNoRetry == 1` for object "المزيد" Button`
+    t =    21.70s         Checking existence of `"المزيد" Button`
+    t =    22.76s Tap "المزيد" Button
+    t =    22.77s     Wait for org.alerteqaa.student to idle
+    t =    22.77s     Find the "المزيد" Button
+    t =    23.03s     Check for interrupting elements affecting "المزيد" Button
+    t =    23.35s     Synthesize event
+    t =    23.76s     Wait for org.alerteqaa.student to idle
+    t =    26.37s Waiting 8.0s for "more.motivation" Any to exist
+    t =    27.42s     Checking `Expect predicate `existsNoRetry == 1` for object "more.motivation" Any`
+    t =    27.42s         Checking existence of `"more.motivation" Any`
+    t =    27.75s Checking existence of `"more.messages" Any`
+    t =    28.02s Find the "more.messages" Any
+    t =    28.33s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    28.33s     Wait for org.alerteqaa.student to idle
+    t =    28.34s     Find the Target Application 'org.alerteqaa.student'
+    t =    28.47s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    28.64s     Synthesize event
+    t =    28.65s         Find the Target Application 'org.alerteqaa.student'
+    t =    28.77s         Find the Target Application 'org.alerteqaa.student'
+    t =    28.89s         Find the Target Application 'org.alerteqaa.student'
+    t =    29.02s         Find the Target Application 'org.alerteqaa.student'
+    t =    29.14s         Find the Target Application 'org.alerteqaa.student'
+    t =    30.04s     Wait for org.alerteqaa.student to idle
+    t =    31.67s Checking existence of `"more.messages" Button`
+    t =    32.11s Find the "more.messages" Button
+    t =    32.48s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    32.48s     Wait for org.alerteqaa.student to idle
+    t =    32.49s     Find the Target Application 'org.alerteqaa.student'
+    t =    32.62s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    32.82s     Synthesize event
+    t =    32.83s         Find the Target Application 'org.alerteqaa.student'
+    t =    32.95s         Find the Target Application 'org.alerteqaa.student'
+    t =    33.10s         Find the Target Application 'org.alerteqaa.student'
+    t =    33.24s         Find the Target Application 'org.alerteqaa.student'
+    t =    33.36s         Find the Target Application 'org.alerteqaa.student'
+    t =    34.32s     Wait for org.alerteqaa.student to idle
+    t =    36.43s Checking existence of `"more.messages" Button`
+    t =    36.79s Find the "more.messages" Button
+    t =    37.11s Find the "more.messages" Button
+    t =    37.40s Find the Target Application 'org.alerteqaa.student'
+    t =    37.52s Find the "more.messages" Button
+    t =    37.77s Tap "more.messages" Any
+    t =    37.77s     Wait for org.alerteqaa.student to idle
+    t =    37.78s     Find the "more.messages" Any
+    t =    38.01s     Check for interrupting elements affecting "more.messages" Button
+    t =    38.28s     Synthesize event
+    t =    38.59s     Wait for org.alerteqaa.student to idle
+    t =    38.78s Waiting 10.0s for Any (First Match) to exist
+    t =    39.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.85s         Checking existence of `Any (First Match)`
+    t =    40.96s Added attachment named '51-messages'
+    t =    40.97s Tap "messages.sc1" Any
+    t =    40.97s     Wait for org.alerteqaa.student to idle
+    t =    40.97s     Find the "messages.sc1" Any
+    t =    41.05s     Check for interrupting elements affecting "messages.sc1" Button
+    t =    41.11s     Synthesize event
+    t =    41.44s     Wait for org.alerteqaa.student to idle
+    t =    43.02s Waiting 4.0s for "channel.terms.agree" Any to exist
+    t =    44.08s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.terms.agree" Any`
+    t =    44.08s         Checking existence of `"channel.terms.agree" Any`
+    t =    44.23s         Capturing element debug description
+    t =    45.08s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.terms.agree" Any`
+    t =    45.08s         Checking existence of `"channel.terms.agree" Any`
+    t =    45.15s         Capturing element debug description
+    t =    46.08s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.terms.agree" Any`
+    t =    46.08s         Checking existence of `"channel.terms.agree" Any`
+    t =    46.13s         Capturing element debug description
+    t =    47.03s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.terms.agree" Any`
+    t =    47.03s         Checking existence of `"channel.terms.agree" Any`
+    t =    47.09s         Capturing element debug description
+    t =    47.09s     Checking existence of `"channel.terms.agree" Any`
+    t =    47.13s Collecting debug information to assist test failure triage
+    t =    47.13s     Requesting snapshot of accessibility hierarchy for app with pid 10611
+    t =    47.23s Waiting 10.0s for Any (First Match) to exist
+    t =    48.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.28s         Checking existence of `Any (First Match)`
+    t =    48.45s Tap "chat.input" Any
+    t =    48.45s     Wait for org.alerteqaa.student to idle
+    t =    48.45s     Find the "chat.input" Any
+    t =    48.49s     Check for interrupting elements affecting "chat.input" TextField
+    t =    48.56s     Synthesize event
+    t =    48.87s     Wait for org.alerteqaa.student to idle
+    t =    49.64s Type 'جزاك الله خيرا' into "chat.input" Any
+    t =    49.64s     Wait for org.alerteqaa.student to idle
+    t =    50.02s     Find the "chat.input" Any
+    t =    50.39s     Check for interrupting elements affecting "chat.input" TextField
+    t =    50.50s     Synthesize event
+    t =    50.95s     Wait for org.alerteqaa.student to idle
+    t =    50.96s Tap "chat.send" Any
+    t =    50.96s     Wait for org.alerteqaa.student to idle
+    t =    51.00s     Find the "chat.send" Any
+    t =    51.18s     Check for interrupting elements affecting "chat.send" Button
+    t =    51.25s     Synthesize event
+    t =    51.57s     Wait for org.alerteqaa.student to idle
+    t =    51.57s Waiting 10.0s for Any (First Match) to exist
+    t =    52.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    52.63s         Checking existence of `Any (First Match)`
+    t =    54.84s Added attachment named '52-chat'
+    t =    54.84s Tap Button (Element at index 0)
+    t =    54.84s     Wait for org.alerteqaa.student to idle
+    t =    54.84s     Find the Button (Element at index 0)
+    t =    54.96s     Check for interrupting elements affecting "BackButton" Button
+    t =    55.04s     Synthesize event
+    t =    55.37s     Wait for org.alerteqaa.student to idle
+    t =    56.16s Tap "messages.sc2" Any
+    t =    56.16s     Wait for org.alerteqaa.student to idle
+    t =    56.21s     Find the "messages.sc2" Any
+    t =    56.36s     Check for interrupting elements affecting "messages.sc2" Button
+    t =    56.44s     Synthesize event
+    t =    56.75s     Wait for org.alerteqaa.student to idle
+    t =    57.76s Waiting 10.0s for Any (First Match) to exist
+    t =    58.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    58.79s         Checking existence of `Any (First Match)`
+    t =    58.97s Tap "chat.options" Button
+    t =    58.97s     Wait for org.alerteqaa.student to idle
+    t =    58.98s     Find the "chat.options" Button
+    t =    59.05s     Check for interrupting elements affecting "chat.options" Button
+    t =    59.11s     Synthesize event
+    t =    59.43s     Wait for org.alerteqaa.student to idle
+    t =    60.87s Waiting 5.0s for "حظر أحمد سالم" Button to exist
+    t =    61.91s     Checking `Expect predicate `existsNoRetry == 1` for object "حظر أحمد سالم" Button`
+    t =    61.91s         Checking existence of `"حظر أحمد سالم" Button`
+    t =    62.86s Added attachment named '52b-chat-options'
+    t =    62.87s Tap "الإبلاغ عن آخر رسالة" Button
+    t =    62.87s     Wait for org.alerteqaa.student to idle
+    t =    62.87s     Find the "الإبلاغ عن آخر رسالة" Button
+    t =    62.96s     Check for interrupting elements affecting "flag" Button
+    t =    63.17s     Synthesize event
+    t =    63.65s     Wait for org.alerteqaa.student to idle
+    t =    65.65s Waiting 5.0s for "محتوى مسيء" Button to exist
+    t =    66.70s     Checking `Expect predicate `existsNoRetry == 1` for object "محتوى مسيء" Button`
+    t =    66.71s         Checking existence of `"محتوى مسيء" Button`
+    t =    66.90s Tap "محتوى مسيء" Button
+    t =    66.90s     Wait for org.alerteqaa.student to idle
+    t =    66.92s     Find the "محتوى مسيء" Button
+    t =    67.06s     Check for interrupting elements affecting "محتوى مسيء" Button
+    t =    67.18s     Synthesize event
+    t =    68.19s     Wait for org.alerteqaa.student to idle
+    t =    68.21s Tap "channel.report.send" Button
+    t =    68.21s     Wait for org.alerteqaa.student to idle
+    t =    68.23s     Find the "channel.report.send" Button
+    t =    68.69s     Check for interrupting elements affecting "channel.report.send" Button
+    t =    68.84s     Synthesize event
+    t =    69.17s     Wait for org.alerteqaa.student to idle
+    t =    70.28s Waiting 10.0s for Any (First Match) to exist
+    t =    71.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    71.31s         Checking existence of `Any (First Match)`
+    t =    72.37s Added attachment named '52c-chat-reported'
+    t =    72.37s Tap "chat.options" Button
+    t =    72.37s     Wait for org.alerteqaa.student to idle
+    t =    72.38s     Find the "chat.options" Button
+    t =    72.50s     Check for interrupting elements affecting "chat.options" Button
+    t =    72.58s     Synthesize event
+    t =    72.93s     Wait for org.alerteqaa.student to idle
+    t =    74.06s Tap "حظر أحمد سالم" Button
+    t =    74.07s     Wait for org.alerteqaa.student to idle
+    t =    74.07s     Find the "حظر أحمد سالم" Button
+    t =    74.20s     Check for interrupting elements affecting "hand.raised" Button
+    t =    74.30s     Synthesize event
+    t =    74.62s     Wait for org.alerteqaa.student to idle
+    t =    77.64s Waiting 5.0s for "حظر" Button to exist
+    t =    78.65s     Checking `Expect predicate `existsNoRetry == 1` for object "حظر" Button`
+    t =    78.66s         Checking existence of `"حظر" Button`
+    t =    78.82s Tap "حظر" Button
+    t =    78.82s     Wait for org.alerteqaa.student to idle
+    t =    78.82s     Find the "حظر" Button
+    t =    78.98s     Check for interrupting elements affecting "حظر" Button
+    t =    79.06s     Synthesize event
+    t =    79.37s     Wait for org.alerteqaa.student to idle
+    t =    79.84s Waiting 6.0s for "messages.new" Any to exist
+    t =    80.88s     Checking `Expect predicate `existsNoRetry == 1` for object "messages.new" Any`
+    t =    80.88s         Checking existence of `"messages.new" Any`
+    t =    80.95s Tap Button (Element at index 0)
+    t =    80.95s     Wait for org.alerteqaa.student to idle
+    t =    80.95s     Find the Button (Element at index 0)
+    t =    81.02s     Check for interrupting elements affecting "BackButton" Button
+    t =    81.07s     Synthesize event
+    t =    81.38s     Wait for org.alerteqaa.student to idle
+    t =    82.29s Checking existence of `"more.study" Any`
+    t =    82.63s Find the "more.study" Any
+    t =    82.89s Find the "more.study" Button
+    t =    83.10s Find the Target Application 'org.alerteqaa.student'
+    t =    83.30s Find the "more.study" Button
+    t =    83.57s Tap "more.study" Any
+    t =    83.57s     Wait for org.alerteqaa.student to idle
+    t =    83.58s     Find the "more.study" Any
+    t =    83.76s     Check for interrupting elements affecting "more.study" Button
+    t =    83.89s     Synthesize event
+    t =    84.21s     Wait for org.alerteqaa.student to idle
+    t =    84.70s Waiting 10.0s for Any (First Match) to exist
+    t =    85.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    85.75s         Checking existence of `Any (First Match)`
+    t =    86.83s Added attachment named '53-study-room'
+    t =    86.83s Checking existence of `"study.peer.u1" Any`
+    t =    86.95s Find the "study.peer.u1" Any
+    t =    87.04s Find the "study.peer.u1" Button
+    t =    87.09s Find the Target Application 'org.alerteqaa.student'
+    t =    87.14s Find the "study.peer.u1" Button
+    t =    87.20s Tap "study.peer.u1" Any
+    t =    87.20s     Wait for org.alerteqaa.student to idle
+    t =    87.20s     Find the "study.peer.u1" Any
+    t =    87.27s     Check for interrupting elements affecting "study.peer.u1" Button
+    t =    87.36s     Synthesize event
+    t =    87.67s     Wait for org.alerteqaa.student to idle
+    t =    87.72s Checking existence of `"study.send" Any`
+    t =    87.94s Find the "study.send" Any
+    t =    88.38s Find the "study.send" Button
+    t =    88.57s Find the Target Application 'org.alerteqaa.student'
+    t =    88.69s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    88.69s     Wait for org.alerteqaa.student to idle
+    t =    88.80s     Find the Target Application 'org.alerteqaa.student'
+    t =    89.05s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    89.18s     Synthesize event
+    t =    89.19s         Find the Target Application 'org.alerteqaa.student'
+    t =    89.28s         Find the Target Application 'org.alerteqaa.student'
+    t =    89.41s         Find the Target Application 'org.alerteqaa.student'
+    t =    89.50s         Find the Target Application 'org.alerteqaa.student'
+    t =    89.59s         Find the Target Application 'org.alerteqaa.student'
+    t =    90.50s     Wait for org.alerteqaa.student to idle
+    t =    90.95s Checking existence of `"study.send" Button`
+    t =    91.21s Find the "study.send" Button
+    t =    91.47s Find the "study.send" Button
+    t =    91.70s Find the Target Application 'org.alerteqaa.student'
+    t =    91.82s Find the "study.send" Button
+    t =    92.04s Find the "study.send" Any
+    t =    93.26s Added attachment named '53b-study-room-chosen'
+    t =    93.26s Tap Button (Element at index 0)
+    t =    93.26s     Wait for org.alerteqaa.student to idle
+    t =    93.26s     Find the Button (Element at index 0)
+    t =    93.77s     Check for interrupting elements affecting "BackButton" Button
+    t =    93.91s     Synthesize event
+    t =    94.25s     Wait for org.alerteqaa.student to idle
+    t =    94.80s Checking existence of `"more.join" Any`
+    t =    95.17s Find the "more.join" Any
+    t =    95.51s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    95.51s     Wait for org.alerteqaa.student to idle
+    t =    95.52s     Find the Target Application 'org.alerteqaa.student'
+    t =    95.73s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    96.07s     Synthesize event
+    t =    96.08s         Find the Target Application 'org.alerteqaa.student'
+    t =    96.26s         Find the Target Application 'org.alerteqaa.student'
+    t =    96.43s         Find the Target Application 'org.alerteqaa.student'
+    t =    96.55s         Find the Target Application 'org.alerteqaa.student'
+    t =    96.71s         Find the Target Application 'org.alerteqaa.student'
+    t =    97.65s     Wait for org.alerteqaa.student to idle
+    t =    99.24s Checking existence of `"more.join" Button`
+    t =    99.77s Find the "more.join" Button
+    t =   100.08s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   100.08s     Wait for org.alerteqaa.student to idle
+    t =   100.09s     Find the Target Application 'org.alerteqaa.student'
+    t =   100.26s     Check for interrupting elements affecting "الارتقاء" Application
+    t =   100.38s     Synthesize event
+    t =   100.40s         Find the Target Application 'org.alerteqaa.student'
+    t =   100.52s         Find the Target Application 'org.alerteqaa.student'
+    t =   100.60s         Find the Target Application 'org.alerteqaa.student'
+    t =   100.70s         Find the Target Application 'org.alerteqaa.student'
+    t =   100.78s         Find the Target Application 'org.alerteqaa.student'
+    t =   101.69s     Wait for org.alerteqaa.student to idle
+    t =   102.13s Checking existence of `"more.join" Button`
+    t =   102.66s Find the "more.join" Button
+    t =   103.01s Find the "more.join" Button
+    t =   103.28s Find the Target Application 'org.alerteqaa.student'
+    t =   103.45s Find the "more.join" Button
+    t =   103.64s Tap "more.join" Any
+    t =   103.64s     Wait for org.alerteqaa.student to idle
+    t =   103.64s     Find the "more.join" Any
+    t =   103.85s     Check for interrupting elements affecting "more.join" Button
+    t =   104.03s     Synthesize event
+    t =   104.36s     Wait for org.alerteqaa.student to idle
+    t =   104.82s Waiting 10.0s for Any (First Match) to exist
+    t =   105.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.86s         Checking existence of `Any (First Match)`
+    t =   107.03s Added attachment named '54-join'
+    t =   107.03s Checking existence of `"برنامج برسوم" StaticText`
+    t =   107.12s Checking existence of `"join.p7" Any`
+    t =   107.20s Find the "join.p7" Any
+    t =   107.36s Find the "join.p7" Button
+    t =   107.45s Find the Target Application 'org.alerteqaa.student'
+    t =   107.53s Find the "join.p7" Button
+    t =   107.62s Tap "join.p7" Any
+    t =   107.62s     Wait for org.alerteqaa.student to idle
+    t =   107.62s     Find the "join.p7" Any
+    t =   107.71s     Check for interrupting elements affecting "join.p7" Button
+    t =   107.82s     Synthesize event
+    t =   108.18s     Wait for org.alerteqaa.student to idle
+    t =   109.54s Waiting 10.0s for Any (First Match) to exist
+    t =   110.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   110.60s         Checking existence of `Any (First Match)`
+    t =   111.73s Added attachment named '55-join-form'
+    t =   111.73s Swipe down Target Application 'org.alerteqaa.student'
+    t =   111.73s     Wait for org.alerteqaa.student to idle
+    t =   111.73s     Find the Target Application 'org.alerteqaa.student'
+    t =   111.82s     Check for interrupting elements affecting "الارتقاء" Application
+    t =   111.91s     Synthesize event
+    t =   112.33s     Wait for org.alerteqaa.student to idle
+    t =   112.94s Waiting 2.0s for "join.send" Any to exist
+    t =   114.00s     Checking `Expect predicate `existsNoRetry == 1` for object "join.send" Any`
+    t =   114.00s         Checking existence of `"join.send" Any`
+    t =   114.05s         Capturing element debug description
+    t =   114.95s     Checking `Expect predicate `existsNoRetry == 1` for object "join.send" Any`
+    t =   114.95s         Checking existence of `"join.send" Any`
+    t =   115.10s         Capturing element debug description
+    t =   115.10s     Checking existence of `"join.send" Any`
+    t =   115.24s Collecting debug information to assist test failure triage
+    t =   115.24s     Requesting snapshot of accessibility hierarchy for app with pid 10611
+    t =   115.35s Tap Button (Element at index 0)
+    t =   115.35s     Wait for org.alerteqaa.student to idle
+    t =   115.36s     Find the Button (Element at index 0)
+    t =   115.44s     Check for interrupting elements affecting "BackButton" Button
+    t =   115.54s     Synthesize event
+    t =   115.88s     Wait for org.alerteqaa.student to idle
+    t =   116.81s Checking existence of `"more.profile" Any`
+    t =   116.95s Find the "more.profile" Any
+    t =   117.12s Find the "more.profile" Button
+    t =   117.27s Find the Target Application 'org.alerteqaa.student'
+    t =   117.36s Find the "more.profile" Button
+    t =   117.52s Tap "more.profile" Any
+    t =   117.52s     Wait for org.alerteqaa.student to idle
+    t =   117.52s     Find the "more.profile" Any
+    t =   117.73s     Check for interrupting elements affecting "more.profile" Button
+    t =   117.86s     Synthesize event
+    t =   118.18s     Wait for org.alerteqaa.student to idle
+    t =   118.47s Checking existence of `"account.edit" Any`
+    t =   119.21s Find the "account.edit" Any
+    t =   119.38s Find the "account.edit" Button
+    t =   119.49s Find the Target Application 'org.alerteqaa.student'
+    t =   119.56s Find the "account.edit" Button
+    t =   119.67s Tap "account.edit" Any
+    t =   119.67s     Wait for org.alerteqaa.student to idle
+    t =   119.67s     Find the "account.edit" Any
+    t =   119.78s     Check for interrupting elements affecting "account.edit" Button
+    t =   119.88s     Synthesize event
+    t =   120.19s     Wait for org.alerteqaa.student to idle
+    t =   120.68s Waiting 10.0s for Any (First Match) to exist
+    t =   121.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   121.71s         Checking existence of `Any (First Match)`
+    t =   122.97s Added attachment named '56-my-data'
+    t =   122.97s Tap Button (Element at index 0)
+    t =   122.97s     Wait for org.alerteqaa.student to idle
+    t =   122.98s     Find the Button (Element at index 0)
+    t =   123.12s     Check for interrupting elements affecting "BackButton" Button
+    t =   123.20s     Synthesize event
+    t =   123.53s     Wait for org.alerteqaa.student to idle
+    t =   123.92s Checking existence of `"program.leave" Any`
+    t =   124.25s Find the "program.leave" Any
+    t =   124.41s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   124.41s     Wait for org.alerteqaa.student to idle
+    t =   124.42s     Find the Target Application 'org.alerteqaa.student'
+    t =   124.51s     Check for interrupting elements affecting "الارتقاء" Application
+    t =   124.60s     Synthesize event
+    t =   124.60s         Find the Target Application 'org.alerteqaa.student'
+    t =   124.67s         Find the Target Application 'org.alerteqaa.student'
+    t =   124.74s         Find the Target Application 'org.alerteqaa.student'
+    t =   124.84s         Find the Target Application 'org.alerteqaa.student'
+    t =   124.94s         Find the Target Application 'org.alerteqaa.student'
+    t =   125.82s     Wait for org.alerteqaa.student to idle
+    t =   127.39s Checking existence of `"program.leave" Button`
+    t =   127.63s Find the "program.leave" Button
+    t =   127.79s Find the "program.leave" Button
+    t =   127.89s Find the Target Application 'org.alerteqaa.student'
+    t =   127.96s Find the "program.leave" Button
+    t =   128.94s Added attachment named '57-my-program'
+    t =   128.94s Tap "program.leave" Any
+    t =   128.94s     Wait for org.alerteqaa.student to idle
+    t =   128.94s     Find the "program.leave" Any
+    t =   129.05s     Check for interrupting elements affecting "program.leave" Button
+    t =   129.13s     Synthesize event
+    t =   129.44s     Wait for org.alerteqaa.student to idle
+    t =   130.06s Waiting 5.0s for Alert (First Match) to exist
+    t =   131.11s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   131.12s         Checking existence of `Alert (First Match)`
+    t =   131.13s Tap "إلغاء" Button
+    t =   131.13s     Wait for org.alerteqaa.student to idle
+    t =   131.14s     Find the "إلغاء" Button
+    t =   131.30s     Check for interrupting elements affecting "إلغاء" Button
+    t =   131.45s     Synthesize event
+    t =   131.88s     Wait for org.alerteqaa.student to idle
+    t =   132.45s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStudentPeopleAndPrograms]' passed (132.875 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStudySitting]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-25 02:15:42.708
+    t =     0.07s Set Up
+    t =     0.07s Open org.alerteqaa.student
+    t =     0.07s     Launch org.alerteqaa.student
+    t =     0.07s         Terminate org.alerteqaa.student:10611
+2026-12-25 02:15:43.927 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 02:15:43.927 xcodebuild[2919:14252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.24s         Setting up automation session
+    t =     4.84s         Wait for org.alerteqaa.student to idle
+    t =     6.61s Waiting 15.0s for "المزيد" Button to exist
+    t =     7.65s     Checking `Expect predicate `existsNoRetry == 1` for object "المزيد" Button`
+    t =     7.65s         Checking existence of `"المزيد" Button`
+    t =     8.19s Tap "المزيد" Button
+    t =     8.19s     Wait for org.alerteqaa.student to idle
+    t =     8.63s     Find the "المزيد" Button
+    t =     8.82s     Check for interrupting elements affecting "square.grid.2x2" Button
+    t =     8.99s     Synthesize event
+    t =     9.32s     Wait for org.alerteqaa.student to idle
+    t =    11.59s Checking existence of `"more.study" Any`
+    t =    11.86s Find the "more.study" Any
+    t =    12.19s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    12.20s     Wait for org.alerteqaa.student to idle
+    t =    12.20s     Find the Target Application 'org.alerteqaa.student'
+    t =    12.30s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    12.41s     Synthesize event
+    t =    12.42s         Find the Target Application 'org.alerteqaa.student'
+    t =    12.51s         Find the Target Application 'org.alerteqaa.student'
+    t =    12.59s         Find the Target Application 'org.alerteqaa.student'
+    t =    12.67s         Find the Target Application 'org.alerteqaa.student'
+    t =    12.75s         Find the Target Application 'org.alerteqaa.student'
+    t =    13.66s     Wait for org.alerteqaa.student to idle
+    t =    15.23s Checking existence of `"more.study" Button`
+    t =    15.45s Find the "more.study" Button
+    t =    15.67s Press Target Application 'org.alerteqaa.student'[0.50, 0.70] for 0.1 seconds, then drag to Target Application 'org.alerteqaa.student'[0.50, 0.40] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    15.67s     Wait for org.alerteqaa.student to idle
+    t =    15.68s     Find the Target Application 'org.alerteqaa.student'
+    t =    15.75s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    15.85s     Synthesize event
+    t =    15.85s         Find the Target Application 'org.alerteqaa.student'
+    t =    15.94s         Find the Target Application 'org.alerteqaa.student'
+    t =    16.01s         Find the Target Application 'org.alerteqaa.student'
+    t =    16.09s         Find the Target Application 'org.alerteqaa.student'
+    t =    16.16s         Find the Target Application 'org.alerteqaa.student'
+    t =    17.04s     Wait for org.alerteqaa.student to idle
+    t =    19.14s Checking existence of `"more.study" Button`
+    t =    19.34s Find the "more.study" Button
+    t =    19.50s Find the "more.study" Button
+    t =    19.64s Find the Target Application 'org.alerteqaa.student'
+    t =    19.70s Find the "more.study" Button
+    t =    19.86s Tap "more.study" Button
+    t =    19.86s     Wait for org.alerteqaa.student to idle
+    t =    19.86s     Find the "more.study" Button
+    t =    20.01s     Check for interrupting elements affecting "more.study" Button
+    t =    20.12s     Synthesize event
+    t =    20.43s     Wait for org.alerteqaa.student to idle
+    t =    20.92s Waiting 10.0s for "جلسة جارية" StaticText to exist
+    t =    21.95s     Checking `Expect predicate `existsNoRetry == 1` for object "جلسة جارية" StaticText`
+    t =    21.95s         Checking existence of `"جلسة جارية" StaticText`
+    t =    22.96s Added attachment named '58-study-sitting'
+    t =    22.96s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStudySitting]' passed (23.233 seconds).
+Test Suite 'ErteqaaUITests' passed at 2026-12-25 02:16:05.941.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 375.812 (375.818) seconds
+Test Suite 'ErteqaaUITests.xctest' passed at 2026-12-25 02:16:05.942.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 375.812 (375.820) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 02:16:05.943.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 375.812 (375.822) seconds
+2026-12-25 02:16:07.151 xcodebuild[2919:14252] [MT] IDETestOperationsObserverDebug: 439.564 elapsed -- Testing started completed.
+2026-12-25 02:16:07.152 xcodebuild[2919:14252] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 02:16:07.152 xcodebuild[2919:14252] [MT] IDETestOperationsObserverDebug: 439.564 sec, +439.563 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/irtiqaa-ios/irtiqaa-ios/raw/more-small-light.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
