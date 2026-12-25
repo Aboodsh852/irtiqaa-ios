@@ -267,7 +267,7 @@ final class ErteqaaUITests: XCTestCase {
         XCTAssertTrue(blocked, "a fellow student can be blocked; shown: " + app.buttons.allElementsBoundByIndex.map(\.label).joined(separator: " | "))
         app.buttons["الإبلاغ عن آخر رسالة"].tap()
         XCTAssertTrue(app.buttons["محتوى مسيء"].waitForExistence(timeout: 5)); app.buttons["محتوى مسيء"].tap()
-        element("channel.report.send").tap()
+        app.buttons["channel.report.send"].firstMatch.tap()
         XCTAssertTrue(shows("وصل بلاغك")); capture("52c-chat-reported")
         app.buttons["chat.options"].firstMatch.tap(); app.buttons["حظر أحمد سالم"].firstMatch.tap()
         XCTAssertTrue(app.buttons["حظر"].firstMatch.waitForExistence(timeout: 5)); app.buttons["حظر"].firstMatch.tap()
