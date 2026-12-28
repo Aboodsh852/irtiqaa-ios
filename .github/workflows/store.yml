@@ -58,9 +58,12 @@ jobs:
         # Export reads what the app asks for (push, app group) from its signature, so an unsigned archive would lose it.
         run: |
           app=out/Erteqaa.xcarchive/Products/Applications/Erteqaa.app
+          # codesign reads only plain XML as plutil writes it.
           sed 's/\$(APS_ENVIRONMENT)/production/' Erteqaa.entitlements > out/app.entitlements
+          cp Widget/ErteqaaWidget.entitlements out/widget.entitlements
+          plutil -convert xml1 out/app.entitlements out/widget.entitlements
           find "$app/Frameworks" -maxdepth 1 -mindepth 1 -exec codesign --force --sign - {} \; 2>/dev/null || true
-          codesign --force --sign - --entitlements Widget/ErteqaaWidget.entitlements "$app/PlugIns/ErteqaaWidget.appex"
+          codesign --force --sign - --entitlements out/widget.entitlements "$app/PlugIns/ErteqaaWidget.appex"
           codesign --force --sign - --entitlements out/app.entitlements "$app"
           codesign -d --entitlements - --xml "$app" 2>/dev/null | plutil -p -
       - name: Sign for the store, check, and send to TestFlight
