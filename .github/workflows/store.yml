@@ -1,0 +1,86 @@
+# Build the store version, sign it and send it to TestFlight. It never submits the app for review.
+# Starts only by hand (Run workflow) or from a tag named store-*, which only the owner can push.
+# The signed app is never kept as an artifact: artifacts of a public repository can be downloaded by others.
+name: store
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number (a whole number, higher than the last one sent; empty = the one in project.yml)
+        required: false
+        default: ''
+      upload:
+        description: Send to TestFlight (off = only build, sign and check)
+        type: boolean
+        default: true
+  push:
+    tags: ['store-*']
+permissions:
+  contents: read
+concurrency:
+  group: store
+  cancel-in-progress: false
+jobs:
+  store:
+    if: ${{ github.repository_owner == github.actor }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      BUILD: ${{ inputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Check that the settings are there
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          for n in KEY KEY_ID ISSUER TEAM; do [ -n "${!n}" ] || { echo "::error::setting missing: $n"; exit 1; }; done
+          case "$BUILD" in *[!0-9]*) echo "::error::the build number must be a whole number"; exit 1;; esac
+      - name: Archive without signing
+        env:
+          GOOGLE_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO }}
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)/Contents/Developer"; xcodebuild -version
+          brew install xcodegen > /dev/null; mkdir -p out
+          # Instant push needs Firebase's settings file; without it the app falls back to its background check.
+          if [ -n "$GOOGLE_PLIST" ]; then printf '%s' "$GOOGLE_PLIST" > Resources/GoogleService-Info.plist; plutil -lint Resources/GoogleService-Info.plist; else echo "::warning::no GOOGLE_SERVICE_INFO: instant push stays off"; fi
+          python3 ci/with_push.py && xcodegen generate --quiet --spec project-push.yml
+          status=0
+          xcodebuild archive -project Erteqaa.xcodeproj -scheme Erteqaa -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath out/Erteqaa.xcarchive -derivedDataPath build/Store CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            ${BUILD:+CURRENT_PROJECT_VERSION=$BUILD} -quiet > out/archive.txt 2>&1 || status=$?
+          grep -E "error: " out/archive.txt | sort -u | sed "s#$PWD/##g" | head -60
+          exit $status
+      - name: Write the permissions into the archive
+        # Export reads what the app asks for (push, app group) from its signature, so an unsigned archive would lose it.
+        run: |
+          app=out/Erteqaa.xcarchive/Products/Applications/Erteqaa.app
+          sed 's/\$(APS_ENVIRONMENT)/production/' Erteqaa.entitlements > out/app.entitlements
+          find "$app/Frameworks" -maxdepth 1 -mindepth 1 -exec codesign --force --sign - {} \; 2>/dev/null || true
+          codesign --force --sign - --entitlements Widget/ErteqaaWidget.entitlements "$app/PlugIns/ErteqaaWidget.appex"
+          codesign --force --sign - --entitlements out/app.entitlements "$app"
+          codesign -d --entitlements - --xml "$app" 2>/dev/null | plutil -p -
+      - name: Sign for the store, check, and send to TestFlight
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          UPLOAD: ${{ github.event_name == 'push' || inputs.upload }}
+        run: |
+          keys="$HOME/.appstoreconnect/private_keys"; mkdir -p "$keys"; trap 'rm -rf "$keys"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > "$keys/AuthKey_$KEY_ID.p8")
+          python3 - <<'PY'
+          import os, plistlib
+          plistlib.dump({"method": "app-store-connect", "destination": "export", "signingStyle": "automatic", "teamID": os.environ["TEAM"],
+                         "uploadSymbols": True, "manageAppVersionAndBuildNumber": False}, open("out/export.plist", "wb"))
+          PY
+          xcodebuild -exportArchive -archivePath out/Erteqaa.xcarchive -exportPath out/store -exportOptionsPlist out/export.plist \
+            -allowProvisioningUpdates -authenticationKeyPath "$keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+          ipa=$(ls out/store/*.ipa); mkdir -p out/open; unzip -q "$ipa" -d out/open
+          python3 ci/check_store.py out/open/Payload/Erteqaa.app
+          [ "$UPLOAD" = true ] || { echo "signed and checked; not sent"; exit 0; }
+          xcrun altool --upload-app -t ios -f "$ipa" --apiKey "$KEY_ID" --apiIssuer "$ISSUER"
