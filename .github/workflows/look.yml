@@ -1,0 +1,21 @@
+# Asks App Store Connect how the app stands: its versions, and where the review is. Changes nothing.
+name: look
+on: { push: { branches: ['look/**'] } }
+permissions: {}
+jobs:
+  look:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look
+        env: { P8: '${{ secrets.ASC_KEY_P8 }}', KEY: '${{ vars.ASC_KEY_ID }}', ISSUER: '${{ vars.ASC_ISSUER_ID }}', BUNDLE: org.alerteqaa.student }
+        run: mkdir res; set -o pipefail; python3 store.py look 2>&1 | tee res/result.txt
+      - name: Send back through git
+        if: ${{ !cancelled() }}
+        env: { TOKEN: '${{ github.token }}' }
+        run: |
+          cd res; git init -q -b out; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A -f; git commit -qm "${{ github.sha }} ${{ job.status }}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" out:refs/heads/look-result
