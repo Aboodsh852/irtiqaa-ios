@@ -1,5 +1,5 @@
 """Last look at the signed app before it is sent: signature, permissions and version of the app and its widget."""
-import plistlib, subprocess, sys
+import os, plistlib, subprocess, sys
 
 GROUP = "group.org.alerteqaa.student"
 
@@ -28,12 +28,21 @@ def problems(app_rights, widget_rights, app_info, widget_info):
     return found
 
 
+def push_problems(settings):
+    """Without Firebase's settings file instant push stays off, and nothing in the app says so."""
+    if settings is None:
+        return ["GoogleService-Info.plist is missing: instant push would be off"]
+    return [] if settings.get("BUNDLE_ID") == "org.alerteqaa.student" else ["GoogleService-Info.plist belongs to another app"]
+
+
 if __name__ == "__main__":
     app = sys.argv[1]
     widget = app + "/PlugIns/ErteqaaWidget.appex"
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
     infos = [plistlib.load(open(p + "/Info.plist", "rb")) for p in (app, widget)]
     bad = problems(entitlements(app), entitlements(widget), *infos)
+    google = app + "/GoogleService-Info.plist"
+    bad += push_problems(plistlib.load(open(google, "rb")) if os.path.exists(google) else None)
     for line in bad:
         print("::error::" + line)
     print("version", infos[0]["CFBundleShortVersionString"], "build", infos[0]["CFBundleVersion"])

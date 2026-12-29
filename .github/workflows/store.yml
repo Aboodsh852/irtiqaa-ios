@@ -36,8 +36,9 @@ jobs:
           KEY_ID: ${{ vars.ASC_KEY_ID }}
           ISSUER: ${{ vars.ASC_ISSUER_ID }}
           TEAM: ${{ vars.APPLE_TEAM_ID }}
+          GOOGLE: ${{ secrets.GOOGLE_SERVICE_INFO }}
         run: |
-          for n in KEY KEY_ID ISSUER TEAM; do [ -n "${!n}" ] || { echo "::error::setting missing: $n"; exit 1; }; done
+          for n in KEY KEY_ID ISSUER TEAM GOOGLE; do [ -n "${!n}" ] || { echo "::error::setting missing: $n"; exit 1; }; done
           case "$BUILD" in *[!0-9]*) echo "::error::the build number must be a whole number"; exit 1;; esac
       - name: Archive without signing
         env:
@@ -45,8 +46,8 @@ jobs:
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)/Contents/Developer"; xcodebuild -version
           brew install xcodegen > /dev/null; mkdir -p out
-          # Instant push needs Firebase's settings file; without it the app falls back to its background check.
-          if [ -n "$GOOGLE_PLIST" ]; then printf '%s' "$GOOGLE_PLIST" > Resources/GoogleService-Info.plist; plutil -lint Resources/GoogleService-Info.plist; else echo "::warning::no GOOGLE_SERVICE_INFO: instant push stays off"; fi
+          # Instant push needs Firebase's settings file, which is never kept in the repository.
+          printf '%s' "$GOOGLE_PLIST" > Resources/GoogleService-Info.plist; plutil -lint Resources/GoogleService-Info.plist
           python3 ci/with_push.py && xcodegen generate --quiet --spec project-push.yml
           status=0
           xcodebuild archive -project Erteqaa.xcodeproj -scheme Erteqaa -configuration Release -destination 'generic/platform=iOS' \
