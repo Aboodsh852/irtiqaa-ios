@@ -1,0 +1,438 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/Products/Erteqaa_iphonesimulator26.2-arm64.xctestrun -destination "platform=iOS Simulator,id=9BCEBB3C-0C28-41F3-AB47-A863C2F4A483" "-only-testing:ErteqaaUITests/ErteqaaUITests/testTakingAQuiz" "-only-testing:ErteqaaUITests/ErteqaaUITests/testIntroductionPages" "-only-testing:ErteqaaUITests/ErteqaaUITests/testNativeLogin" "-only-testing:ErteqaaUITests/ErteqaaUITests/testNativeStudentJourney" "-only-testing:ErteqaaUITests/ErteqaaUITests/testScreenshotsOfDetails" "-only-testing:ErteqaaUITests/ErteqaaUITests/testCompletedLessonContinuesForwardAndFiltersWork" -retry-tests-on-failure -test-iterations 2 -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 -resultBundlePath raw/student-small-dark.xcresult
+
+Retrying tests on failure. Running tests repeatedly up to 2 times.
+
+2026-12-29 13:30:56.836 xcodebuild[11913:39972] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/Users/runner/work/irtiqaa-ios/irtiqaa-ios/raw/student-small-dark.xcresult
+
+2026-12-29 13:30:56.854 xcodebuild[11913:39972] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+2026-12-29 13:30:59.575 xcodebuild[11913:39972] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-29 13:31:55.597597+0000 ErteqaaUITests-Runner[13622:44566] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 13:31:57.872.
+Test Suite 'ErteqaaUITests.xctest' started at 2026-12-29 13:31:57.875.
+2026-12-29 13:32:00.264 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:32:00.264 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: no debugger version
+Test Suite 'ErteqaaUITests' started at 2026-12-29 13:31:57.875.
+Test Case '-[ErteqaaUITests.ErteqaaUITests testCompletedLessonContinuesForwardAndFiltersWork]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:31:57.879
+    t =     0.31s Set Up
+    t =     0.32s Open org.alerteqaa.student
+    t =     0.32s     Launch org.alerteqaa.student
+    t =     9.63s         Setting up automation session
+    t =    12.60s         Wait for org.alerteqaa.student to idle
+    t =    16.45s Waiting 15.0s for "lessons.continue" Button to exist
+    t =    17.49s     Checking `Expect predicate `existsNoRetry == 1` for object "lessons.continue" Button`
+    t =    17.52s         Checking existence of `"lessons.continue" Button`
+    t =    18.65s Find the "lessons.filter.complete" Button
+    t =    19.16s Swipe up Target Application 'org.alerteqaa.student'
+    t =    19.16s     Wait for org.alerteqaa.student to idle
+    t =    19.53s     Find the Target Application 'org.alerteqaa.student'
+    t =    19.71s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    19.89s     Synthesize event
+    t =    20.36s     Wait for org.alerteqaa.student to idle
+    t =    22.48s Find the "lessons.filter.complete" Button
+    t =    22.93s Tap "lessons.filter.complete" Button
+    t =    22.93s     Wait for org.alerteqaa.student to idle
+    t =    22.93s     Find the "lessons.filter.complete" Button
+    t =    23.15s     Check for interrupting elements affecting "lessons.filter.complete" Button
+    t =    23.29s     Synthesize event
+    t =    23.60s     Wait for org.alerteqaa.student to idle
+    t =    23.63s Waiting 5.0s for "lesson.ui-lesson-2" Button to exist
+    t =    24.69s     Checking `Expect predicate `existsNoRetry == 1` for object "lesson.ui-lesson-2" Button`
+    t =    24.69s         Checking existence of `"lesson.ui-lesson-2" Button`
+    t =    25.74s Added attachment named '60-lesson-filters'
+    t =    25.74s Tap "lesson.ui-lesson-2" Button
+    t =    25.74s     Wait for org.alerteqaa.student to idle
+    t =    25.75s     Find the "lesson.ui-lesson-2" Button
+    t =    25.83s     Check for interrupting elements affecting "lesson.ui-lesson-2" Button
+    t =    25.91s     Synthesize event
+    t =    26.23s     Wait for org.alerteqaa.student to idle
+    t =    26.95s Waiting 5.0s for "أحسنت، اكتمل الدرس" StaticText to exist
+    t =    27.98s     Checking `Expect predicate `existsNoRetry == 1` for object "أحسنت، اكتمل الدرس" StaticText`
+    t =    27.99s         Checking existence of `"أحسنت، اكتمل الدرس" StaticText`
+    t =    28.15s Find the "lesson.next" Button
+    t =    29.12s Added attachment named '61-next-lesson'
+    t =    29.12s Tap "lesson.next" Button
+    t =    29.12s     Wait for org.alerteqaa.student to idle
+    t =    29.13s     Find the "lesson.next" Button
+    t =    29.18s     Check for interrupting elements affecting "lesson.next" Button
+    t =    29.23s     Synthesize event
+    t =    29.54s     Wait for org.alerteqaa.student to idle
+    t =    29.55s Waiting 5.0s for "التسميع" StaticText to exist
+    t =    30.58s     Checking `Expect predicate `existsNoRetry == 1` for object "التسميع" StaticText`
+    t =    30.59s         Checking existence of `"التسميع" StaticText`
+    t =    30.69s Checking existence of `"ثمرة العلم والعمل" StaticText`
+    t =    31.66s Added attachment named '62-lesson-voice'
+    t =    31.66s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testCompletedLessonContinuesForwardAndFiltersWork]' passed (31.928 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testIntroductionPages]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:32:29.809
+    t =     0.04s Set Up
+    t =     0.04s Open org.alerteqaa.student
+    t =     0.04s     Launch org.alerteqaa.student
+    t =     0.04s         Terminate org.alerteqaa.student:15150
+2026-12-29 13:32:30.934 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:32:30.956 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.81s         Setting up automation session
+    t =     4.48s         Wait for org.alerteqaa.student to idle
+    t =     6.06s Waiting 15.0s for "intro.next" Button to exist
+    t =     7.08s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.next" Button`
+    t =     7.08s         Checking existence of `"intro.next" Button`
+    t =     7.30s Checking existence of `"أهلًا بك في الارتقاء" StaticText`
+    t =     8.25s Added attachment named '00-intro-1'
+    t =     8.25s Tap "intro.next" Button
+    t =     8.25s     Wait for org.alerteqaa.student to idle
+    t =     8.26s     Find the "intro.next" Button
+    t =     8.36s     Check for interrupting elements affecting "intro.next" Button
+    t =     8.50s     Synthesize event
+    t =     9.07s     Wait for org.alerteqaa.student to idle
+    t =     9.09s Waiting 5.0s for "دروسك خطوة بخطوة" StaticText to exist
+    t =    10.12s     Checking `Expect predicate `existsNoRetry == 1` for object "دروسك خطوة بخطوة" StaticText`
+    t =    10.13s         Checking existence of `"دروسك خطوة بخطوة" StaticText`
+    t =    11.09s Added attachment named '00-intro-2'
+    t =    11.09s Tap "intro.next" Button
+    t =    11.09s     Wait for org.alerteqaa.student to idle
+    t =    11.10s     Find the "intro.next" Button
+    t =    11.42s     Check for interrupting elements affecting "intro.next" Button
+    t =    11.50s     Synthesize event
+    t =    11.82s     Wait for org.alerteqaa.student to idle
+    t =    11.82s Waiting 5.0s for "لا يفوتك شيء" StaticText to exist
+    t =    12.87s     Checking `Expect predicate `existsNoRetry == 1` for object "لا يفوتك شيء" StaticText`
+    t =    12.87s         Checking existence of `"لا يفوتك شيء" StaticText`
+    t =    13.82s Added attachment named '00-intro-3'
+    t =    13.82s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testIntroductionPages]' passed (14.061 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testNativeLogin]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:32:43.871
+    t =     0.04s Set Up
+    t =     0.04s Open org.alerteqaa.student
+    t =     0.04s     Launch org.alerteqaa.student
+    t =     0.04s         Terminate org.alerteqaa.student:16099
+2026-12-29 13:32:44.934 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:32:44.935 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.73s         Setting up automation session
+    t =     6.35s         Wait for org.alerteqaa.student to idle
+    t =     8.41s Waiting 15.0s for "login.email" TextField to exist
+    t =     9.48s     Checking `Expect predicate `existsNoRetry == 1` for object "login.email" TextField`
+    t =     9.48s         Checking existence of `"login.email" TextField`
+    t =     9.64s Checking existence of `"login.password" SecureTextField`
+    t =     9.68s Find the "login.submit" Button
+    t =     9.71s Get number of matches for: Descendants matching type WebView
+    t =    10.64s Added attachment named '01-login'
+    t =    10.64s Tap "login.forgot" Button
+    t =    10.64s     Wait for org.alerteqaa.student to idle
+    t =    10.65s     Find the "login.forgot" Button
+    t =    10.68s     Check for interrupting elements affecting "login.forgot" Button
+    t =    10.74s     Synthesize event
+    t =    11.05s     Wait for org.alerteqaa.student to idle
+    t =    11.66s Waiting 5.0s for "استعادة كلمة المرور" StaticText to exist
+    t =    12.72s     Checking `Expect predicate `existsNoRetry == 1` for object "استعادة كلمة المرور" StaticText`
+    t =    12.72s         Checking existence of `"استعادة كلمة المرور" StaticText`
+    t =    13.83s Added attachment named '02-forgot-password'
+    t =    13.83s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testNativeLogin]' passed (14.075 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testNativeStudentJourney]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:32:57.946
+    t =     0.04s Set Up
+    t =     0.04s Open org.alerteqaa.student
+    t =     0.04s     Launch org.alerteqaa.student
+    t =     0.04s         Terminate org.alerteqaa.student:16540
+2026-12-29 13:32:59.002 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:32:59.003 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.86s         Setting up automation session
+    t =     4.21s         Wait for org.alerteqaa.student to idle
+    t =     5.82s Waiting 15.0s for "الدروس" Button to exist
+    t =     6.87s     Checking `Expect predicate `existsNoRetry == 1` for object "الدروس" Button`
+    t =     6.88s         Checking existence of `"الدروس" Button`
+    t =     7.46s Get number of matches for: Descendants matching type Button
+    t =     7.60s Waiting 5.0s for "lessons.continue" Button to exist
+    t =     8.65s     Checking `Expect predicate `existsNoRetry == 1` for object "lessons.continue" Button`
+    t =     8.65s         Checking existence of `"lessons.continue" Button`
+    t =     9.79s Added attachment named '10-lessons'
+    t =     9.79s Find the "lessons.order" Button
+    t =    10.05s Swipe up Target Application 'org.alerteqaa.student'
+    t =    10.05s     Wait for org.alerteqaa.student to idle
+    t =    10.06s     Find the Target Application 'org.alerteqaa.student'
+    t =    10.19s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    10.29s     Synthesize event
+    t =    10.74s     Wait for org.alerteqaa.student to idle
+    t =    12.97s Find the "lessons.order" Button
+    t =    13.51s Tap "lessons.order" Button
+    t =    13.51s     Wait for org.alerteqaa.student to idle
+    t =    13.51s     Find the "lessons.order" Button
+    t =    13.73s     Check for interrupting elements affecting "lessons.order" Button
+    t =    13.87s     Synthesize event
+    t =    14.20s     Wait for org.alerteqaa.student to idle
+    t =    15.84s Waiting 5.0s for "حسب المتن" Button to exist
+    t =    16.87s     Checking `Expect predicate `existsNoRetry == 1` for object "حسب المتن" Button`
+    t =    16.87s         Checking existence of `"حسب المتن" Button`
+    t =    18.03s Added attachment named '11-lessons-order-menu'
+    t =    18.03s Tap "حسب المتن" Button
+    t =    18.03s     Wait for org.alerteqaa.student to idle
+    t =    18.04s     Find the "حسب المتن" Button
+    t =    18.21s     Check for interrupting elements affecting "حسب المتن" Button
+    t =    18.38s     Synthesize event
+    t =    18.69s     Wait for org.alerteqaa.student to idle
+    t =    21.24s Added attachment named '12-lessons-by-matn'
+    t =    21.24s Tap "الاختبارات" Button
+    t =    21.24s     Wait for org.alerteqaa.student to idle
+    t =    21.25s     Find the "الاختبارات" Button
+    t =    21.46s     Check for interrupting elements affecting "checkmark.seal" Button
+    t =    21.55s     Synthesize event
+    t =    21.89s     Wait for org.alerteqaa.student to idle
+    t =    23.31s Waiting 5.0s for "اختبار آداب طلب العلم" StaticText to exist
+    t =    24.35s     Checking `Expect predicate `existsNoRetry == 1` for object "اختبار آداب طلب العلم" StaticText`
+    t =    24.35s         Checking existence of `"اختبار آداب طلب العلم" StaticText`
+    t =    25.31s Added attachment named '20-quizzes'
+    t =    25.32s Tap "الإشعارات" Button
+    t =    25.32s     Wait for org.alerteqaa.student to idle
+    t =    25.33s     Find the "الإشعارات" Button
+    t =    25.40s     Check for interrupting elements affecting "bell" Button
+    t =    25.50s     Synthesize event
+    t =    25.82s     Wait for org.alerteqaa.student to idle
+    t =    27.59s Waiting 5.0s for "أهلًا بك في رحلة الارتقاء" StaticText to exist
+    t =    28.61s     Checking `Expect predicate `existsNoRetry == 1` for object "أهلًا بك في رحلة الارتقاء" StaticText`
+    t =    28.61s         Checking existence of `"أهلًا بك في رحلة الارتقاء" StaticText`
+    t =    29.61s Added attachment named '30-notifications'
+    t =    29.61s Tap "المزيد" Button
+    t =    29.61s     Wait for org.alerteqaa.student to idle
+    t =    29.62s     Find the "المزيد" Button
+    t =    29.73s     Check for interrupting elements affecting "square.grid.2x2" Button
+    t =    29.80s     Synthesize event
+    t =    30.13s     Wait for org.alerteqaa.student to idle
+    t =    32.53s Waiting 5.0s for "more.profile" Button to exist
+    t =    33.54s     Checking `Expect predicate `existsNoRetry == 1` for object "more.profile" Button`
+    t =    33.54s         Checking existence of `"more.profile" Button`
+    t =    34.77s Added attachment named '40-more'
+    t =    34.77s Find the "more.profile" Button
+    t =    35.02s Swipe up Target Application 'org.alerteqaa.student'
+    t =    35.02s     Wait for org.alerteqaa.student to idle
+    t =    35.02s     Find the Target Application 'org.alerteqaa.student'
+    t =    35.12s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    35.30s     Synthesize event
+    t =    35.74s     Wait for org.alerteqaa.student to idle
+    t =    38.04s Find the "more.profile" Button
+    t =    38.59s Swipe up Target Application 'org.alerteqaa.student'
+    t =    38.59s     Wait for org.alerteqaa.student to idle
+    t =    38.60s     Find the Target Application 'org.alerteqaa.student'
+    t =    38.73s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    38.88s     Synthesize event
+    t =    39.31s     Wait for org.alerteqaa.student to idle
+    t =    41.34s Find the "more.profile" Button
+    t =    41.71s Tap "more.profile" Button
+    t =    41.71s     Wait for org.alerteqaa.student to idle
+    t =    41.72s     Find the "more.profile" Button
+    t =    41.91s     Check for interrupting elements affecting "more.profile" Button
+    t =    42.06s     Synthesize event
+    t =    42.39s     Wait for org.alerteqaa.student to idle
+    t =    43.18s Waiting 5.0s for "بياناتي" StaticText to exist
+    t =    44.18s     Checking `Expect predicate `existsNoRetry == 1` for object "بياناتي" StaticText`
+    t =    44.18s         Checking existence of `"بياناتي" StaticText`
+    t =    45.24s Added attachment named '40-account'
+    t =    45.24s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testNativeStudentJourney]' passed (45.531 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testScreenshotsOfDetails]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:33:43.477
+    t =     0.04s Set Up
+    t =     0.04s Open org.alerteqaa.student
+    t =     0.04s     Launch org.alerteqaa.student
+    t =     0.04s         Terminate org.alerteqaa.student:16828
+2026-12-29 13:33:44.535 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:33:44.535 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.15s         Setting up automation session
+    t =     4.20s         Wait for org.alerteqaa.student to idle
+    t =     5.92s Waiting 15.0s for "lessons.continue" Button to exist
+    t =     6.97s     Checking `Expect predicate `existsNoRetry == 1` for object "lessons.continue" Button`
+    t =     6.97s         Checking existence of `"lessons.continue" Button`
+    t =     7.54s Tap "lessons.continue" Button
+    t =     7.54s     Wait for org.alerteqaa.student to idle
+    t =     7.54s     Find the "lessons.continue" Button
+    t =     7.75s     Check for interrupting elements affecting "lessons.continue" Button
+    t =     7.86s     Synthesize event
+    t =     8.20s     Wait for org.alerteqaa.student to idle
+    t =     8.64s Waiting 5.0s for "ملحق الدرس" StaticText to exist
+    t =     9.65s     Checking `Expect predicate `existsNoRetry == 1` for object "ملحق الدرس" StaticText`
+    t =     9.65s         Checking existence of `"ملحق الدرس" StaticText`
+    t =     9.77s Checking existence of `"lesson.complete.pdf_done" Button`
+    t =     9.83s Checking existence of `"lesson.footer.next" Button`
+    t =    10.81s Added attachment named '50-lesson-reading'
+    t =    10.81s Tap "stage.media" Button
+    t =    10.81s     Wait for org.alerteqaa.student to idle
+    t =    10.82s     Find the "stage.media" Button
+    t =    10.95s     Check for interrupting elements affecting "stage.media" Button
+    t =    11.07s     Synthesize event
+    t =    11.38s     Wait for org.alerteqaa.student to idle
+    t =    12.70s Waiting 5.0s for "ابدأ بالمحتوى" StaticText to exist
+    t =    13.70s     Checking `Expect predicate `existsNoRetry == 1` for object "ابدأ بالمحتوى" StaticText`
+    t =    13.70s         Checking existence of `"ابدأ بالمحتوى" StaticText`
+    t =    13.82s Checking existence of `"اعتُمدت المشاهدة" StaticText`
+    t =    17.82s Added attachment named '51-lesson-youtube'
+    t =    17.83s Tap "stage.questions" Button
+    t =    17.83s     Wait for org.alerteqaa.student to idle
+    t =    17.83s     Find the "stage.questions" Button
+    t =    18.18s     Check for interrupting elements affecting "stage.questions" Button
+    t =    18.32s     Synthesize event
+    t =    18.66s     Wait for org.alerteqaa.student to idle
+    t =    18.67s Waiting 5.0s for "لا يلزمك كتابة سؤال" StaticText to exist
+    t =    19.73s     Checking `Expect predicate `existsNoRetry == 1` for object "لا يلزمك كتابة سؤال" StaticText`
+    t =    19.74s         Checking existence of `"لا يلزمك كتابة سؤال" StaticText`
+    t =    20.94s Added attachment named '52-lesson-question'
+    t =    20.94s Tap "stage.finish" Button
+    t =    20.94s     Wait for org.alerteqaa.student to idle
+    t =    20.94s     Find the "stage.finish" Button
+    t =    21.02s     Check for interrupting elements affecting "stage.finish" Button
+    t =    21.12s     Synthesize event
+    t =    21.44s     Wait for org.alerteqaa.student to idle
+    t =    21.45s Waiting 5.0s for "بقيت خطوات قليلة" StaticText to exist
+    t =    22.50s     Checking `Expect predicate `existsNoRetry == 1` for object "بقيت خطوات قليلة" StaticText`
+    t =    22.50s         Checking existence of `"بقيت خطوات قليلة" StaticText`
+    t =    23.45s Added attachment named '53-lesson-summary'
+    t =    23.45s Tap Button (Element at index 0)
+    t =    23.45s     Wait for org.alerteqaa.student to idle
+    t =    23.45s     Find the Button (Element at index 0)
+    t =    23.53s     Check for interrupting elements affecting "BackButton" Button
+    t =    23.59s     Synthesize event
+    t =    24.02s     Wait for org.alerteqaa.student to idle
+    t =    24.83s Tap "الاختبارات" Button
+    t =    24.83s     Wait for org.alerteqaa.student to idle
+    t =    24.95s     Find the "الاختبارات" Button
+    t =    25.21s     Check for interrupting elements affecting "checkmark.seal" Button
+    t =    25.33s     Synthesize event
+    t =    25.87s     Wait for org.alerteqaa.student to idle
+    t =    27.74s Tap "اختبار آداب طلب العلم" StaticText
+    t =    27.74s     Wait for org.alerteqaa.student to idle
+    t =    27.75s     Find the "اختبار آداب طلب العلم" StaticText
+    t =    27.85s     Check for interrupting elements affecting "اختبار آداب طلب العلم" StaticText
+    t =    27.90s     Synthesize event
+    t =    28.20s     Wait for org.alerteqaa.student to idle
+    t =    28.60s Waiting 5.0s for "الاختبار غير متاح للمحاولة الآن." StaticText to exist
+    t =    29.65s     Checking `Expect predicate `existsNoRetry == 1` for object "الاختبار غير متاح للمحاولة الآن." StaticText`
+    t =    29.65s         Checking existence of `"الاختبار غير متاح للمحاولة الآن." StaticText`
+    t =    30.64s Added attachment named '54-quiz-detail'
+    t =    30.64s Tap "الإشعارات" Button
+    t =    30.64s     Wait for org.alerteqaa.student to idle
+    t =    30.64s     Find the "الإشعارات" Button
+    t =    30.74s     Check for interrupting elements affecting "bell" Button
+    t =    30.79s     Synthesize event
+    t =    31.11s     Wait for org.alerteqaa.student to idle
+    t =    32.50s Tap "أهلًا بك في رحلة الارتقاء" StaticText
+    t =    32.50s     Wait for org.alerteqaa.student to idle
+    t =    32.51s     Find the "أهلًا بك في رحلة الارتقاء" StaticText
+    t =    32.63s     Check for interrupting elements affecting "أهلًا بك في رحلة الارتقاء" StaticText
+    t =    32.72s     Synthesize event
+    t =    33.06s     Wait for org.alerteqaa.student to idle
+    t =    33.46s Waiting 5.0s for "إغلاق" Button to exist
+    t =    34.50s     Checking `Expect predicate `existsNoRetry == 1` for object "إغلاق" Button`
+    t =    34.50s         Checking existence of `"إغلاق" Button`
+    t =    35.51s Added attachment named '55-notification-detail'
+    t =    35.51s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testScreenshotsOfDetails]' passed (35.776 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testTakingAQuiz]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:34:19.254
+    t =     0.04s Set Up
+    t =     0.05s Open org.alerteqaa.student
+    t =     0.05s     Launch org.alerteqaa.student
+    t =     0.05s         Terminate org.alerteqaa.student:18677
+2026-12-29 13:34:20.323 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:34:20.323 xcodebuild[11913:39972] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.27s         Setting up automation session
+    t =     4.22s         Wait for org.alerteqaa.student to idle
+    t =     5.83s Waiting 15.0s for "الاختبارات" Button to exist
+    t =     6.89s     Checking `Expect predicate `existsNoRetry == 1` for object "الاختبارات" Button`
+    t =     6.89s         Checking existence of `"الاختبارات" Button`
+    t =     7.38s Tap "الاختبارات" Button
+    t =     7.38s     Wait for org.alerteqaa.student to idle
+    t =     7.39s     Find the "الاختبارات" Button
+    t =     7.54s     Check for interrupting elements affecting "الاختبارات" Button
+    t =     7.66s     Synthesize event
+    t =     7.99s     Wait for org.alerteqaa.student to idle
+    t =     9.50s Waiting 6.0s for "اختبار باب النية" StaticText to exist
+    t =    10.52s     Checking `Expect predicate `existsNoRetry == 1` for object "اختبار باب النية" StaticText`
+    t =    10.52s         Checking existence of `"اختبار باب النية" StaticText`
+    t =    10.58s Tap "اختبار باب النية" StaticText
+    t =    10.58s     Wait for org.alerteqaa.student to idle
+    t =    10.58s     Find the "اختبار باب النية" StaticText
+    t =    10.66s     Check for interrupting elements affecting "اختبار باب النية" StaticText
+    t =    10.71s     Synthesize event
+    t =    11.02s     Wait for org.alerteqaa.student to idle
+    t =    11.47s Waiting 6.0s for "quiz.start" Any to exist
+    t =    12.52s     Checking `Expect predicate `existsNoRetry == 1` for object "quiz.start" Any`
+    t =    12.52s         Checking existence of `"quiz.start" Any`
+    t =    13.50s Added attachment named '56-quiz-intro'
+    t =    13.50s Tap "quiz.start" Any
+    t =    13.50s     Wait for org.alerteqaa.student to idle
+    t =    13.51s     Find the "quiz.start" Any
+    t =    13.60s     Check for interrupting elements affecting "quiz.start" Button
+    t =    13.69s     Synthesize event
+    t =    13.99s     Wait for org.alerteqaa.student to idle
+    t =    14.83s Waiting 6.0s for "quiz.option.0.0" Any to exist
+    t =    15.84s     Checking `Expect predicate `existsNoRetry == 1` for object "quiz.option.0.0" Any`
+    t =    15.84s         Checking existence of `"quiz.option.0.0" Any`
+    t =    16.01s Tap "quiz.option.0.0" Any
+    t =    16.01s     Wait for org.alerteqaa.student to idle
+    t =    16.01s     Find the "quiz.option.0.0" Any
+    t =    16.13s     Check for interrupting elements affecting "quiz.option.0.0" Button
+    t =    16.24s     Synthesize event
+    t =    16.54s     Wait for org.alerteqaa.student to idle
+    t =    16.55s Find the "quiz.option.0.0" Any
+    t =    17.57s Added attachment named '56b-quiz-answering'
+    t =    17.58s Swipe up Target Application 'org.alerteqaa.student'
+    t =    17.58s     Wait for org.alerteqaa.student to idle
+    t =    17.58s     Find the Target Application 'org.alerteqaa.student'
+    t =    17.65s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    17.72s     Synthesize event
+    t =    18.15s     Wait for org.alerteqaa.student to idle
+    t =    20.28s Find the "quiz.clock" Any
+    t =    21.34s Added attachment named '56c-quiz-scrolled'
+    t =    21.34s Find the "quiz.submit" Any
+    t =    21.47s Swipe up Target Application 'org.alerteqaa.student'
+    t =    21.47s     Wait for org.alerteqaa.student to idle
+    t =    21.53s     Find the Target Application 'org.alerteqaa.student'
+    t =    21.60s     Check for interrupting elements affecting "الارتقاء" Application
+    t =    21.67s     Synthesize event
+    t =    22.11s     Wait for org.alerteqaa.student to idle
+    t =    22.58s Find the "quiz.submit" Any
+    t =    22.70s Tap "quiz.submit" Any
+    t =    22.70s     Wait for org.alerteqaa.student to idle
+    t =    22.71s     Find the "quiz.submit" Any
+    t =    22.80s     Check for interrupting elements affecting "quiz.submit" Button
+    t =    22.92s     Synthesize event
+    t =    23.22s     Wait for org.alerteqaa.student to idle
+    t =    23.54s Waiting 5.0s for "إلى أول سؤال بلا إجابة" Button to exist
+    t =    24.62s     Checking `Expect predicate `existsNoRetry == 1` for object "إلى أول سؤال بلا إجابة" Button`
+    t =    24.62s         Checking existence of `"إلى أول سؤال بلا إجابة" Button`
+    t =    25.63s Added attachment named '56d-quiz-confirm'
+    t =    25.63s Tap "تسليم الآن" Button
+    t =    25.63s     Wait for org.alerteqaa.student to idle
+    t =    25.64s     Find the "تسليم الآن" Button
+    t =    25.76s     Check for interrupting elements affecting "تسليم الآن" Button
+    t =    25.89s     Synthesize event
+    t =    26.22s     Wait for org.alerteqaa.student to idle
+    t =    26.63s Waiting 6.0s for "أحسنت، اجتزت الاختبار" StaticText to exist
+    t =    27.67s     Checking `Expect predicate `existsNoRetry == 1` for object "أحسنت، اجتزت الاختبار" StaticText`
+    t =    27.68s         Checking existence of `"أحسنت، اجتزت الاختبار" StaticText`
+    t =    29.92s Added attachment named '56e-quiz-result'
+    t =    29.92s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testTakingAQuiz]' passed (30.165 seconds).
+Test Suite 'ErteqaaUITests' passed at 2026-12-29 13:34:49.419.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 171.536 (171.544) seconds
+Test Suite 'ErteqaaUITests.xctest' passed at 2026-12-29 13:34:49.421.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 171.536 (171.546) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 13:34:49.421.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 171.536 (171.548) seconds
+2026-12-29 13:34:50.815 xcodebuild[11913:39972] [MT] IDETestOperationsObserverDebug: 231.232 elapsed -- Testing started completed.
+2026-12-29 13:34:50.815 xcodebuild[11913:39972] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 13:34:50.815 xcodebuild[11913:39972] [MT] IDETestOperationsObserverDebug: 231.232 sec, +231.232 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/irtiqaa-ios/irtiqaa-ios/raw/student-small-dark.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

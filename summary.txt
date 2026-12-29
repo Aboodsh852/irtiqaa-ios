@@ -1,0 +1,17 @@
+access-small-dark: Passed 2/2
+access-small-light: Passed 2/2
+manage-large-dark: Passed 3/3
+manage-large-light: Passed 3/3
+manage-small-dark: Passed 3/3
+manage-small-light: Passed 3/3
+staff-small-dark: Passed 4/4
+staff-small-light: Passed 4/4
+student-small-dark: Passed 6/6
+student-small-light: Passed 6/6
+
+FAILURES
+none
+
+FAILED AT LEAST ONCE
+none
+build=success device=success test=abandoned

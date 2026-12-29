@@ -1,0 +1,125 @@
+access-small-dark: A11Y | 1-lessons | Contrast failed | 33% |  | 36,767 30x21
+access-small-dark: A11Y | 1-lessons | Contrast failed | قيد الإنجاز | lessons.filter.active | 99,834 88x47
+access-small-dark: A11Y | 1-lessons | Contrast failed | متاحة الآن | lessons.filter.available | 195,834 89x47
+access-small-dark: A11Y | 1-lessons | Contrast failed | مكتملة | lessons.filter.complete | 19,834 72x47
+access-small-dark: A11Y | 1-lessons | Contrast nearly passed | 4 |  | 108,537 8x21
+access-small-dark: A11Y | 1-lessons | Contrast nearly passed | ثلاثاء |  | 46,608 19x15
+access-small-dark: A11Y | 2-lesson | Contrast nearly passed | اطلعت على الملحق |  | 118,421 123x24
+access-small-dark: A11Y | 2-lesson | Contrast nearly passed | التالي: ⁨تسميع⁩ |  | 48,764 78x22
+access-small-dark: A11Y | 2-lesson | Contrast nearly passed | ملحق |  | 254,222 25x16
+access-small-dark: A11Y | 3-quizzes | Contrast nearly passed | الكل |  | 308,158 24x21
+access-small-dark: A11Y | 3-quizzes | Text clipped | 15 دقيقة · المسار التأسيسي |  | 159,457 133x18
+access-small-dark: A11Y | 3-quizzes | Text clipped | 20 دقيقة · المسار التأسيسي |  | 159,341 133x18
+access-small-dark: A11Y | 3-quizzes | Text clipped | 30 دقيقة · المسار التأسيسي |  | 159,226 133x18
+access-small-dark: A11Y | 4-quiz | Contrast nearly passed | بدء الاختبار |  | 148,533 68x24
+access-small-dark: A11Y | 5-motivation | Contrast failed | 9 |  | 42,703 12x30
+access-small-dark: A11Y | 5-motivation | Contrast failed | أنجزت اليوم، أحسنت |  | 214,730 101x19
+access-small-dark: A11Y | 5-motivation | Contrast failed | الأطول |  | 34,733 28x16
+access-small-dark: A11Y | 5-motivation | Contrast failed | المستوى |  | 284,151 40x18
+access-small-dark: A11Y | 5-motivation | Contrast failed | نقطة في رحلتك |  | 169,214 71x19
+access-small-dark: A11Y | 5-motivation | Contrast nearly passed | اليوم | motivation.page.0 | 284,314 83x42
+access-small-dark: A11Y | 6-more | Contrast failed | الأسئلة التي أخطأت فيها مع إجاباتها الصحيحة |  | 80,772 217x19
+access-small-dark: A11Y | 6-more | Contrast failed | المستوى |  | 295,162 33x15
+access-small-dark: A11Y | 6-more | Contrast failed | متجر المكافآت |  | 207,832 91x24
+access-small-dark: A11Y | 6-more | Contrast failed | مراجعة أخطائي |  | 205,746 92x24
+access-small-dark: A11Y | 6-more | Contrast failed | ⁨1240 نقطة⁩ · الدرجة ⁨فضي⁩ · سلسلة 4 |  | 92,190 165x17
+access-small-dark: A11Y | 6-more | Contrast nearly passed | #3 |  | 65,323 21x25
+access-small-dark: A11Y | 6-more | Contrast nearly passed | 3 |  | 189,323 10x25
+access-small-dark: A11Y | 6-more | Contrast nearly passed | 3/6 |  | 300,323 28x25
+access-small-dark: A11Y | 6-more | Text clipped | بستانك ثلاثي الأبعاد: يُزرع مع كل درس، وتُقطف ثماره |  | 112,495 185x38
+access-small-dark: A11Y | 6-more | Text clipped | شهادات البرامج التي أتممتها، جاهزة للتحميل |  | 86,686 211x19
+access-small-dark: A11Y | 6-more | Text clipped | ⁨1240 نقطة⁩ · الدرجة ⁨فضي⁩ · سلسلة 4 |  | 92,190 165x17
+access-small-dark: A11Y | 7-channels | Contrast failed | 1:07 م |  | 30,187 36x18
+access-small-dark: A11Y | 7-channels | Contrast failed | إد |  | 304,309 56x56
+access-small-dark: A11Y | 7-channels | Contrast failed | قناة جديدة |  | 20,685 145x56
+access-small-dark: A11Y | 7-channels | Contrast nearly passed | 10:09 ص |  | 29,303 51x18
+access-small-dark: A11Y | 7-channels | Contrast nearly passed | القنوات |  | 320,69 35x18
+access-small-dark: A11Y | 7-channels | Text clipped | أ. محمد: 📣 تذكير: اختبار الوحدة الأولى يوم الأحد |  | 75,330 215x21
+access-small-dark: A11Y | 7-channels | Text clipped | إعلانات الدفعة الثالثة |  | 148,299 142x25
+access-small-dark: A11Y | 7-channels | Text clipped | برنامج الارتقاء العلمي · الدفعة الثالثة |  | 132,357 157x18
+access-small-dark: A11Y | 7-channels | Text clipped | برنامج الارتقاء العلمي · كل البرنامج |  | 142,469 148x18
+access-small-dark: A11Y | 7-channels | Text clipped | برنامج الارتقاء العلمي · مسار التأسيس · الدفعة الثالثة |  | 57,241 232x17
+access-small-dark: A11Y | 7-channels | Text clipped | سارة الأحمد: بارك الله فيكم جميعًا |  | 110,444 180x21
+access-small-dark: A11Y | 7-channels | Text clipped | قناة مسار التأسيس |  | 163,183 126x25
+access-small-dark: A11Y | 7-channels | Text clipped | ملتقى البرنامج |  | 195,415 94x25
+access-small-dark: A11Y | 7-channels | Text clipped | يوسف خالد: هل يلزم حفظ المتن كاملًا قبل الاختبار؟ |  | 76,214 213x21
+access-small-dark: A11Y | 8-staff-home | Contrast failed |  |  | 0,0 0x0
+access-small-dark: A11Y | 8-staff-home | Contrast failed | إد |  | 306,820 40x40
+access-small-dark: A11Y | 8-staff-home | Contrast failed | إعلانات الدفعة الثالثة |  | 170,818 125x22
+access-small-dark: A11Y | 8-staff-home | Contrast failed | قناة مسار التأسيس |  | 184,743 111x22
+access-small-dark: A11Y | 8-staff-home | Contrast failed | هل يلزم حفظ المتن كاملًا قبل الاختبار؟ |  | 111,766 184x19
+access-small-dark: A11Y | 8-staff-home | Contrast failed | 📣 تذكير: اختبار الوحدة الأولى يوم الأحد |  | 109,842 187x19
+access-small-dark: A11Y | 8-staff-home | Contrast nearly passed | 5 رسائل جديدة بانتظارك |  | 165,699 126x21
+access-small-dark: A11Y | 8-staff-home | Text clipped | قناة مسار التأسيس |  | 184,743 111x22
+access-small-dark: A11Y | 8-staff-home | Text clipped | هل يلزم حفظ المتن كاملًا قبل الاختبار؟ |  | 111,766 184x19
+access-small-dark: A11Y | 9-student | Contrast nearly passed | إشعار |  | 82,263 31x22
+access-small-dark: A11Y | 9-student | Contrast nearly passed | الدروس |  | 197,788 173x42
+access-small-dark: A11Y | 9-student | Contrast nearly passed | تعديل البيانات |  | 225,458 84x22
+access-small-dark: A11Y | 9-student | Contrast nearly passed | تعديل الدفعة والمسار والمشرف |  | 156,737 201x21
+access-small-dark: A11Y | 9-student | Contrast nearly passed | تيليجرام |  | 168,211 68x21
+access-small-dark: A11Y | 9-student | Contrast nearly passed | رسالة |  | 248,263 32x22
+access-small-dark: A11Y | 9-student | Text clipped | student@example.invalid |  | 32,375 180x22
+access-small-dark: A11Y | 9-student | Text clipped | بستانه (عرض فقط) |  | 41,458 115x22
+access-small-dark: A11Y | 9-student | Text clipped | تعديل البيانات |  | 225,458 84x22
+access-small-dark: A11Y | A-challenges | Contrast failed | إنجازات |  | 313,257 30x16
+access-small-dark: A11Y | A-challenges | Contrast failed | التحدي يُحتسب من يوم إنشائه وفي برنامجه فقط، ويكتمل تلقائيًا م |  | 145,167 208x39
+access-small-dark: A11Y | A-challenges | Contrast failed | حذف |  | 229,718 55x21
+access-small-dark: A11Y | A-challenges | Contrast nearly passed | 2 |  | 285,328 6x16
+access-small-dark: A11Y | A-challenges | Contrast nearly passed | اجتياز ثلاثة اختبارات |  | 255,479 92x18
+access-small-dark: A11Y | A-challenges | Contrast nearly passed | تعديل |  | 300,537 57x21
+access-small-dark: A11Y | A-challenges | Contrast nearly passed | مفتوحة |  | 304,326 42x21
+access-small-dark: A11Y | A-challenges | Contrast nearly passed | يُسلَّم للمشرف |  | 278,686 68x18
+access-small-dark: A11Y | A-challenges | Text clipped | اجتز ثلاثة اختبارات هذا الأسبوع |  | 109,394 192x24
+access-small-dark: A11Y | A-challenges | Text clipped | لخّص درس «العلم قبل القول» |  | 108,600 194x24
+access-small-dark: A11Y | A-challenges | Text clipped | ⁨رحلة العلم⁩ · ⁨دفعة الارتقاء⁩⁨⁩ |  | 193,420 109x18
+access-small-dark: A11Y | A-challenges | Text clipped | ⁨رحلة العلم⁩ · ⁨كل البرنامج⁩⁨⁩ |  | 198,626 103x18
+access-small-dark: A11Y | B-tools | Contrast failed |  |  | 0,0 0x0
+access-small-dark: A11Y | B-tools | Contrast failed | 1 |  | 73,63 6x16
+access-small-dark: A11Y | B-tools | Contrast failed | 2 |  | 39,753 8x19
+access-small-dark: A11Y | B-tools | Contrast failed | 3 |  | 216,275 17x42
+access-small-dark: A11Y | B-tools | Contrast failed | 4 |  | 53,755 7x18
+access-small-dark: A11Y | B-tools | Contrast failed | 6 |  | 327,275 17x42
+access-small-dark: A11Y | B-tools | Contrast failed | أرقامها، وتسجيلها، ودفعاتها |  | 222,766 121x18
+access-small-dark: A11Y | B-tools | Contrast failed | إد |  | 306,820 40x40
+access-small-dark: A11Y | B-tools | Contrast failed | إعلانات الدفعة الثالثة |  | 170,818 125x22
+access-small-dark: A11Y | B-tools | Contrast failed | ابدأ |  | 63,181 21x22
+access-small-dark: A11Y | B-tools | Contrast failed | الإجمالي |  | 320,532 37x18
+access-small-dark: A11Y | B-tools | Contrast failed | برامجك بالأرقام |  | 261,397 97x24
+access-small-dark: A11Y | B-tools | Contrast failed | برامجي |  | 299,741 45x24
+access-small-dark: A11Y | B-tools | Contrast failed | طالبًا |  | 296,596 20x16
+access-small-dark: A11Y | B-tools | Contrast failed | طلب انضمام |  | 168,596 53x16
+access-small-dark: A11Y | B-tools | Contrast failed | قناة مسار التأسيس |  | 184,743 111x22
+access-small-dark: A11Y | B-tools | Contrast failed | مت |  | 306,744 40x40
+access-small-dark: A11Y | B-tools | Contrast failed | هل يلزم حفظ المتن كاملًا قبل الاختبار؟ |  | 111,766 184x19
+access-small-dark: A11Y | B-tools | Contrast failed | 📣 تذكير: اختبار الوحدة الأولى يوم الأحد |  | 109,842 187x19
+access-small-dark: A11Y | B-tools | Contrast nearly passed | 8 |  | 39,332 8x19
+access-small-dark: A11Y | B-tools | Contrast nearly passed | انضمام جديد |  | 56,493 53x16
+access-small-dark: A11Y | B-tools | Contrast nearly passed | خ ا |  | 18,65 46x46
+access-small-dark: A11Y | B-tools | Contrast nearly passed | كلها في «الوارد»، بالترتيب. |  | 237,201 118x19
+access-small-dark: A11Y | B-tools | Text clipped |  | tools.search | 30,258 303x23
+access-small-dark: A11Y | B-tools | Text clipped | أرقامها، وتسجيلها، ودفعاتها |  | 222,766 121x18
+access-small-dark: A11Y | B-tools | Text clipped | قناة مسار التأسيس |  | 184,743 111x22
+access-small-dark: A11Y | B-tools | Text clipped | هل يلزم حفظ المتن كاملًا قبل الاختبار؟ |  | 111,766 184x19
+access-small-light: A11Y | 1-lessons | Contrast failed | آداب طلب العلم |  | 264,226 85x21
+access-small-light: A11Y | 1-lessons | Contrast nearly passed | أتمّ درسًا |  | 287,687 37x16
+access-small-light: A11Y | 1-lessons | Contrast nearly passed | أدِّ اختبارًا أو تمرينًا |  | 176,679 40x33
+access-small-light: A11Y | 1-lessons | Contrast nearly passed | المطلوب منك اليوم |  | 200,411 152x24
+access-small-light: A11Y | 4-quiz | Contrast failed | على بركة الله |  | 299,113 70x21
+access-small-light: A11Y | 5-motivation | Contrast failed | 3 |  | 173,250 7x17
+access-small-light: A11Y | 5-motivation | Contrast failed | 4 أيام متتالية |  | 228,703 87x25
+access-small-light: A11Y | 5-motivation | Contrast nearly passed | نقاط مضاعفة في العطلة حتى منتصف الليل |  | 63,396 250x22
+access-small-light: A11Y | 8-staff-home | Contrast failed | 1 |  | 53,831 7x18
+access-small-light: A11Y | 8-staff-home | Contrast failed | الأدوات |  | 34,774 30x16
+access-small-light: A11Y | 8-staff-home | Contrast failed | الطلاب |  | 180,774 28x16
+access-small-light: A11Y | 8-staff-home | Contrast failed | المحتوى |  | 104,776 35x16
+access-small-light: A11Y | 8-staff-home | Contrast failed | الوارد |  | 257,773 21x16
+access-small-light: A11Y | 8-staff-home | Contrast failed | اليوم |  | 329,776 22x16
+access-small-light: A11Y | 9-student | Contrast nearly passed | مقبول |  | 42,672 30x18
+access-small-light: A11Y | A-challenges | Contrast failed | بانتظار اعتمادك |  | 174,257 61x16
+access-small-light: A11Y | A-challenges | Contrast nearly passed | 3 بانتظار اعتمادك |  | 156,681 105x28
+access-small-light: A11Y | B-tools | Contrast failed | 32 أداة في مكان واحد |  | 260,123 111x21
+access-small-light: A11Y | B-tools | Contrast failed | 5 رسائل جديدة بانتظارك |  | 165,699 126x21
+access-small-light: A11Y | B-tools | Contrast failed | الطلاب |  | 180,774 28x16
+access-small-light: A11Y | B-tools | Contrast failed | المحتوى |  | 104,776 35x16
+access-small-light: A11Y | B-tools | Contrast failed | الوارد |  | 257,773 21x16
+access-small-light: A11Y | B-tools | Contrast failed | مدير برنامج · الثلاثاء 29 ديسمبر |  | 212,57 159x19

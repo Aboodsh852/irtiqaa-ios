@@ -1,0 +1,368 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/Products/Erteqaa_iphonesimulator26.2-arm64.xctestrun -destination "platform=iOS Simulator,id=9BCEBB3C-0C28-41F3-AB47-A863C2F4A483" "-only-testing:ErteqaaUITests/ErteqaaUITests/testStaffScreensAdministration" "-only-testing:ErteqaaUITests/ErteqaaUITests/testStaffScreensStudentsAndContent" "-only-testing:ErteqaaUITests/ErteqaaUITests/testOtherRoles" -retry-tests-on-failure -test-iterations 2 -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 -resultBundlePath raw/manage-small-light.xcresult
+
+Retrying tests on failure. Running tests repeatedly up to 2 times.
+
+2026-12-29 13:05:29.773 xcodebuild[2669:12995] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Writing result bundle at path:
+	/Users/runner/work/irtiqaa-ios/irtiqaa-ios/raw/manage-small-light.xcresult
+
+2026-12-29 13:05:29.807 xcodebuild[2669:12995] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+2026-12-29 13:05:35.635 xcodebuild[2669:12995] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-29 13:06:16.219898+0000 ErteqaaUITests-Runner[4633:18534] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 13:06:40.585.
+Test Suite 'ErteqaaUITests.xctest' started at 2026-12-29 13:06:40.586.
+Test Suite 'ErteqaaUITests' started at 2026-12-29 13:06:40.586.
+Test Case '-[ErteqaaUITests.ErteqaaUITests testOtherRoles]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:06:40.588
+    t =     0.84s Set Up
+    t =     0.98s Open org.alerteqaa.student
+    t =     0.98s     Launch org.alerteqaa.student
+2026-12-29 13:06:55.045 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:06:55.045 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.41s         Setting up automation session
+    t =    30.09s         Wait for org.alerteqaa.student to idle
+    t =    32.81s Waiting 15.0s for Any (First Match) to exist
+    t =    33.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.83s         Checking existence of `Any (First Match)`
+    t =    45.76s Added attachment named '9S-supervisor-home'
+    t =    45.76s Open org.alerteqaa.student
+    t =    45.76s     Launch org.alerteqaa.student
+    t =    45.76s         Terminate org.alerteqaa.student:5333
+2026-12-29 13:07:47.504 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:07:47.524 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    68.44s         Setting up automation session
+    t =    70.40s         Wait for org.alerteqaa.student to idle
+    t =    71.89s Waiting 15.0s for Any (First Match) to exist
+    t =    72.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    72.94s         Checking existence of `Any (First Match)`
+    t =    74.85s Added attachment named '9T-supervisor-programs'
+    t =    74.85s Open org.alerteqaa.student
+    t =    74.85s     Launch org.alerteqaa.student
+    t =    74.85s         Terminate org.alerteqaa.student:5849
+2026-12-29 13:07:56.532 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:07:56.532 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    76.15s         Setting up automation session
+    t =    77.50s         Wait for org.alerteqaa.student to idle
+    t =    78.99s Waiting 15.0s for Any (First Match) to exist
+    t =    80.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.05s         Checking existence of `Any (First Match)`
+    t =    80.97s Added attachment named '9U-supervisor-compose'
+    t =    80.97s Open org.alerteqaa.student
+    t =    80.97s     Launch org.alerteqaa.student
+    t =    80.97s         Terminate org.alerteqaa.student:6145
+2026-12-29 13:08:02.567 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:02.567 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    82.26s         Setting up automation session
+    t =    83.65s         Wait for org.alerteqaa.student to idle
+    t =    85.07s Waiting 15.0s for Any (First Match) to exist
+    t =    86.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.13s         Checking existence of `Any (First Match)`
+    t =    87.06s Added attachment named '9V-admin-badges'
+    t =    87.06s Open org.alerteqaa.student
+    t =    87.06s     Launch org.alerteqaa.student
+    t =    87.07s         Terminate org.alerteqaa.student:6471
+2026-12-29 13:08:08.677 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:08.677 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    88.87s         Setting up automation session
+    t =    90.04s         Wait for org.alerteqaa.student to idle
+    t =    91.58s Waiting 15.0s for Any (First Match) to exist
+    t =    92.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.62s         Checking existence of `Any (First Match)`
+    t =    93.52s Added attachment named '9W-admin-payments'
+    t =    93.52s Open org.alerteqaa.student
+    t =    93.52s     Launch org.alerteqaa.student
+    t =    93.52s         Terminate org.alerteqaa.student:6671
+2026-12-29 13:08:15.191 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:15.191 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    95.11s         Setting up automation session
+    t =    96.36s         Wait for org.alerteqaa.student to idle
+    t =    97.73s Waiting 15.0s for Any (First Match) to exist
+    t =    98.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    98.79s         Checking existence of `Any (First Match)`
+    t =    99.71s Added attachment named '9X-admin-backup'
+    t =    99.71s Open org.alerteqaa.student
+    t =    99.71s     Launch org.alerteqaa.student
+    t =    99.71s         Terminate org.alerteqaa.student:7029
+2026-12-29 13:08:21.311 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:21.311 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   101.04s         Setting up automation session
+    t =   102.39s         Wait for org.alerteqaa.student to idle
+    t =   103.81s Waiting 15.0s for Any (First Match) to exist
+    t =   104.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   104.82s         Checking existence of `Any (First Match)`
+    t =   105.77s Added attachment named '9Y-admin-archive'
+    t =   105.77s Open org.alerteqaa.student
+    t =   105.77s     Launch org.alerteqaa.student
+    t =   105.77s         Terminate org.alerteqaa.student:7580
+2026-12-29 13:08:27.379 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:27.379 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   107.12s         Setting up automation session
+    t =   108.62s         Wait for org.alerteqaa.student to idle
+    t =   109.99s Waiting 15.0s for Any (First Match) to exist
+    t =   111.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   111.04s         Checking existence of `Any (First Match)`
+    t =   111.97s Added attachment named '9Z-admin-program-new'
+    t =   111.97s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testOtherRoles]' passed (112.429 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStaffScreensAdministration]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:08:33.019
+    t =     0.06s Set Up
+    t =     0.06s Open org.alerteqaa.student
+    t =     0.06s     Launch org.alerteqaa.student
+    t =     0.06s         Terminate org.alerteqaa.student:7629
+2026-12-29 13:08:34.095 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:34.095 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.88s         Setting up automation session
+    t =     2.91s         Wait for org.alerteqaa.student to idle
+    t =     4.30s Waiting 15.0s for Any (First Match) to exist
+    t =     5.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.37s         Checking existence of `Any (First Match)`
+    t =     6.28s Added attachment named '94-tool-coupons'
+    t =     6.28s Open org.alerteqaa.student
+    t =     6.28s     Launch org.alerteqaa.student
+    t =     6.28s         Terminate org.alerteqaa.student:7879
+2026-12-29 13:08:40.352 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:40.352 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.56s         Setting up automation session
+    t =     9.02s         Wait for org.alerteqaa.student to idle
+    t =    10.43s Waiting 15.0s for Any (First Match) to exist
+    t =    11.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.48s         Checking existence of `Any (First Match)`
+    t =    12.42s Added attachment named '94b-coupon-new'
+    t =    12.42s Open org.alerteqaa.student
+    t =    12.42s     Launch org.alerteqaa.student
+    t =    12.42s         Terminate org.alerteqaa.student:8167
+2026-12-29 13:08:46.521 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:46.521 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.04s         Setting up automation session
+    t =    15.57s         Wait for org.alerteqaa.student to idle
+    t =    16.98s Waiting 15.0s for Any (First Match) to exist
+    t =    18.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.03s         Checking existence of `Any (First Match)`
+    t =    19.07s Added attachment named '98-tool-incomplete'
+    t =    19.07s Open org.alerteqaa.student
+    t =    19.07s     Launch org.alerteqaa.student
+    t =    19.07s         Terminate org.alerteqaa.student:8189
+2026-12-29 13:08:53.134 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:53.134 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.54s         Setting up automation session
+    t =    22.05s         Wait for org.alerteqaa.student to idle
+    t =    23.49s Waiting 15.0s for Any (First Match) to exist
+    t =    24.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.52s         Checking existence of `Any (First Match)`
+    t =    25.50s Added attachment named '99-tool-grades'
+    t =    25.50s Open org.alerteqaa.student
+    t =    25.50s     Launch org.alerteqaa.student
+    t =    25.50s         Terminate org.alerteqaa.student:8506
+2026-12-29 13:08:59.551 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:08:59.551 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    27.48s         Setting up automation session
+    t =    28.54s         Wait for org.alerteqaa.student to idle
+    t =    29.90s Waiting 15.0s for Any (First Match) to exist
+    t =    30.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.91s         Checking existence of `Any (First Match)`
+    t =    31.85s Added attachment named '9A-tool-reports'
+    t =    31.85s Open org.alerteqaa.student
+    t =    31.85s     Launch org.alerteqaa.student
+    t =    31.85s         Terminate org.alerteqaa.student:8750
+2026-12-29 13:09:05.933 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:05.934 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    33.34s         Setting up automation session
+    t =    34.93s         Wait for org.alerteqaa.student to idle
+    t =    36.38s Waiting 15.0s for Any (First Match) to exist
+    t =    37.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.38s         Checking existence of `Any (First Match)`
+    t =    38.37s Added attachment named '9C-my-programs'
+    t =    38.37s Open org.alerteqaa.student
+    t =    38.37s     Launch org.alerteqaa.student
+    t =    38.37s         Terminate org.alerteqaa.student:8781
+2026-12-29 13:09:12.405 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:12.405 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    39.87s         Setting up automation session
+    t =    41.31s         Wait for org.alerteqaa.student to idle
+    t =    42.70s Waiting 15.0s for Any (First Match) to exist
+    t =    43.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.72s         Checking existence of `Any (First Match)`
+    t =    44.67s Added attachment named '9D-program-edit'
+    t =    44.67s Open org.alerteqaa.student
+    t =    44.67s     Launch org.alerteqaa.student
+    t =    44.67s         Terminate org.alerteqaa.student:9032
+2026-12-29 13:09:18.775 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:18.775 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    46.18s         Setting up automation session
+    t =    47.72s         Wait for org.alerteqaa.student to idle
+    t =    49.05s Waiting 15.0s for Any (First Match) to exist
+    t =    50.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    50.09s         Checking existence of `Any (First Match)`
+    t =    51.07s Added attachment named '9E-batch-edit'
+    t =    51.07s Open org.alerteqaa.student
+    t =    51.07s     Launch org.alerteqaa.student
+    t =    51.07s         Terminate org.alerteqaa.student:9391
+2026-12-29 13:09:25.117 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:25.117 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    52.40s         Setting up automation session
+    t =    54.59s         Wait for org.alerteqaa.student to idle
+    t =    56.63s Waiting 15.0s for Any (First Match) to exist
+    t =    57.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    57.69s         Checking existence of `Any (First Match)`
+    t =    58.78s Added attachment named '9F-broadcasts'
+    t =    58.78s Open org.alerteqaa.student
+    t =    58.78s     Launch org.alerteqaa.student
+    t =    58.78s         Terminate org.alerteqaa.student:9493
+2026-12-29 13:09:32.814 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:32.814 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    60.56s         Setting up automation session
+    t =    61.72s         Wait for org.alerteqaa.student to idle
+    t =    63.12s Waiting 15.0s for Any (First Match) to exist
+    t =    64.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.15s         Checking existence of `Any (First Match)`
+    t =    65.11s Added attachment named '9G-add-member'
+    t =    65.11s Open org.alerteqaa.student
+    t =    65.11s     Launch org.alerteqaa.student
+    t =    65.11s         Terminate org.alerteqaa.student:9840
+2026-12-29 13:09:39.217 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:39.218 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    66.66s         Setting up automation session
+    t =    68.27s         Wait for org.alerteqaa.student to idle
+    t =    69.73s Waiting 15.0s for Any (First Match) to exist
+    t =    70.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.73s         Checking existence of `Any (First Match)`
+    t =    71.83s Added attachment named '9H-team'
+    t =    71.84s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStaffScreensAdministration]' passed (72.199 seconds).
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStaffScreensStudentsAndContent]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-29 13:09:45.218
+    t =     0.03s Set Up
+    t =     0.03s Open org.alerteqaa.student
+    t =     0.03s     Launch org.alerteqaa.student
+    t =     0.03s         Terminate org.alerteqaa.student:10194
+2026-12-29 13:09:46.275 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:46.275 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.56s         Setting up automation session
+    t =     3.07s         Wait for org.alerteqaa.student to idle
+    t =     4.53s Waiting 15.0s for Any (First Match) to exist
+    t =     5.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.57s         Checking existence of `Any (First Match)`
+    t =     6.54s Added attachment named '9I-student'
+    t =     6.54s Open org.alerteqaa.student
+    t =     6.54s     Launch org.alerteqaa.student
+    t =     6.54s         Terminate org.alerteqaa.student:10456
+2026-12-29 13:09:52.830 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:52.830 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.83s         Setting up automation session
+    t =     9.44s         Wait for org.alerteqaa.student to idle
+    t =    10.91s Waiting 15.0s for Any (First Match) to exist
+    t =    11.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.96s         Checking existence of `Any (First Match)`
+    t =    12.88s Added attachment named '9J-account-edit'
+    t =    12.88s Open org.alerteqaa.student
+    t =    12.89s     Launch org.alerteqaa.student
+    t =    12.89s         Terminate org.alerteqaa.student:10488
+2026-12-29 13:09:59.159 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:09:59.160 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.34s         Setting up automation session
+    t =    15.92s         Wait for org.alerteqaa.student to idle
+    t =    17.32s Waiting 15.0s for Any (First Match) to exist
+    t =    18.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.36s         Checking existence of `Any (First Match)`
+    t =    19.44s Added attachment named '9K-student-new'
+    t =    19.44s Open org.alerteqaa.student
+    t =    19.44s     Launch org.alerteqaa.student
+    t =    19.44s         Terminate org.alerteqaa.student:10977
+2026-12-29 13:10:05.748 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:05.748 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.75s         Setting up automation session
+    t =    22.20s         Wait for org.alerteqaa.student to idle
+    t =    23.61s Waiting 15.0s for Any (First Match) to exist
+    t =    24.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.64s         Checking existence of `Any (First Match)`
+    t =    25.62s Added attachment named '9L-import-students'
+    t =    25.62s Open org.alerteqaa.student
+    t =    25.62s     Launch org.alerteqaa.student
+    t =    25.62s         Terminate org.alerteqaa.student:11140
+2026-12-29 13:10:11.900 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:11.900 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    27.18s         Setting up automation session
+    t =    28.48s         Wait for org.alerteqaa.student to idle
+    t =    29.96s Waiting 15.0s for Any (First Match) to exist
+    t =    30.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.99s         Checking existence of `Any (First Match)`
+    t =    31.92s Added attachment named '9M-import-youtube'
+    t =    31.92s Open org.alerteqaa.student
+    t =    31.92s     Launch org.alerteqaa.student
+    t =    31.92s         Terminate org.alerteqaa.student:11309
+2026-12-29 13:10:18.189 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:18.189 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    33.65s         Setting up automation session
+    t =    34.83s         Wait for org.alerteqaa.student to idle
+    t =    36.29s Waiting 15.0s for Any (First Match) to exist
+    t =    37.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.32s         Checking existence of `Any (First Match)`
+    t =    38.25s Added attachment named '9N-bank-import'
+    t =    38.25s Open org.alerteqaa.student
+    t =    38.25s     Launch org.alerteqaa.student
+    t =    38.25s         Terminate org.alerteqaa.student:11795
+2026-12-29 13:10:24.505 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:24.505 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    39.50s         Setting up automation session
+    t =    41.18s         Wait for org.alerteqaa.student to idle
+    t =    42.58s Waiting 15.0s for Any (First Match) to exist
+    t =    43.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.62s         Checking existence of `Any (First Match)`
+    t =    44.53s Added attachment named '9O-open-time'
+    t =    44.53s Open org.alerteqaa.student
+    t =    44.53s     Launch org.alerteqaa.student
+    t =    44.53s         Terminate org.alerteqaa.student:11817
+2026-12-29 13:10:30.773 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:30.773 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    45.77s         Setting up automation session
+    t =    47.19s         Wait for org.alerteqaa.student to idle
+    t =    48.61s Waiting 15.0s for Any (First Match) to exist
+    t =    49.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.66s         Checking existence of `Any (First Match)`
+    t =    50.67s Added attachment named '9P-lesson-new'
+    t =    50.68s Open org.alerteqaa.student
+    t =    50.68s     Launch org.alerteqaa.student
+    t =    50.68s         Terminate org.alerteqaa.student:12241
+2026-12-29 13:10:36.949 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:36.949 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    52.65s         Setting up automation session
+    t =    53.64s         Wait for org.alerteqaa.student to idle
+    t =    55.15s Waiting 15.0s for Any (First Match) to exist
+    t =    56.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    56.20s         Checking existence of `Any (First Match)`
+    t =    57.20s Added attachment named '9Q-quiz-new'
+    t =    57.20s Open org.alerteqaa.student
+    t =    57.20s     Launch org.alerteqaa.student
+    t =    57.20s         Terminate org.alerteqaa.student:12471
+2026-12-29 13:10:43.483 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 13:10:43.483 xcodebuild[2669:12995] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    58.96s         Setting up automation session
+    t =    60.18s         Wait for org.alerteqaa.student to idle
+    t =    61.61s Waiting 15.0s for Any (First Match) to exist
+    t =    62.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    62.62s         Checking existence of `Any (First Match)`
+    t =    64.09s Added attachment named '9R-bank-add'
+    t =    64.09s Tear Down
+Test Case '-[ErteqaaUITests.ErteqaaUITests testStaffScreensStudentsAndContent]' passed (64.457 seconds).
+Test Suite 'ErteqaaUITests' passed at 2026-12-29 13:10:49.675.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 249.085 (249.089) seconds
+Test Suite 'ErteqaaUITests.xctest' passed at 2026-12-29 13:10:49.676.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 249.085 (249.090) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 13:10:49.677.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 249.085 (249.092) seconds
+2026-12-29 13:10:51.241 xcodebuild[2669:12995] [MT] IDETestOperationsObserverDebug: 315.598 elapsed -- Testing started completed.
+2026-12-29 13:10:51.241 xcodebuild[2669:12995] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 13:10:51.241 xcodebuild[2669:12995] [MT] IDETestOperationsObserverDebug: 315.598 sec, +315.598 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/irtiqaa-ios/irtiqaa-ios/raw/manage-small-light.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
