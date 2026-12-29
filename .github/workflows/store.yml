@@ -17,13 +17,14 @@ on:
     tags: ['store-*']
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: store
+  group: store-arm-7
   cancel-in-progress: false
 jobs:
   store:
     if: ${{ github.repository_owner == github.actor }}
-    runs-on: macos-26-intel
+    runs-on: macos-15
     timeout-minutes: 60
     env:
       BUILD: ${{ inputs.build }}
@@ -55,6 +56,19 @@ jobs:
             ${BUILD:+CURRENT_PROJECT_VERSION=$BUILD} -quiet > out/archive.txt 2>&1 || status=$?
           grep -E "error: " out/archive.txt | sort -u | sed "s#$PWD/##g" | head -60
           exit $status
+      - name: Ensure the earlier archive cannot upload the same build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..90}; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52523552326" --jq '.conclusion // "pending"')
+            case "$result" in
+              failure|cancelled|timed_out) exit 0 ;;
+              pending) sleep 20 ;;
+              *) echo "Earlier job finished with $result. Do not upload twice."; exit 1 ;;
+            esac
+          done
+          exit 1
       - name: Write the permissions into the archive
         # Export reads what the app asks for (push, app group) from its signature, so an unsigned archive would lose it.
         run: |
