@@ -23,7 +23,7 @@ concurrency:
 jobs:
   store:
     if: ${{ github.repository_owner == github.actor }}
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       BUILD: ${{ inputs.build }}
